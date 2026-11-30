@@ -50,7 +50,7 @@ jobs:
           echo '{"feed":"release"}' > t/releases/v1/mhd.json
           ln -s v1 t/releases/current
           chmod -R a+rX t
-          docker run -d --name t -p 8000:8000 -v "$PWD/t/releases:/srv/releases:ro" -v "$PWD/t/zive:/srv/zive:ro" dubnany-web:test
+          docker run -d --name dubnany-test -p 8000:8000 -v "$PWD/t/releases:/srv/releases:ro" -v "$PWD/t/zive:/srv/zive:ro" dubnany-web:test
           for i in $(seq 1 20); do curl -fsS localhost:8000/health && break; sleep 1; done
           curl -fsS localhost:8000/health | grep -q '"commit":"'"${GITHUB_SHA::7}"'"'
           curl -fsS localhost:8000/verze.json | grep -q '"v1"'
@@ -61,7 +61,7 @@ jobs:
           curl -fsS localhost:8000/mhd.json | grep -q zive
           test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/api/flights)" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/.hotovo)" = 404
-          docker rm -f t
+          docker rm -f dubnany-test
 
   build:
     needs: test
