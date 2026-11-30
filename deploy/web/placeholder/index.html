@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Izometrické Dubňany</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f4f1e8; --fg: #2b2a26; --muted: #6b675c; --accent: #2f7d32; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1d1f1b; --fg: #ecebe4; --muted: #a8a596; --accent: #7cc47f; } }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { min-height: 100%; display: grid; place-items: center; padding: 24px 16px; box-sizing: border-box; }
+  section { max-width: 34rem; text-align: center; }
+  h1 { font-size: 1.9rem; margin: .4em 0; letter-spacing: .01em; }
+  p { margin: .6em 0; color: var(--muted); }
+  .dub { width: 72px; height: 72px; image-rendering: pixelated; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <svg class="dub" viewBox="0 0 12 12" aria-hidden="true">
+      <rect x="0" y="0" width="12" height="12" fill="none"/>
+      <rect x="5" y="1" width="2" height="9" fill="#2f7d32"/>
+      <rect x="3" y="2" width="6" height="2" fill="#2f7d32"/>
+      <rect x="2" y="4" width="8" height="2" fill="#3c9a40"/>
+      <rect x="3" y="6" width="6" height="2" fill="#2f7d32"/>
+      <rect x="5" y="10" width="2" height="1" fill="#7a5230"/>
+      <rect x="2" y="8" width="2" height="2" fill="#8b5a2b"/>
+      <rect x="8" y="8" width="2" height="2" fill="#8b5a2b"/>
+    </svg>
+    <h1>Izometrické Dubňany</h1>
+    <p>Pixelová izometrická mapa Dubňan a Jarohněvic se právě připravuje.</p>
+    <p>Mapa vzniká nástrojem <a href="https://github.com/adamklatovsky/izomapa">izomapa</a> od Adama Klatovského
+      z otevřených dat ČÚZK a OpenStreetMap.</p>
+  </section>
+</main>
+</body>
+</html>

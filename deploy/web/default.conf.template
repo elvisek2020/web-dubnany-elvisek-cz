@@ -1,0 +1,83 @@
+# Šablona nginx pro Izometrické Dubňany. Entrypoint image z ní při startu vyrobí
+# /etc/nginx/conf.d/default.conf. Nahrazuje se jen ${ROBOTS_TAG} (NGINX_ENVSUBST_FILTER).
+# Soubor je vložený do bloku http hlavního nginx.conf, proto smí obsahovat map.
+
+# Cache podle cesty. Dlaždice mají v URL ?v=<verze čtverce>, takže jsou neměnné. Ostatní soubory
+# (tiles.json, overlay.json, mhd.json, doplnky/**, index.html…) se mění bez změny URL, proto
+# no-cache: prohlížeč se zeptá a dostane 304 podle ETag.
+map $uri $dubnany_cache {
+    default            "no-cache";
+    ~^/tiles/          "public, max-age=31536000, immutable";
+    /health            "no-store";
+}
+
+server {
+    listen 8000;
+    server_name _;
+    server_tokens off;
+
+    # Aktivní verze mapy: releases/current je relativní symlink na releases/<verze>.
+    # nginx ho čte při každém požadavku, takže přepnutí verze nevyžaduje restart.
+    root /srv/releases/current;
+    index index.html;
+
+    # Logy požadavků má Nginx Proxy Manager, tady by jen zdvojovaly IP adresy návštěvníků.
+    access_log off;
+
+    # Za reverzní proxy: přesměrování relativně (bez interního portu a hostitele).
+    absolute_redirect off;
+
+    charset utf-8;
+    charset_types text/css text/plain application/javascript application/json application/manifest+json image/svg+xml;
+
+    # webmanifest (PWA) je v mime.types jen u novějších verzí; doplněno bez přepsání ostatních typů.
+    location ~* \.webmanifest$ {
+        default_type application/manifest+json;
+        try_files $uri =404;
+    }
+
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 5;
+    gzip_min_length 1024;
+    gzip_types text/css text/plain text/xml application/javascript application/json application/manifest+json application/xml image/svg+xml;
+
+    # Hlavičky jen na úrovni server (žádná location níže add_header nepoužívá, takže se dědí všude).
+    add_header Cache-Control $dubnany_cache always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+    add_header X-Robots-Tag "${ROBOTS_TAG}" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Verze a commit image (vzniká při buildu).
+    location = /health {
+        default_type application/json;
+        alias /etc/nginx/health.json;
+    }
+
+    # Jízdní řády MHD: týdně obnovená kopie v zive/ má přednost před mhd.json z aktivního releasu.
+    location = /mhd.json {
+        root /srv;
+        try_files /zive/mhd.json /releases/current/mhd.json =404;
+    }
+
+    # Serverové funkce izomapy (letadla, sypače, hlášení) jsou psané pro Cloudflare a tady neběží.
+    # Na 404 prohlížeč přestane volat a vrstva se tiše vypne.
+    location ^~ /api/ {
+        default_type application/json;
+        return 404 '{"ok":false,"err":"not_found"}';
+    }
+    location = /admin      { return 404; }
+    location = /admin.html { return 404; }
+
+    # Skryté soubory (např. značka .hotovo v releasu) se neservírují.
+    location ~ /\. {
+        return 404;
+    }
+}

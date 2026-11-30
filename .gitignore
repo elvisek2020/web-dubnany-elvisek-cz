@@ -61,3 +61,27 @@ output/
 hlaseni/wrangler.jsonc
 wrangler.toml
 !hlaseni/migrations/*.sql
+
+# --- Dubňany (fork) ---------------------------------------------------------------------------
+# Tento repozitář je veřejný fork izomapy pro Izometrické Dubňany. Upstream výše ignoruje konfiguraci
+# města, tady ji vědomě verzujeme (ZADANI, krok 0). Fotky, podklady, build/, data*/ a site/ zůstávají mimo git.
+!/mesto.json
+!/mista.json
+!/assets/upresneni.json
+!/assets/dominanty.json
+!/assets/vanoce.json
+!/assets/oblasti.json
+!/assets/custom_prep.py
+!/assets/custom_models.js
+!/assets/doplnky/
+/assets/doplnky/*
+!/assets/doplnky/dubnany_*.json
+# vzor proměnných (skutečný .env je mimo git)
+!/.env.example
+# lokální pracovní soubory a podklady s údaji o infrastruktuře (nikdy do veřejného repa)
+/_docs/
+/_backup/
+/CLAUDE.local.md
+/.claude/launch.json
+/.claude/settings.local.json
+/mesto.json.bak

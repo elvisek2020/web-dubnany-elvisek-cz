@@ -1,0 +1,31 @@
+# Lokální kontrola produkčního nginx nad vyrenderovanou mapou:
+#   docker compose -f docker-compose.local.yml up -d --build
+# Web poběží na http://localhost:8431 (port 8 + číslo projektu 431).
+# Obsah: ./site (výstup ./postav.sh). Bez mapy jde zkusit placeholder:
+#   LOKALNI_OBSAH=./deploy/web/placeholder docker compose -f docker-compose.local.yml up -d --build
+services:
+  app:
+    build:
+      context: ./deploy
+      dockerfile: web/Dockerfile
+      args:
+        GIT_SHA: local
+    container_name: 431_dubnany_app_local
+    ports:
+      - "8431:8000"
+    environment:
+      TZ: Europe/Prague
+      ROBOTS_TAG: "noindex, nofollow"
+    volumes:
+      - type: bind
+        source: ${LOKALNI_OBSAH:-./site}
+        target: /srv/releases/current
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8000/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

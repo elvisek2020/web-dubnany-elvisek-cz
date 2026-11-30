@@ -1,0 +1,48 @@
+# Produkce: Izometrické Dubňany (dubnany.elvisek.cz), veřejný statický web bez přihlášení.
+# Nginx Proxy Manager míří na 431_dubnany_app:8000 ve sdílené síti proxy_network, TLS řeší NPM.
+# Image obsahuje jen nginx a konfiguraci. Obsah mapy leží vedle compose:
+#   releases/<verze>/  vyrenderované verze mapy (nahrává deploy/publikuj.sh z build stroje)
+#   releases/current   relativní symlink na aktivní verzi (přepíná ho postup C v RUNBOOK)
+#   zive/mhd.json      týdně obnovené jízdní řády MHD (přebíjí mhd.json z releasu)
+# Adresáře musí existovat před startem (create_host_path: false). Postup je v docs/RUNBOOK.md.
+# Lokální vývoj: docker-compose.local.yml
+services:
+  app:
+    image: ghcr.io/elvisek2020/web-dubnany-elvisek-cz:latest
+    container_name: 431_dubnany_app
+    hostname: 431_dubnany_app
+    restart: unless-stopped
+    environment:
+      TZ: "${TZ:-Europe/Prague}"
+      # Do zveřejnění "noindex, nofollow", potom "all".
+      ROBOTS_TAG: "${ROBOTS_TAG:-noindex, nofollow}"
+    volumes:
+      - type: bind
+        source: ./releases
+        target: /srv/releases
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./zive
+        target: /srv/zive
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8000/health && wget -q --spider http://127.0.0.1:8000/verze.json || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - proxy_network
+
+networks:
+  proxy_network:
+    external: true

@@ -308,3 +308,28 @@ Izomapa dostává nové verze, když se sejde více hotových vylepšení. Přeh
 najdete v [přehledu vydání](https://github.com/adamklatovsky/izomapa/releases).
 Před aktualizací si zálohujte vlastní data a úpravy města; podívejte se do poznámek
 k vydání, zda je potřeba znovu připravit data nebo vyrenderovat mapu.
+
+---
+
+## Izometrické Dubňany (tento fork)
+
+Tento repozitář je veřejný fork izomapy pro **[Izometrické Dubňany](https://dubnany.elvisek.cz)**,
+mapu Dubňan (okres Hodonín) včetně Jarohněvic a Dubňanské hory. Obecný kód izomapy se tu nemění.
+Přibývá jen konfigurace města (`mesto.json`, `mista.json`, `assets/`), vlastní doplňky
+(`doplnky/dubnany_*`) a nasazení na vlastní server místo Cloudflare. Úpravy obecného kódu jdou
+jako pull request do [adamklatovsky/izomapa](https://github.com/adamklatovsky/izomapa).
+
+- Architektura: [docs/ARCHITEKTURA.md](docs/ARCHITEKTURA.md)
+- Provoz (publikace mapy, návrat, MHD, aktualizace z upstreamu): [docs/RUNBOOK.md](docs/RUNBOOK.md)
+- Licence dat města: [DATA-LICENCE.md](DATA-LICENCE.md)
+
+### Nasazení
+
+- **Vývoj:** mapa se staví a renderuje na build stroji s GPU (`./postav.sh`), náhled `npm run nahled`.
+  Produkční nginx nad `site/` jde zkusit lokálně:
+  `docker compose -f docker-compose.local.yml up -d --build` → http://localhost:8431.
+- **Produkce:** Docker Compose za reverzní proxy (`docker-compose.yml`). Image
+  `ghcr.io/elvisek2020/web-dubnany-elvisek-cz` (jen nginx a konfigurace) staví GitHub Actions při změně
+  `deploy/`: `docker compose pull && docker compose up -d --wait`.
+- **Publikace mapy:** `deploy/publikuj.sh` nahraje `site/` jako nový release (rsync). Aktivní verzi
+  přepne správce serveru symlinkem `releases/current`, bez rebuildu image a bez restartu.
