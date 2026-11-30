@@ -28,7 +28,8 @@ reverzní proxy (TLS) dubnany.elvisek.cz ────────▶  431_dubnan
 
 ## nginx (`deploy/web/`)
 
-- Základ je `nginxinc/nginx-unprivileged` (alpine, UID 101), naslouchá na portu 8000 a nemá publikovaný port.
+- Základ je oficiální `nginx` (alpine) upravený na běh bez roota (uživatel nginx, UID 101), naslouchá na portu 8000
+  a nemá publikovaný port. Verzi základu hlídat podle https://nginx.org/en/security_advisories.html.
   Přístup jde jen přes reverzní proxy ve sdílené síti `proxy_network`.
 - `root /srv/releases/current`. Symlink se čte při každém požadavku, takže přepnutí verze je okamžité
   a bez restartu. Návrat = přepnout symlink zpět.
