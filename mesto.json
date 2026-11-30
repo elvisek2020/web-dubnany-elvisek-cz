@@ -1,0 +1,60 @@
+{
+ "nazev": "Dubňany",
+ "titulek": "Izometrické Dubňany",
+ "h1": [
+  "Izometrické",
+  "Dubňany"
+ ],
+ "podtitul": "Dubňany a Jarohněvice z otevřených dat, ve stylu SimCity 2000.",
+ "popis": "Izometrická pixel-art mapa Dubňan, Jarohněvic a Dubňanské hory ve stylu SimCity 2000. Roční období, den a noc, počasí, MHD a příběhy míst.",
+ "url": "https://dubnany.elvisek.cz",
+ "stred": [17.083349, 48.911886],
+ "polovina": 1150.0,
+ "ctverce": [
+  [0, 2],
+  [-2, 1],
+  [-1, 1],
+  [0, 1],
+  [1, 1],
+  [-2, 0],
+  [-1, 0],
+  [0, 0],
+  [1, 0]
+ ],
+ "rozliseni": "detailni",
+ "href": 176.7,
+ "dno": -46,
+ "mhd": {
+  "gtfs": "https://kordis-jmk.cz/gtfs/gtfs.zip",
+  "zdroj": "IDS JMK (KORDIS JMK)",
+  "zdroj_url": "https://data.brno.cz/datasets/379d2e9a7907460c8ca7fda1f3e84328/about"
+ },
+ "vanocni_strom": null,
+ "potoky": true,
+ "pocasi": true,
+ "vitr": true,
+ "letadla": false,
+ "pluhy": false,
+ "hlaseni": false,
+ "sousedi": [
+  {
+   "nazev": "Hodonín",
+   "url": "https://hodonin.paulhubiss.cz",
+   "lat": 48.895,
+   "lon": 17.12
+  },
+  {
+   "nazev": "Kyjov",
+   "url": "https://kyjov.skoula.cz",
+   "lat": 48.968,
+   "lon": 17.095
+  }
+ ],
+ "dalsi_zdroje": [
+  {
+   "text": "zdrojový kód této mapy (AGPL-3.0)",
+   "url": "https://github.com/elvisek2020/web-dubnany-elvisek-cz"
+  }
+ ],
+ "les_zrnitost": true
+}

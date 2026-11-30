@@ -1,0 +1,17 @@
+{
+ "_zdroj": "Polohy z ortofota ČÚZK (WMS ORTOFOTO, 30. 11. 2026): předprostor Kulturního domu a MěÚ, nám. 15. dubna 1149 (OSM way 113588677). Strom a jarmark před KD podle uživatele. Stánky posunuté o ~6 m na východ na dlažbu (kontrola 30. 11.).",
+ "od": "11-28",
+ "do": "01-06",
+ "stromy": [
+  [48.91755, 17.0955]
+ ],
+ "kluziste": [],
+ "stanky": [
+  {
+   "lat": 48.91757,
+   "lon": 17.0954,
+   "a": 90,
+   "n": 4
+  }
+ ]
+}

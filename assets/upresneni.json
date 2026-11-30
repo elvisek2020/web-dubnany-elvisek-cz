@@ -1,0 +1,208 @@
+{
+ "_zdroj_stada": "Srnky v Hodonínské doubravě: lesní louky a paseky odečtené z ortofota ČÚZK (WMS ORTOFOTO, 30. 11. 2026), ilustrační. Stáda 2 a 3 posunutá na otevřené místo podle kontroly renderu.",
+ "stada": [
+  {
+   "typ": "srnky",
+   "lat": 48.90638,
+   "lon": 17.11008,
+   "pocet": 5,
+   "radius": 30
+  },
+  {
+   "typ": "srnky",
+   "lat": 48.908,
+   "lon": 17.1271,
+   "pocet": 4,
+   "radius": 15
+  },
+  {
+   "typ": "srnky",
+   "lat": 48.90485,
+   "lon": 17.093,
+   "pocet": 3,
+   "radius": 12
+  }
+ ],
+ "_zdroj_plochy": "Předprostor KD (dlažba) a dvůr ZŠ (tráva) obkreslené z ortofota ČÚZK při kontrole 30. 11. 2026; lepší je doplnit do OSM.",
+ "plochy": [
+  {
+   "k": "plaza",
+   "q": [
+    [48.917655, 17.095295],
+    [48.91768, 17.095674],
+    [48.917655, 17.095678],
+    [48.917622, 17.095639],
+    [48.917499, 17.09562],
+    [48.917468, 17.09564],
+    [48.917443, 17.095397],
+    [48.917479, 17.095322],
+    [48.917522, 17.095362],
+    [48.91757, 17.095316]
+   ]
+  },
+  {
+   "k": "park",
+   "q": [
+    [48.910613, 17.098206],
+    [48.910638, 17.098325],
+    [48.910697, 17.098543],
+    [48.910735, 17.098701],
+    [48.910755, 17.098806],
+    [48.910744, 17.098844],
+    [48.910591, 17.098888],
+    [48.910511, 17.098397],
+    [48.910434, 17.098367],
+    [48.910413, 17.098247],
+    [48.910492, 17.098209]
+   ]
+  }
+ ],
+ "_zdroj_skryt": "Hala sklárny Horní Huť u komínu je zbořená: ortofoto holá zem, DMP OK medián 0,2 m (laser 2009–2013 ještě 11–15 m). Opravit i v OSM (way 219940178).",
+ "skryt_budovy": [
+  "0ce6f2c7-3cb7-4623-9f1f-398a11dd3426"
+ ],
+ "_zdroj_b_budy": "Búdy pod Dubňanskou horou: sedlová střecha u 41 malých staveb, kde DMP ukazuje hřeben a ortofoto sedlovou střechu (kontrola 30. 11.).",
+ "b": {
+  "2f12d750-a086-4053-947d-7b9312861702": {
+   "name": "Kostel sv. Josefa"
+  },
+  "618c6077-3283-4636-a785-36b326991a6c": {
+   "name": "Kulturní dům a Městský úřad Dubňany",
+   "cls": "kulturní dům, městský úřad"
+  },
+  "4ee4a0c9-71e3-47d4-8bf3-d871f3d59dbe": {
+   "name": "Základní škola Dubňany"
+  },
+  "44085e1e-989f-4836-aab6-d26a034993e8": {
+   "name": "Základní škola Dubňany"
+  },
+  "7dec6dd9-abab-4d62-bb55-67f0c3b13fc9": {
+   "name": "Sportcentrum Želva",
+   "cls": "sportovní hala",
+   "rc": [206, 208, 210]
+  },
+  "0350debf-01e6-4e89-bc9c-9afac1d52a5d": {
+   "r": "gabled"
+  },
+  "091eccbf-4689-4b4f-b5b1-30feb4bde046": {
+   "r": "gabled"
+  },
+  "0a2a80fa-20c5-4700-9c5b-fe37e9a83d7d": {
+   "r": "gabled"
+  },
+  "1d61e767-50ad-4baa-8fc8-d85288fc243c": {
+   "r": "gabled"
+  },
+  "20f91c21-64fc-4444-ab48-d815799c66d7": {
+   "r": "gabled"
+  },
+  "27dfeced-8054-4b68-a32f-0ed7eee74efa": {
+   "r": "gabled"
+  },
+  "2b281bd0-d42c-4587-aa5d-5f8e5a6aad92": {
+   "r": "gabled"
+  },
+  "397a662b-62d8-4ad1-89d3-c15015c89e51": {
+   "r": "gabled"
+  },
+  "4e5b8269-979f-4803-82fd-5cec15d41c07": {
+   "r": "gabled"
+  },
+  "545cdd32-afb8-4b40-9700-e853bb520717": {
+   "r": "gabled"
+  },
+  "55d9712a-6829-4fc1-b0f3-12734fe935d6": {
+   "r": "gabled"
+  },
+  "599a1c6f-e63e-4b22-b891-dfee53342e44": {
+   "r": "gabled"
+  },
+  "5f1d69de-de62-470b-b9fd-53d982b52e24": {
+   "r": "gabled"
+  },
+  "7ce583f0-937d-4734-a9f8-11fdf07135e2": {
+   "r": "gabled"
+  },
+  "7dcd2526-82f7-41a0-8ac7-80b2a7ee8445": {
+   "r": "gabled"
+  },
+  "8512526f-928b-429f-bdfd-e956d355a05e": {
+   "r": "gabled"
+  },
+  "8a8ff133-db54-4c7e-8d01-a87f3e53a261": {
+   "r": "gabled"
+  },
+  "8a9ce603-fe03-4e61-b3bb-ad52bfdb9f55": {
+   "r": "gabled"
+  },
+  "a2556c88-d6c9-4bb0-be94-119625f8ff6d": {
+   "r": "gabled"
+  },
+  "b2ea796a-660e-4e31-a904-34932d6405c4": {
+   "r": "gabled"
+  },
+  "b37ead60-5100-4a29-8a81-1c6a2dd7ef8c": {
+   "r": "gabled"
+  },
+  "b69d5aad-25b1-47df-8263-01c3f4146b98": {
+   "r": "gabled"
+  },
+  "bdfbf170-9d51-45c4-b176-91ed369eb915": {
+   "r": "gabled"
+  },
+  "c293daec-0c02-4eab-a62d-9cd7def92d4d": {
+   "r": "gabled"
+  },
+  "c4bc430b-6c5b-401a-9f47-5319ceb322cf": {
+   "r": "gabled"
+  },
+  "c76909c3-b368-46a0-93d3-6ff9205f50e3": {
+   "r": "gabled"
+  },
+  "c96748d8-5a08-400e-ab70-ae6b56901f71": {
+   "r": "gabled"
+  },
+  "c99714eb-cbb0-4a54-a487-2a537edd93b3": {
+   "r": "gabled"
+  },
+  "d0a7f90f-8249-4cc4-a36e-19ff0e66345d": {
+   "r": "gabled"
+  },
+  "e0a3deac-4476-4d00-8bff-9ddb48e21a1f": {
+   "r": "gabled"
+  },
+  "e76827c7-b299-401c-9e91-a8e59a641504": {
+   "r": "gabled"
+  },
+  "ea93f8c5-7ecd-4610-b3d0-a6028963a0ec": {
+   "r": "gabled"
+  },
+  "ebf9d3e4-ac9d-4262-981c-81c238a50e04": {
+   "r": "gabled"
+  },
+  "edac13fd-5ada-41ef-b4bf-261431a1e985": {
+   "r": "gabled"
+  },
+  "eef2ab0b-c200-4862-a954-579863b6333b": {
+   "r": "gabled"
+  },
+  "f1494012-b8f2-47e1-bbab-6d18272facfe": {
+   "r": "gabled"
+  },
+  "f86c7c7a-2dc7-44fa-a2f9-7c2267f94195": {
+   "r": "gabled"
+  },
+  "2bb59e72-9650-4dbc-b244-9e2b342a2579": {
+   "r": "gabled"
+  },
+  "4c7a095c-19f3-48f1-b425-ea9aac0316ad": {
+   "r": "gabled"
+  },
+  "cb4b1e44-0418-4692-a718-49adad13e160": {
+   "r": "gabled"
+  },
+  "daa851b9-b11a-4ee6-9737-dc0afa30e827": {
+   "r": "gabled"
+  }
+ }
+}

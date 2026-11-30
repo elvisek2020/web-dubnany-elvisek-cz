@@ -1,0 +1,99 @@
+[
+ {
+  "name": "Kostel sv. Josefa",
+  "lat": 48.92255,
+  "lon": 17.10902,
+  "text": "Barvy a tvar věže podle fotek z kudyznudy.cz (lokální podklad, nezveřejňuje se), půdorys a natočení z OSM (way 149227847) a ortofota ČÚZK: loď z. – v., krémová fasáda s bílými lizénami, červenooranžové tašky, hranolová věž v průčelí na západ k silnici s hodinami a štíhlou měděnou jehlou s patinou, na východě půlkruhový presbytář. Výšky z DMP OK (medián 12,7 m, p90 15,2 m) a poměrů na fotce: zdi lodi ~10 m, hřeben ~15 m, římsa věže ~21 m, špička ~30 m. Okna lodi styl 4 (vysoká oblouková okna, kontrola 30. 11.).",
+  "spec": {
+   "wc": [232, 221, 176],
+   "rc": [200, 90, 62],
+   "r": "gabled",
+   "h": 10,
+   "rh": 5,
+   "face": [48.92255, 17.10845],
+   "towers": [
+    {
+     "at": "front",
+     "w": 5.5,
+     "h": 21,
+     "top": "spire",
+     "to": 30,
+     "tc": [62, 100, 88],
+     "clock": 1
+    }
+   ],
+   "win": 4
+  }
+ },
+ {
+  "name": "Fara",
+  "lat": 48.9228,
+  "lon": 17.10894,
+  "text": "Fara severně od kostela (OSM way 149227850): okrová budova s červenou valbovou střechou podle fotky z kudyznudy.cz (vlevo od průčelí kostela) a ortofota ČÚZK. Dvě patra (fotka), DMP OK medián 7,3 m / p90 10,8 m: okap 6,5 m, hřeben ~10,8 m.",
+  "spec": {
+   "wc": [222, 190, 98],
+   "rc": [176, 70, 48],
+   "r": "hipped",
+   "h": 6.5,
+   "rh": 4.3
+  }
+ },
+ {
+  "name": "Kulturní dům a Městský úřad",
+  "lat": 48.9179,
+  "lon": 17.09544,
+  "text": "Barvy z fotek uživatele (lokální podklad, nezveřejňuje se): pískově béžový obklad, lososové pilíře u pásu oken, tmavá vínová střecha. Půdorys OSM way 113588677. Tvar a výšky z ortofota a DMP OK (kontrola 30. 11.): přední křídlo valbová střecha, okap ~10 m; sál ~14 m; jevištní věž vzadu ~18,5 m. RÚIAN 4 podlaží.",
+  "spec": {
+   "wc": [206, 188, 158],
+   "rc": [140, 68, 58],
+   "r": "hipped",
+   "h": 10,
+   "rh": 3.5,
+   "win": 8,
+   "zones": [
+    {
+     "poly": [
+      [48.917971, 17.095252],
+      [48.917988, 17.095496],
+      [48.918077, 17.095482],
+      [48.918061, 17.095238]
+     ],
+     "h": 18.5
+    },
+    {
+     "poly": [
+      [48.91781, 17.095277],
+      [48.917827, 17.095521],
+      [48.918131, 17.095474],
+      [48.918115, 17.09523]
+     ],
+     "h": 14
+    }
+   ]
+  }
+ },
+ {
+  "name": "ZŠ Dubňany – severní budova",
+  "lat": 48.910585,
+  "lon": 17.099597,
+  "text": "Hodonínská 925 (Overture 4ee4a0c9…): na ortofotu valbové a sedlové střechy z červených tašek, řez DMP okap ~10 m, hřeben ~13 m.",
+  "spec": {
+   "r": "hipped",
+   "h": 10,
+   "rh": 3,
+   "rc": [199, 95, 56]
+  }
+ },
+ {
+  "name": "ZŠ Dubňany – jižní budova",
+  "lat": 48.910104,
+  "lon": 17.098894,
+  "text": "Overture 44085e1e…: valbová střecha z červených tašek (ortofoto), výška podle DMP (odhad).",
+  "spec": {
+   "r": "hipped",
+   "h": 11,
+   "rh": 3.5,
+   "rc": [198, 102, 56]
+  }
+ }
+]
