@@ -12,7 +12,8 @@
 #   IZOMAPA_SSH=uzivatel@server        IZOMAPA_DIR=/cesta/k/projektu/na/serveru
 # Přerušená publikace se při dalším spuštění dokončí do stejného adresáře (build/publikace.verze).
 # Nezměněné soubory se díky --link-dest jen pevně propojí s předchozí verzí, nezabírají místo navíc.
-# Kompatibilní s /bin/bash 3.2 (macOS) a s openrsync.
+# Kompatibilní s /bin/bash 3.2 (macOS). Potřebuje GNU rsync (na macOS `brew install rsync`): openrsync,
+# který je v macOS jako /usr/bin/rsync, se se serverovým rsync 3.x u tisíců souborů náhodně zasekne.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -38,8 +39,11 @@ set -a; . ./.env; set +a
 : "${IZOMAPA_SSH:?chybí IZOMAPA_SSH v .env}"
 : "${IZOMAPA_DIR:?chybí IZOMAPA_DIR v .env}"
 
-RSYNC=/usr/bin/rsync
-[ -x "$RSYNC" ] || RSYNC="$(command -v rsync)" || die "chybí rsync"
+RSYNC=""
+for r in /opt/homebrew/bin/rsync /usr/local/bin/rsync "$(command -v rsync || true)"; do
+  if [ -x "$r" ] && ! "$r" --version 2>&1 | grep -qi openrsync; then RSYNC="$r"; break; fi
+done
+[ -n "$RSYNC" ] || die "chybí GNU rsync (macOS: brew install rsync). openrsync z macOS se u tisíců souborů zasekává"
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=10"
 REL="$IZOMAPA_DIR/releases"
 remote() { $SSH "$IZOMAPA_SSH" "$@"; }
@@ -110,6 +114,10 @@ PY
   fi
 fi
 
+# Konfliktní kopie od synchronizace (iCloud Drive a spol. při přepsání souboru vyrobí „název 2.webp“).
+# Izomapa takové názvy nevyrábí, na server nepatří a zdvojnásobily by release.
+KOPIE="$(find "$SRC" -type f -name '* [2-9].*' | head -3)"
+[ -z "$KOPIE" ] || die "v $SRC/ jsou konfliktní kopie od synchronizace (např. ${KOPIE%%$'\n'*}). Smaž je, nebo dej projekt mimo synchronizovanou složku"
 # verze.json: verze mapy, ze kterého commitu vznikla a s jakým upstreamem (vrací /verze.json).
 VERZE="$VERZE" COMMIT="$COMMIT" UPSTREAM="$UPSTREAM" DIRTY="$DIRTY" REZIM="$REZIM" SRC="$SRC" python3 -I - <<'PY'
 import json, os, time

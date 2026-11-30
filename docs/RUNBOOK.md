@@ -33,6 +33,11 @@ Obecný provozní postup. Hodnoty konkrétního serveru (adresa, uživatel, cest
 **Přerušené nahrávání:** spusť `deploy/publikuj.sh` znovu, naváže do stejného adresáře
 (`build/publikace.verze`).
 
+**Build stroj s macOS:** `publikuj.sh` potřebuje GNU rsync (`brew install rsync`). Systémový
+`/usr/bin/rsync` je openrsync a se serverovým rsync 3.x se u tisíců souborů náhodně zasekne.
+Repo nepatří do složky synchronizované s iCloud Drive (výchozí `~/Documents`): při přepsání dlaždic
+vyrábí kopie `název 2.webp`. `publikuj.sh` takový `site/` odmítne nahrát.
+
 ## 3. Návrat
 
 - **Mapa:** přepnout `releases/current` zpět na předchozí verzi stejným příkazem jako v postupu C.
