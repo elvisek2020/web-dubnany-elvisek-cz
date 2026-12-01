@@ -6,25 +6,40 @@
   "Dubňany"
  ],
  "podtitul": "Dubňany a Jarohněvice z otevřených dat, ve stylu SimCity 2000.",
- "popis": "Izometrická pixel-art mapa Dubňan a Jarohněvic ve stylu SimCity 2000. Roční období, den a noc, počasí, MHD a příběhy míst.",
+ "popis": "Izometrická pixel-art mapa Dubňan, Jarohněvic a okolí ve stylu SimCity 2000. Roční období, den a noc, počasí, MHD a příběhy míst.",
  "url": "https://dubnany.elvisek.cz",
  "pohled": [48.91867, 17.09503, 2.55],
  "nazev_obce_priblizeni": 2,
+ "oddaleni_mapa": true,
+ "skryte_casti": ["Brněnské náměstí"],
  "stred": [17.083349, 48.911886],
  "polovina": 1150.0,
  "ctverce": [
+  [-2, 2],
   [-1, 2],
   [0, 2],
   [1, 2],
+  [2, 2],
+  [-2, 1],
   [-1, 1],
   [0, 1],
   [1, 1],
+  [2, 1],
+  [-2, 0],
   [-1, 0],
   [0, 0],
   [1, 0],
+  [2, 0],
+  [-2, -1],
   [-1, -1],
   [0, -1],
-  [1, -1]
+  [1, -1],
+  [2, -1],
+  [-2, -2],
+  [-1, -2],
+  [0, -2],
+  [1, -2],
+  [2, -2]
  ],
  "rozliseni": "detailni",
  "azimut": 180,
@@ -46,9 +61,9 @@
   {
    "nazev": "Hodonín",
    "url": "https://hodonin.paulhubiss.cz",
-   "_zdroj": "silnice II/431 na jižním okraji mapy (Overture/OSM)",
-   "lat": 48.88069,
-   "lon": 17.114
+   "_zdroj": "silnice II/431 (Brněnská) na jižním okraji mapy (Overture/OSM)",
+   "lat": 48.85988,
+   "lon": 17.12086
   },
   {
    "nazev": "Kyjov",
@@ -61,17 +76,9 @@
    "nazev": "Ratíškovice",
    "url": "https://www.ratiskovice.com/",
    "target": "_blank",
-   "_zdroj": "silnice III/4254 na východním okraji mapy (Overture/OSM), web obce z Wikidat Q2352852",
-   "lat": 48.91926,
-   "lon": 17.1305
-  },
-  {
-   "nazev": "Mutěnice",
-   "url": "https://mutenice.cz/",
-   "target": "_blank",
-   "_zdroj": "silnice III/4254 na západním okraji mapy (Overture/OSM), web obce z Wikidat Q2521029",
-   "lat": 48.90866,
-   "lon": 17.03619
+   "_zdroj": "silnice III/4258 (Rohatecká) na východním okraji mapy (Overture/OSM), web obce z Wikidat Q2352852",
+   "lat": 48.91912,
+   "lon": 17.16194
   }
  ],
  "dalsi_zdroje": [
@@ -80,5 +87,6 @@
    "url": "https://github.com/elvisek2020/web-dubnany-elvisek-cz"
   }
  ],
- "les_zrnitost": true
+ "les_zrnitost": true,
+ "doplnky": {"dubnany_mista": true}
 }

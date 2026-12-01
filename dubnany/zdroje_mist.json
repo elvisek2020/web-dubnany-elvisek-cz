@@ -1,0 +1,756 @@
+{
+ "popis": "Původ poloh a textů v mista.json (návrh z rešerše; fakta ověřuje uživatel). Polohy jen z OSM/Overture, Wikidat, Památkového katalogu, RÚIAN, ZABAGED a ortofota ČÚZK.",
+ "mista": [
+  {
+   "id": "P01",
+   "nazev": "Kostel sv. Josefa",
+   "kategorie": "dominanta",
+   "lat": 48.92255,
+   "lon": 17.10902,
+   "zdroj_polohy": "Wikidata",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "http://www.farnostdubnany.cz/zivot-ve-farnosti/historie-kostela",
+    "https://farnostdubnany.webnode.cz/historie/",
+    "https://www.wikidata.org/wiki/Q27923754"
+   ],
+   "text": "Kostel stojí na místě kaple z roku 1720, jejíž zeď se po zimě 1876 začala naklánět. Farář Václav Oharek prosazoval novostavbu téměř deset let; stavět se začalo v březnu 1885 a v říjnu téhož roku kostel vysvětil brněnský biskup František Sáleský Bauer. Věžní hodiny přibyly roku 1896."
+  },
+  {
+   "id": "P02",
+   "nazev": "Fara",
+   "kategorie": "dominanta",
+   "lat": 48.92275,
+   "lon": 17.10888,
+   "zdroj_polohy": "OSM way 149227850 (building=civic, name=Farnost Dubňany, ref:ruian:building=13586564) / RÚIAN adresní místo 13676423 (Komenského 377) přes Overture address b2bb29e7-e8c4-4bb6-a38d-e3d261907195",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://cs.wikipedia.org/wiki/Římskokatolická_farnost_Dubňany",
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "Nová fara vznikla roku 1859 vedle kostela, původní stála od roku 1754 u školy. Kostel, fara, farní zahrada, hřbitov a smuteční síň dnes tvoří jeden sakrální areál."
+  },
+  {
+   "id": "P03",
+   "nazev": "Socha sv. Jana Nepomuckého",
+   "kategorie": "pamatka",
+   "lat": 48.920148,
+   "lon": 17.102344,
+   "zdroj_polohy": "Wikidata / Památkový katalog",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.wikidata.org/wiki/Q37182507"
+   ],
+   "text": "Barokní socha z roku 1797 stojí v parku v centru města a je zapsanou kulturní památkou."
+  },
+  {
+   "id": "P04",
+   "nazev": "Socha sv. Vendelína",
+   "kategorie": "pamatka",
+   "lat": 48.915298,
+   "lon": 17.099017,
+   "zdroj_polohy": "Wikidata / Památkový katalog",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.wikidata.org/wiki/Q37182585"
+   ],
+   "text": "Socha patrona pastýřů a venkovského lidu z roku 1763 stojí v soukromé zahradě v ulici Hodonínská, veřejnosti není volně přístupná."
+  },
+  {
+   "id": "P05",
+   "nazev": "Socha sv. Libora",
+   "kategorie": "pamatka",
+   "lat": 48.95579,
+   "lon": 17.14187,
+   "zdroj_polohy": "Wikidata Q37182554; Památkový katalog kat. č. 1000153049_0011 (ÚSKP 19979/7-2214, socha v areálu kostela Všech svatých v Miloticích)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://farnostdubnany.webnode.cz/historie/",
+    "https://www.wikidata.org/wiki/Q37182554",
+    "https://pamatkovykatalog.cz/ (kat. č. 1000153049_0011)"
+   ],
+   "text": "Sochu dala zhotovit Marie Antonie z Lichtenštejna. Původně stála u Jarohněvického rybníka a hleděla k němu, při stavbě železnice ji otočili k cestě; lidově se jí říkalo Liborek. Od roku 1987 je na zdi kostela Všech svatých v Miloticích, na hrázi zůstal jen podstavec.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "P09",
+   "nazev": "Kamenný kříž u čerpací stanice",
+   "kategorie": "pamatka",
+   "lat": 48.922041,
+   "lon": 17.100091,
+   "zdroj_polohy": "Wikidata / Památkový katalog",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.wikidata.org/wiki/Q37182526"
+   ],
+   "text": "Kamenný kříž z roku 1784 stojí u silnice směrem na Kyjov nedaleko čerpací stanice, kulturní památkou je od roku 1994."
+  },
+  {
+   "id": "P10",
+   "nazev": "Pomník obětem 1. a 2. světové války",
+   "kategorie": "pamatnik",
+   "lat": 48.91981,
+   "lon": 17.10245,
+   "zdroj_polohy": "OSM node 3111442952 (historic=memorial), park u sochy sv. Jana Nepomuckého; poloha z rešerše (vets.cz) o 300 m vedle",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.vets.cz/vpm/mista/obec/3021-dubnany/"
+   ],
+   "text": "Pomník nese jména padlých z 1. světové války. Za 2. světovou válku připomíná oběti koncentračních táborů včetně pěti židovských rodin z Dubňan a oběti náletů na obec v roce 1945."
+  },
+  {
+   "id": "P11",
+   "nazev": "Boží muka – pomník obětem 1. světové války",
+   "kategorie": "pamatnik",
+   "lat": 48.947789,
+   "lon": 17.093186,
+   "zdroj_polohy": "ortofoto ČÚZK: roh křižovatky silnice II/431 s odbočkou na Milotice (v OSM chybí; souřadnice původně z vets.cz, ověřeny na ortofotu)",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.vets.cz/vpm/mista/obec/3021-dubnany/"
+   ],
+   "text": "Boží muka z roku 1928 nesou prosbu za mír s letopočty 1914–1918 a připomínají oběti 1. světové války."
+  },
+  {
+   "id": "P12",
+   "nazev": "Pomník vojákům Rudé armády",
+   "kategorie": "pamatnik",
+   "lat": 48.9228,
+   "lon": 17.1086,
+   "zdroj_polohy": "ortofoto ČÚZK (kamenný pomník v malé oplocené ploše západně před farou, střed asi 48.92281, 17.10863) / ZABAGED vrstva Mohyla, pomník fid 8975452 (48.92279, 17.10855)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf",
+    "https://www.vets.cz/vpm/mista/obec/3021-dubnany/"
+   ],
+   "text": "Pomník se jmény padlých sovětských vojáků vznikl po osvobození v roce 1945."
+  },
+  {
+   "id": "P13",
+   "nazev": "Pamětní deska Josefa Chludila",
+   "kategorie": "pamatnik",
+   "lat": 48.92324,
+   "lon": 17.10732,
+   "zdroj_polohy": "RÚIAN adresní místo 13674617 (Komenského 182) přes Overture address, stavební objekt 13584758 / OSM way 149227825 (building=house)",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.vets.cz/vpm/mista/obec/3021-dubnany/"
+   ],
+   "text": "Horník Josef Chludil se narodil v Dubňanech roku 1898. Gestapo ho zatklo v roce 1942 a o dva roky později zemřel; připomíná ho deska a ulice Josefa Chludila.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "P14",
+   "nazev": "Výklenková kaple Božského Srdce Páně",
+   "kategorie": "pamatka",
+   "lat": 48.92026,
+   "lon": 17.07545,
+   "zdroj_polohy": "OSM node 3146221033 (historic=wayside_shrine, building=yes, name=Božské srdce Páně)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.hrady.cz/kostel-sv-josefa-dubnany"
+   ],
+   "text": "Drobná kaple z první poloviny 20. století na výjezdu z města k Mutěnicím."
+  },
+  {
+   "id": "P16",
+   "nazev": "Kulturní dům a Městský úřad",
+   "kategorie": "dominanta",
+   "lat": 48.9178,
+   "lon": 17.09542,
+   "zdroj_polohy": "OSM way 113588677 (budova; uzel n3828081512 amenity=townhall, name=Městský úřad Dubňany leží uvnitř) / RÚIAN adresní místo 25439316 (Nám. 15.dubna 1149), stavební objekt 24966355 / ZABAGED Úřad veřejné správy (Město Dubňany)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf",
+    "https://hodoninsky.denik.cz/zpravy/dubnany-slavi-padesate-vyroci-povyseni-na-mesto/"
+   ],
+   "text": "Kulturní dům vznikl v roce 1959 spolu se sídlištěm Lignit. Městský úřad se do něj přestěhoval v roce 1994 a od roku 2020 tu funguje kino-kavárna; v prosinci se před budovou zpívá na schodech."
+  },
+  {
+   "id": "P17",
+   "nazev": "Sídliště Lignit",
+   "kategorie": "dominanta",
+   "lat": 48.91741,
+   "lon": 17.09442,
+   "zdroj_polohy": "střed 9 bytových domů vyšších než 11 m (laser DMP ČÚZK, půdorysy Overture/OSM), 86 m od OSM node 2290832854 „Sídliště“",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "S rozvojem dolů vznikly v 50. letech hornické ubytovny a v roce 1960 sídliště Lignit. Počet obyvatel vzrostl z necelých 4 000 v roce 1950 na historické maximum přes 7 000 v roce 1962.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "H02",
+   "nazev": "Důl Alberti / Josef",
+   "kategorie": "historie",
+   "lat": 48.93424,
+   "lon": 17.10497,
+   "zdroj_polohy": "OSM way 431215529 (tourism=camp_site, name=Kemp Josef); OSM cesty name=Důl Josef (ways 127685346, 197656267, 306278508, 1267911618); text: portal.gov.cz rejstřík NNM 94843 ('v sousedství bývalého dolu Josef (nyní kemp Josef)')",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://moravske-karpaty.cz/prumysl/stavby/dulni-drahy/",
+    "https://www.openstreetmap.org/way/431215529"
+   ],
+   "text": "Baťův lignitový důl, po válce přejmenovaný na Josef, byl lanovkou propojený s Dolem Tomáš. Na jeho místě je dnes Kemp Josef.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "H04",
+   "nazev": "Důl 1. máj",
+   "kategorie": "historie",
+   "lat": 48.9295,
+   "lon": 17.12248,
+   "zdroj_polohy": "OSM way 304105326 (landuse=industrial, bez názvu) a ortofoto ČÚZK; ověřeno vůči OSM node 14004533875 (historic=mine, name=Důl Tomáš, 48.92688, 17.15331)",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.zdarbuh.cz/reviry/jld/otvirkova-dulni-dila-dolu-1-maj-v-dubnanech/"
+   ],
+   "text": "Důl začal jako baťovská štola Tomáš II. Těžní jáma byla v provozu od roku 1953 a těžba tu skončila v březnu 1984."
+  },
+  {
+   "id": "H05",
+   "nazev": "Důl 1. máj II",
+   "kategorie": "historie",
+   "lat": 48.91122,
+   "lon": 17.07015,
+   "zdroj_polohy": "OSM way 219946150 (landuse=industrial, 4,8 ha, bez názvu) a ortofoto ČÚZK; OSM node 4824881415 (man_made=mineshaft, disused, name='Důl 1.máj II HDD 176-VRT VV-5') 48.91111, 17.06754 na západním okraji areálu",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://lignitove-drahy.estranky.cz/clanky/dul-1.-maj-ii-dubnany/dul-1.-maj-ii-dubnany.html"
+   ],
+   "text": "Poslední dubňanský důl: kvůli tekoucím pískům se jáma hloubila zmrazováním hornin. Těžil od roku 1981 do 31. května 1994, kdy skončila 170 let dlouhá éra lignitu v Dubňanech; pod zemí zůstaly miliony tun zásob."
+  },
+  {
+   "id": "H06",
+   "nazev": "Důl Osvobození",
+   "kategorie": "historie",
+   "lat": 48.9056,
+   "lon": 17.1267,
+   "zdroj_polohy": "Overture/RÚIAN adresy v ulici 'Na Dole' (Hodonín 3973, 4402, 4038) a budovy areálu (Overture, OSM ways 350196xxx); ortofoto ČÚZK; OSM node 3810285040 (man_made=mineshaft, name='Důl osvobození - Jáma C - větrná') 48.90661, 17.13601",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://lignitove-drahy.estranky.cz/clanky/dul-1.-maj-dubnany/dul-1.-maj-dubnany.html"
+   ],
+   "text": "Důl postavený v letech 1953–1958 jako první zasáhl útlum těžby rozhodnutý na podzim 1990.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "H07",
+   "nazev": "Expozice hornictví a sklářství a Slovácká jizba",
+   "kategorie": "historie",
+   "lat": 48.92184,
+   "lon": 17.10415,
+   "zdroj_polohy": "OSM node 1287965384 (tourism=museum, name=Expozice hornictví a sklářství, ref:ruian:addr=13675567) / RÚIAN adresní místo 13675567 (Komenského 282), stavební objekt 13585703 (OSM way 149231434)",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.kudyznudy.cz/aktivity/expozice-hornictvi-a-sklarstvi"
+   ],
+   "text": "Expozice ukazuje štolu s nářadím a svítilnami, figuríny horníků a ukázky dubňanského skla a hornin. Ve Slovácké jizbě jsou místní kroje.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "J01",
+   "nazev": "Jarohněvice",
+   "kategorie": "historie",
+   "lat": 48.924084,
+   "lon": 17.073737,
+   "zdroj_polohy": "Wikidata",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.wikidata.org/wiki/Q44849268",
+    "https://hodoninsky.denik.cz/zpravy-region/po-zanikle-vsi-se-jmenuje-i-rybnik20100330/"
+   ],
+   "text": "Lidově Jaroňovice. V roce 1408 tu stála tvrz, dvůr, mlýn a kostel; středověká ves později zpustla a dnešní osada si nejspíš ponechala jen její jméno."
+  },
+  {
+   "id": "J02",
+   "nazev": "Zaniklá tvrz Jarohněvice",
+   "kategorie": "historie",
+   "lat": 48.94438,
+   "lon": 17.07417,
+   "zdroj_polohy": "Památkový katalog kat. č. 1001003347 'tvrziště Louky na Pískách' (bod GIS NPÚ, přírůstkový bod 88659); ISAD 31377",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.hrady.cz/tvrz-jarohnevice",
+    "https://cs.wikipedia.org/wiki/Jarohněvice_(Dubňany)"
+   ],
+   "text": "Tvrz je doložena roku 1408, po husitských válkách sloužila loupežníkům a v roce 1464 se uvádí jako hrad. Koncem 15. století zanikla.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "J03",
+   "nazev": "Jarohněvický dvůr",
+   "kategorie": "dominanta",
+   "lat": 48.9198,
+   "lon": 17.06536,
+   "zdroj_polohy": "OSM way 197049067 + way 462040320 (dlouhá budova, building=warehouse; RÚIAN stavební objekty 42314429 a 47320524 = Jarohněvice 1795, způsob využití: stavba pro výrobu a skladování) / ortofoto ČÚZK aktuální a archivní 2012",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://hodoninsky.denik.cz/zpravy-region/po-zanikle-vsi-se-jmenuje-i-rybnik20100330/"
+   ],
+   "text": "Vrchnostenský dvůr stojí na dnešním místě nejméně od roku 1576 a podle historika Václava Ilčíka patřil k největším na Moravě.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "J05",
+   "nazev": "Jarohněvický rybník",
+   "kategorie": "priroda",
+   "lat": 48.92711,
+   "lon": 17.0634,
+   "zdroj_polohy": "Wikidata",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://cs.wikipedia.org/wiki/Jarohněvický_rybník",
+    "https://www.wikidata.org/wiki/Q96161080",
+    "https://www.openstreetmap.org/#map=15/48.9260/17.0640"
+   ],
+   "text": "Největší rybník v okrese Hodonín, přezdívaný Dubňanské moře. Podle obrysu v OpenStreetMap má vodní plocha asi 88 ha. V 18. století byl ještě větší, ve 2. polovině 19. století ho vypustili a v 50. letech 20. století obnovili. Slouží k chovu ryb, ochraně před povodněmi a je významným ptačím územím.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "J06",
+   "nazev": "Bývalé nádraží Dubňany",
+   "kategorie": "historie",
+   "lat": 48.92368,
+   "lon": 17.07462,
+   "zdroj_polohy": "OSM way 197049060 (building=hotel, name=Penzion Nádraží Dubňany, ref:ruian:building=13587501) / RÚIAN adresní místo 13677365 (Jarohněvice 476) / Wikidata Q25412025 (zrušená železniční zastávka Dubňany, 48.923594, 17.074543)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://egeon.cz/cile/4697/byvala-zeleznicni-stanice-dubnany?c=1115"
+   ],
+   "text": "Po trati Mutěnice–Dubňany–Kyjov jezdily osobní vlaky v letech 1900–2004. Nádraží leželo daleko od centra, dnes vede místo kolejí cyklostezka Mutěnka a v budově je občerstvení a penzion."
+  },
+  {
+   "id": "J07",
+   "nazev": "Základy románského kostela",
+   "kategorie": "historie",
+   "lat": 48.94318,
+   "lon": 17.07849,
+   "zdroj_polohy": "Památkový katalog kat. č. 2000008501 'středověké Jarohněvice' (ZSV Kostelisko, bod GIS NPÚ, přírůstkový bod 88662); ISAD 31376 'Kostelisko – ZSV, Zadní Louky, Louky od Valů'",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.soupispamatek.com/okres_hodonin/foto/dubnany/dubnany.htm"
+   ],
+   "text": "V září 1927 tu archeologové odkryli základy vyhořelého kostela ze 13. století a kosterní pozůstatky z okolního hřbitova.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "N03",
+   "nazev": "Močidla",
+   "kategorie": "priroda",
+   "lat": 48.915,
+   "lon": 17.1032,
+   "zdroj_polohy": "OSM way 51265471 (Močidla I, wikidata Q96181016) a way 51265472 (Močidla II, wikidata Q96159481)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "Rybníky s odpočinkovou zónou a altánem s výhledem do krajiny."
+  },
+  {
+   "id": "N05",
+   "nazev": "Náklo",
+   "kategorie": "priroda",
+   "lat": 48.93778,
+   "lon": 17.13716,
+   "zdroj_polohy": "OSM node 672184979 (natural=peak, name=Náklo, ele=265, source=cuzk:zm10), Wikidata Q12041557",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf",
+    "https://www.openstreetmap.org/node/672184979",
+    "https://www.wikidata.org/wiki/Q12041557"
+   ],
+   "text": "Návrší Náklo (265 m) mezi Dubňany a Ratíškovicemi, lokalita hlaváčku jarního. Nejvyšší bod katastru Dubňan (262 m) leží asi 600 m západně od vrcholu.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "N06",
+   "nazev": "Cyklostezka Mutěnka",
+   "kategorie": "priroda",
+   "lat": 48.92505,
+   "lon": 17.07684,
+   "zdroj_polohy": "OSM relation 48932 (route=bicycle, name=Mutěnka, network=rcn), bod na way 24405430 (highway=cycleway, railway=abandoned)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "Cyklostezka po tělese zrušené trati Mutěnice–Dubňany–Kyjov navazuje na Moravské vinařské stezky."
+  },
+  {
+   "id": "N07",
+   "nazev": "Fotovoltaická elektrárna Dubňany",
+   "kategorie": "dominanta",
+   "lat": 48.9228,
+   "lon": 17.08792,
+   "zdroj_polohy": "ZABAGED Elektrárna (plocha), solární, fid 477594952, licence ERÚ 03280_T11, výkon 2,164 MW, 6,99 ha / OSM way 197136881 (power=generator, solar, 7,06 ha)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf",
+    "https://geoportal.cuzk.gov.cz/ (ZABAGED, elektrárna fid 477594952)"
+   ],
+   "text": "Elektrárna s více než 12 000 panely a výkonem 2,164 MW, uvedená do provozu v říjnu 2008, byla na podzim 2008 krátce největší fotovoltaickou elektrárnou v Česku.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "N08",
+   "nazev": "Dubňanská hora",
+   "kategorie": "priroda",
+   "lat": 48.92245,
+   "lon": 17.037,
+   "zdroj_polohy": "ortofoto ČÚZK (řada vinných sklepů podél cesty); k.ú. Mutěnice podle RÚIAN; OSM pomístní názvy 'Pod Dubňanskou horou' (nodes 3798372305, 13428656661), 'Nivky pod Dubňanskou horou' (node 3086341235), OSM node 10992277998 'Sklípek pod Dubňanskou horou'",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://dubnany.eu/vinohradnictvi-a-vinarstvi"
+   ],
+   "text": "Viniční trať a ulička vinných sklepů na katastru Mutěnic, kterou obhospodařují převážně Dubňané. Spolek vinařů tu pořádá otevřené sklepy.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "V05",
+   "nazev": "ZUŠ, knihovna a Kulturní a informační centrum",
+   "kategorie": "vybavenost",
+   "lat": 48.92164,
+   "lon": 17.10401,
+   "zdroj_polohy": "OSM way 149227824 (amenity=library, name=Městská knihovna, wikidata Q114625767; uvnitř je uzel n4208934497 tourism=information, name=Kulturní a informační centrum Města Dubňany) / RÚIAN adresní místo 13675567 (Komenského 282)",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "Budova staré školy dnes slouží ZUŠ, městské knihovně a informačnímu centru s expozicí hornictví a sklářství. Obecní knihovna funguje od roku 1921.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  },
+  {
+   "id": "V06",
+   "nazev": "Sportcentrum Želva",
+   "kategorie": "dominanta",
+   "lat": 48.91101,
+   "lon": 17.09878,
+   "zdroj_polohy": "OSM way 86322993 (leisure=sports_hall, name=Sportcentrum Želva, ref:ruian:building=26194538) / RÚIAN adresní místo 26706326 (Hodonínská 1680)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "Sportovní hala z roku 2003 s kuželnou, bowlingem, squashem, posilovnou a restaurací."
+  },
+  {
+   "id": "V07",
+   "nazev": "Stadion FK Baník Dubňany",
+   "kategorie": "vybavenost",
+   "lat": 48.91176,
+   "lon": 17.09957,
+   "zdroj_polohy": "OSM way 113588670 (leisure=pitch, sport=soccer) / ZABAGED Tribuna fid 11051938946744320 (podél západní strany tohoto hřiště) a areál Hřiště fid 477598187",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://cs.wikipedia.org/wiki/FK_Baník_Dubňany"
+   ],
+   "text": "Fotbalový klub založený roku 1924 v hostinci U Dubu nese od roku 1949 hornické jméno Baník. Stadion pojme 1 200 diváků."
+  },
+  {
+   "id": "V08",
+   "nazev": "Přírodní areál",
+   "kategorie": "vybavenost",
+   "lat": 48.91131,
+   "lon": 17.09743,
+   "zdroj_polohy": "ZABAGED Areál účelové zástavby, typ letní scéna, fid 58989034046750720 (0,16 ha) / OSM node 13532260126 (amenity=stage, 48.91097, 17.09751) / RÚIAN adresní místo 73479241 (Sportovní 1766)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "Amfiteátr se dvěma pódii, kde se konají Slavnosti města a letní akce."
+  },
+  {
+   "id": "V09",
+   "nazev": "Koupaliště",
+   "kategorie": "dominanta",
+   "lat": 48.91528,
+   "lon": 17.09446,
+   "zdroj_polohy": "OSM relation 7608574 (leisure=water_park, name=Městské koupaliště Dubňany) / ZABAGED areál Koupaliště fid 477591876 / ortofoto ČÚZK",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "Koupaliště s 50m bazénem, bazénem pro neplavce a tobogánem prošlo velkou rekonstrukcí v roce 2020."
+  },
+  {
+   "id": "V10",
+   "nazev": "Sokolovna",
+   "kategorie": "vybavenost",
+   "lat": 48.92082,
+   "lon": 17.10148,
+   "zdroj_polohy": "OSM way 149231471 (leisure=sports_centre, name=Sokolovna Dubňany, ref:ruian:building=13589156) / RÚIAN adresní místo 13679015 (Lipová 653)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "Sokolovna otevřená roku 1921 sloužila po roce 1948 jako sklad, Sokolu se vrátila po roce 1989."
+  },
+  {
+   "id": "F01",
+   "nazev": "Okna Macek a.s.",
+   "kategorie": "podnik",
+   "lat": 48.92109,
+   "lon": 17.07506,
+   "zdroj_polohy": "OSM way 149230521 (building=warehouse, 3 507 m²) v OSM way 219946121 (landuse=industrial, name=Okna Macek) / RÚIAN adresní místo 27401693 (Nádražní 1701)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.finmag.cz/obchodni-rejstrik/26906724-okna-macek-a-s"
+   ],
+   "text": "Výrobce oken a dveří působící od roku 1996 je největším zaměstnavatelem ve městě."
+  },
+  {
+   "id": "F02",
+   "nazev": "Minipivovar Dubňák a Restaurace U Kače",
+   "kategorie": "podnik",
+   "lat": 48.91645,
+   "lon": 17.09784,
+   "zdroj_polohy": "OSM way 149227116 (budova Nádražní 7, ref:ruian:building=13583131; uvnitř OSM node 7717256709 craft=brewery, name=Pivovar Dubňák a node 7729116134 amenity=restaurant, name=U Kače) / RÚIAN adresní místo 13672991 (Nádražní 7)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.pivovary.info/?p=70713",
+    "https://www.pivnici.cz/pivovar/dubnak/"
+   ],
+   "text": "Řemeslný minipivovar uvařil první várku 9. září 2019 a vaří spodně i svrchně kvašená piva."
+  },
+  {
+   "id": "FH1",
+   "nazev": "Sklárna Horní huť",
+   "kategorie": "historie",
+   "lat": 48.92781,
+   "lon": 17.0873,
+   "zdroj_polohy": "OSM way 219940178 (budova 1 786 m², laser 0,2–5,9 m = ruina; RÚIAN stavební objekt 48920550, průmyslový objekt 4 224 m², bez č. p.) v OSM way 219940183 (landuse=industrial) / ZABAGED Tovární komín fid 9264010 (51 m, 48.92802, 17.08769) / ortofoto ČÚZK aktuální a archivní 2012",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.geocaching.com/geocache/GC58B4X_sklarna-dubnany",
+    "https://rejstrik.penize.cz/63496739-sklarna-dubnany-s-r-o-v-likvidaci"
+   ],
+   "text": "Sklárna založená roku 1868 vyráběla duté sklo, láhve a sklenice. Ve 30. letech ji obnovil Bedřich Vrtal z Kyjova, po válce byla znárodněna a výroba skončila po roce 2000.",
+   "schvaleno": "1. 12. 2026 (kontrola míst)"
+  }
+ ],
+ "vynechano": [
+  {
+   "id": "P06",
+   "nazev": "Sokl sochy sv. Libora",
+   "kategorie": "pamatka",
+   "lat": 48.9221,
+   "lon": 17.06087,
+   "zdroj_polohy": "Památkový katalog kat. č. 2000010067 (ÚSKP 19979/7-2214), bod GIS NPÚ (přírůstkový bod 6123, 'torzo podstavce'); OSM node 3111442960 (historic=wayside_cross) 48.92211, 17.06088",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://farnostdubnany.webnode.cz/historie/"
+   ],
+   "text": "Na podstavci, kde dřív stála socha sv. Libora, je dnes křížek s obrázkem světce.",
+   "duvod": "Vyřazeno při kontrole (1. 12.)."
+  },
+  {
+   "id": "P07",
+   "nazev": "Kříž u Jarohněvic",
+   "kategorie": "pamatka",
+   "lat": 48.920625,
+   "lon": 17.06551,
+   "zdroj_polohy": "Wikidata / Památkový katalog",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.wikidata.org/wiki/Q37182568",
+    "https://farnostdubnany.webnode.cz/historie/"
+   ],
+   "text": "",
+   "duvod": "bez textu příběhu"
+  },
+  {
+   "id": "P08",
+   "nazev": "Kamenný kříž na kyjovské silnici (sever)",
+   "kategorie": "pamatka",
+   "lat": 48.92744,
+   "lon": 17.099327,
+   "zdroj_polohy": "Wikidata / Památkový katalog",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.wikidata.org/wiki/Q37182541"
+   ],
+   "text": "Jeden ze dvou kamenných křížů z 80. let 18. století při silnici na Kyjov, kulturní památka od roku 1994.",
+   "duvod": "Podle Památkového katalogu je tento kříž z roku 1833; kříž z roku 1784 „zvaný Podéšťův“ je ten jižní (Q37182526). Text rešerše k tomuto kříži nepatří."
+  },
+  {
+   "id": "P15",
+   "nazev": "Reliéf v duchu socialistického realismu",
+   "kategorie": "pamatnik",
+   "lat": 48.91757,
+   "lon": 17.0955,
+   "zdroj_polohy": "Wikidata Q44849583 (Nám. 15. dubna); určení místa podle Wikimedia Commons, soubor 'Dubňany, socialistický realismus.jpg' (2011, kategorie Náměstí 15. dubna, souřadnice snímku 48.917469, 17.095161)",
+   "jistota": "nizka",
+   "zdroje_textu": [
+    "https://www.soupispamatek.com/okres_hodonin/foto/dubnany/dubnany.htm"
+   ],
+   "text": "",
+   "duvod": "Poloha nejistá (jen podle fotky z Commons), bez textu."
+  },
+  {
+   "id": "H01",
+   "nazev": "Doly Jiříkovsko, Antonie, Rudolf, Marie, Pomoc Boží",
+   "kategorie": "historie",
+   "lat": null,
+   "lon": null,
+   "zdroj_polohy": "rešerše",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.soupispamatek.com/okres_hodonin/foto/dubnany/dubnany.htm"
+   ],
+   "text": "Lignitové doly z druhé poloviny 19. století; Pomoc Boží z roku 1899 byla první českou těžařskou společností v obci.",
+   "duvod": "poloha nenalezena"
+  },
+  {
+   "id": "H03",
+   "nazev": "Důl Hugo",
+   "kategorie": "historie",
+   "lat": null,
+   "lon": null,
+   "zdroj_polohy": "rešerše",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://moravske-karpaty.cz/prumysl/stavby/dulni-drahy/"
+   ],
+   "text": "Jeden z Baťových lignitových dolů ze 30. let 20. století.",
+   "duvod": "poloha nenalezena"
+  },
+  {
+   "id": "H08",
+   "nazev": "Hornický památník",
+   "kategorie": "historie",
+   "lat": null,
+   "lon": null,
+   "zdroj_polohy": "rešerše",
+   "jistota": "stredni",
+   "zdroje_textu": [],
+   "text": "",
+   "duvod": "bez textu příběhu"
+  },
+  {
+   "id": "J04",
+   "nazev": "Dub u Jarohněvického dvora",
+   "kategorie": "priroda",
+   "lat": null,
+   "lon": null,
+   "zdroj_polohy": "rešerše",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "http://www.fotodoma.cz/ho-dubnany/"
+   ],
+   "text": "",
+   "duvod": "bez textu příběhu"
+  },
+  {
+   "id": "J08",
+   "nazev": "Elektrárna v Jarohněvicích (historická)",
+   "kategorie": "historie",
+   "lat": null,
+   "lon": null,
+   "zdroj_polohy": "rešerše",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "Po 1. světové válce obec elektrifikovala jihomoravská elektrárna v Jarohněvicích.",
+   "duvod": "poloha nenalezena"
+  },
+  {
+   "id": "N01",
+   "nazev": "Doubrava",
+   "kategorie": "priroda",
+   "lat": 48.91255,
+   "lon": 17.07863,
+   "zdroj_polohy": "Overture/OSM lesní plochy; RÚIAN vrstva EVL Hodonínská Dúbrava (kód 7882955), v k.ú. Dubňany 476 ha",
+   "jistota": "nizka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "Převážně dubový les, podle kterého má město jméno i dubový list ve znaku. Městu patří 225 ha lesa.",
+   "duvod": "Název „Doubrava“ v datech není, bod jen odhadem v největším lese (EVL Hodonínská Dúbrava)."
+  },
+  {
+   "id": "V02",
+   "nazev": "ZŠ Dubňany",
+   "kategorie": "vybavenost",
+   "lat": 48.91048,
+   "lon": 17.09905,
+   "zdroj_polohy": "OSM way 86322995 (building=school, ref:ruian:building=13591819) v areálu OSM way 1475048750 (amenity=school, name=Základní škola Dubňany) / RÚIAN adresní místo 13681672 (Hodonínská 925) / ZABAGED Škola (IZO 118600672)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "",
+   "duvod": "bez textu příběhu"
+  },
+  {
+   "id": "V11",
+   "nazev": "Zdravotní středisko Na Močidlech",
+   "kategorie": "vybavenost",
+   "lat": 48.91602,
+   "lon": 17.10028,
+   "zdroj_polohy": "OSM way 149227851 (amenity=doctors, name=Zdravotní středisko) / RÚIAN adresní místo 13687671 (U Zdravotního střediska 1542) / ZABAGED Zdravotnické zařízení (Sdružení lékařů)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "",
+   "duvod": "bez textu příběhu"
+  },
+  {
+   "id": "V12",
+   "nazev": "Hřbitov a smuteční síň",
+   "kategorie": "vybavenost",
+   "lat": 48.92228,
+   "lon": 17.11007,
+   "zdroj_polohy": "ZABAGED Hřbitov fid 477599071 (1,86 ha) / OSM way 113588705 (landuse=cemetery) / Wikidata Q107050174 a Q107052267 (dvě části hřbitova)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "",
+   "duvod": "bez textu příběhu"
+  },
+  {
+   "id": "V14",
+   "nazev": "Hasičská zbrojnice",
+   "kategorie": "vybavenost",
+   "lat": 48.91958,
+   "lon": 17.10219,
+   "zdroj_polohy": "OSM way 149227280 (building=civic; uvnitř OSM node 13970694749 amenity=fire_station) / RÚIAN adresní místo 13675621 (Komenského 288) / ZABAGED Hasičská zbrojnice (JPO 625109)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
+   ],
+   "text": "",
+   "duvod": "bez textu příběhu"
+  },
+  {
+   "id": "F07",
+   "nazev": "Penzion v bývalém nádraží",
+   "kategorie": "podnik",
+   "lat": 48.92368,
+   "lon": 17.07462,
+   "zdroj_polohy": "OSM way 197049060 (tourism=hotel, name=Penzion Nádraží Dubňany, disused=yes) / RÚIAN stavební objekt 13587501 (Jarohněvice 476)",
+   "jistota": "vysoka",
+   "zdroje_textu": [
+    "https://egeon.cz/cile/4697/byvala-zeleznicni-stanice-dubnany?c=1115"
+   ],
+   "text": "",
+   "duvod": "stejná budova jako bývalé nádraží (J06), jeden špendlík"
+  },
+  {
+   "id": "FH2",
+   "nazev": "Sklárna Dolní huť",
+   "kategorie": "historie",
+   "lat": null,
+   "lon": null,
+   "zdroj_polohy": "rešerše",
+   "jistota": "stredni",
+   "zdroje_textu": [
+    "https://www.geocaching.com/geocache/GC58B4X_sklarna-dubnany"
+   ],
+   "text": "Druhá dubňanská sklárna, od roku 1875 ve vlastnictví firmy Schreiber, byla roku 1932 prodána k demolici.",
+   "duvod": "poloha nenalezena"
+  }
+ ]
+}
