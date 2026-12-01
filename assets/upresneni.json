@@ -444,17 +444,23 @@
    "cls": "mateřská škola"
   },
   "030e5978-7661-4dc7-a24d-044014728966": {
-   "r": "hipped",
-   "rs": "pitched",
-   "rc": [
-    88,
-    91,
-    96
-   ],
+   "r": "flat",
+   "rs": "flat",
    "wc": [
     240,
     240,
     236
+   ]
+  },
+  "e6047278-cad4-4044-9772-d3d3c851f902": {
+   "r": "flat",
+   "rs": "flat"
+  },
+  "up-roof-0": {
+   "rc": [
+    70,
+    74,
+    80
    ]
   }
  },
@@ -464,5 +470,63 @@
   "fe12386a-c0ae-4315-b9d1-272c6ccce2dc"
  ],
  "_zdroj_b_fasady": "Barvy fasád domů na sídlišti Lignit podle dronových fotek uživatele (podklady/dron, 15. 8. 2024 a 15. 6. 2025); MŠ 2 = civic 7786157b (uživatel 1. 12. 2026).",
- "_zdroj_b_za_stadionem_1279": "Za Stadionem 1279 (Overture 030e5978): šedá plechová střecha s valbou, bílá fasáda podle dronové fotky uživatele (podklady/dron/dum za stadionem 1279 a 1280.jpg)"
+ "_zdroj_b_za_stadionem_1279": "Za Stadionem 1279 (Overture 030e5978) a 1278 (e6047278): ploché střechy (uživatel 1. 12. 2026); u 1279 bílá fasáda a pergola s tmavě šedým plechem na jižní straně, v zahradě zahradní domek s fotovoltaikou – polohy a rozměry odhadnuté z dronové fotky uživatele",
+ "roofs": [
+  {
+   "id": "pergola-1279",
+   "line": [
+    [
+     48.914966,
+     17.096612
+    ],
+    [
+     48.914988,
+     17.096733
+    ]
+   ],
+   "w": 4.0,
+   "h": 2.7
+  }
+ ],
+ "custom_bld": [
+  {
+   "id": "zahradni-domek-1279",
+   "poly": [
+    [
+     48.914911,
+     17.096687
+    ],
+    [
+     48.914932,
+     17.096807
+    ],
+    [
+     48.914892,
+     17.096823
+    ],
+    [
+     48.91487,
+     17.096703
+    ],
+    [
+     48.914911,
+     17.096687
+    ]
+   ],
+   "h": 2.8,
+   "r": "flat",
+   "wc": [
+    214,
+    212,
+    206
+   ],
+   "rc": [
+    120,
+    122,
+    126
+   ],
+   "name": "zahradní domek",
+   "cls": "shed"
+  }
+ ]
 }

@@ -307,5 +307,38 @@
    "lm": "tobogan",
    "h": 10
   }
+ },
+ {
+  "name": "Zahradní domek Za Stadionem 1279",
+  "lat": 48.914901,
+  "lon": 17.096755,
+  "text": "zahradní domek s fotovoltaikou na ploché střeše (dronová fotka uživatele), rozměry odhad",
+  "spec": {
+   "r": "flat",
+   "h": 2.8,
+   "wc": [
+    214,
+    212,
+    206
+   ],
+   "rc": [
+    120,
+    122,
+    126
+   ],
+   "deco": [
+    {
+     "k": "solar",
+     "axis": 1,
+     "fill": 0.65,
+     "h": 0.25,
+     "c": [
+      30,
+      34,
+      44
+     ]
+    }
+   ]
+  }
  }
 ]

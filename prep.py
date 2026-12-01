@@ -1020,7 +1020,7 @@ def match_doms():
             for k in tree.query(pt.buffer(sp['glass'])): DOM_BY_ID.setdefault(idx[k].id, {**d, 'spec': {'rc': [176, 204, 214], 'r': 'flat', 'win': 14}})
             continue
         hit = [k for k in tree.query(pt.buffer(25)) if geoms[k].area > 60]
-        inside = [k for k in hit if geoms[k].buffer(1.0).contains(pt)]
+        inside = [k for k in hit if geoms[k].buffer(1.0).contains(pt)] or [k for k in tree.query(pt) if geoms[k].contains(pt)]   # bod v malé stavbě (zahradní domek do 60 m²)
         cand = inside or sorted(hit, key=lambda k: -geoms[k].area)
         if cand: DOM_BY_ID[idx[cand[0]].id] = d
 
