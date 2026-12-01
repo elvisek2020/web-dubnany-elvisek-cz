@@ -70,11 +70,13 @@
   };
   let xmasUser = null;                                         // ruční přepnutí v menu (jen v tomto prohlížeči)
   const xmasOn = () => !!VANOCE && (xmasUser ?? inXmasDates());
-  const xmasShow = () => xmasOn() && (state.season === 'winter' || state.season === 'autumn');   // ručně zvolené jaro nebo léto výzdobu nemá
+  const JEN_ZIMA = new Set({{JEN_V_ZIME}});                  // mesto.json "jen_v_zime": vrstvy jen v zimě (vyzdoba, kour)
+  const xmasShow = () => xmasOn() && (state.season === 'winter' || (state.season === 'autumn' && !JEN_ZIMA.has('vyzdoba')));   // ručně zvolené jaro nebo léto výzdobu nemá
   function applyExtras() {
     if (!ready && !LAYERS.some((l) => l.day)) return;
     $('l-xmas').checked = xmasOn();
-    $('l-xmas').closest('label').hidden = !VANOCE;
+    $('l-xmas').closest('label').hidden = !VANOCE || (JEN_ZIMA.has('vyzdoba') && state.season !== 'winter');
+    $('l-smoke').closest('label').hidden = JEN_ZIMA.has('kour') && state.season !== 'winter';   // přepínač mimo zimu nic nedělá
     const want = (l) => {
       const w = {};
       if (xmasShow()) { const v = state.season === 'winter' ? 'xmas_winter' : 'xmas_autumn'; if (l.src(v)) w.xmas = v; }
@@ -273,10 +275,12 @@
     $('map').style.background = $('osd').style.background = `rgb(${mix(27 + warm * 30, 9)},${mix(35 + warm * 12, 12)},${mix(51, 24)})`;
     $('mTime').textContent = t < 0.25 ? 'Den' : t < 0.7 ? 'Soumrak' : 'Noc';
   }
+  const PCAT = {};                                         // kategorie míst vypnuté ve Vrstvách (62-pas.js): kat -> false
+  const placeOn = (p) => !p.kat || PCAT[p.kat] !== false;
   function applyVisibility() {
     for (const l of LAYERS) if (l.day) l.day.setOpacity(layerOpacity(l));
     for (const l of LAYERS) for (const e of Object.values(l.extra || {})) if (e.it) e.it.setOpacity(layerOpacity(l));
-    for (const p of OV.places) if (p.el) p.el.hidden = !shown(p.k);
+    for (const p of OV.places) if (p.el) p.el.hidden = !shown(p.k) || !placeOn(p);
     for (const n of OV.neighbors || []) if (n.el) n.el.hidden = !shown(n.k);
     for (const n of OV.needs || []) if (n.el) n.el.hidden = !state.wip;
     document.querySelectorAll('[data-wip]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.wip === '1') === state.wip)));

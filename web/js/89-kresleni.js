@@ -46,6 +46,22 @@
       b.hull.forEach(([x, y], i) => (i ? ctx.lineTo(ox + x * sx, oy + y * sx) : ctx.moveTo(ox + x * sx, oy + y * sx)));
       ctx.closePath(); ctx.stroke();
     }
+    // označník zastávky MHD: sloupek s tabulí (bílá s modrým okrajem a autobusem) v místě stanoviště, zblízka; za domem se nekreslí
+    if (MHD.stopPts && sx > 0.3 && $('l-traffic').checked) {
+      const u = Math.abs(toImg(0, 0, 1)[1] - toImg(0, 0, 0)[1]) * sx, px_ = Math.max(2, Math.round(u * 0.16));
+      for (const s of MHD.stopPts) {
+        if (s.kd !== 3 || !vis(s.ix, s.iy, 40)) continue;
+        if (s.top === undefined) { const h = gz(s.x, s.y); s.top = toImg(s.x, s.y, h + 3.2); s.dp = depth(s.x, s.y, h); }
+        if (occluded(s.ix, s.iy, s.dp)) continue;
+        const X = Math.round(ox + s.ix * sx), Y = Math.round(oy + s.iy * sx), T = Math.round(oy + s.top[1] * sx);
+        const w = Math.max(9, Math.round(u * 1.3)), h = Math.max(8, Math.round(u * 1.1));   // tabule zvětšená, ať je zastávka z mapy poznat
+        ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(X - px_, Y - 1, 3 * px_, Math.max(1, px_));
+        ctx.fillStyle = '#3b4250'; ctx.fillRect(X - Math.floor(px_ / 2), T, px_, Y - T);
+        ctx.fillStyle = '#1f4f8f'; ctx.fillRect(X - Math.round(w / 2), T - h, w, h);
+        ctx.fillStyle = '#f3efe2'; ctx.fillRect(X - Math.round(w / 2) + px_, T - h + px_, w - 2 * px_, h - 2 * px_);
+        ctx.fillStyle = '#1f4f8f'; ctx.fillRect(X - Math.round(w * 0.25), T - Math.round(h * 0.7), Math.max(2, Math.round(w * 0.5)), Math.max(2, Math.round(h * 0.35)));
+      }
+    }
     // zvýrazněná / vybraná zastávka MHD: elipsa na zemi kolem stanoviště (poloměr 3 m, na obrazovce aspoň 7 px), vybraná i se všemi stanovišti
     if (MHD.stopPts && (state.hoverStop || state.selStop !== null)) {
       const rx = Math.max(7, 3 / UM * sx);
@@ -282,7 +298,7 @@
       ctx.globalAlpha = 1;
     }
     // kouř z komínů
-    if ($('l-smoke').checked && sx > 0.3) {
+    if ($('l-smoke').checked && sx > 0.3 && (state.season === 'winter' || !JEN_ZIMA.has('kour'))) {
       // kouř: v létě vůbec, na jaře jen ojediněle, na podzim a v zimě víc (ale ne z každého domu)
       const prob = { spring: 0.04, summer: 0, autumn: 0.14, winter: 0.24 }[state.season] * (1 + night * 0.4);
       const q = Math.max(1, Math.round(sx * 2));

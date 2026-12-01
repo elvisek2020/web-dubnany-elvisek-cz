@@ -27,7 +27,20 @@
 .card .trip-tt li.dalsi { font-weight: 700; border-top: 2px solid var(--lamp, #f2c66d); }
 .card .trip-past { grid-column: 1 / -1; background: none; border: 0; padding: 0; color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
 .card .trip-note { color: var(--muted); font-size: .78rem; }
+/* předpověď počasí (dlaždice Počasí v pravém pásu) */
+.card .wi svg { width: 22px; height: 22px; display: block; }
+.card .wx-hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.card .wx-h { display: grid; justify-items: center; gap: 2px; font-size: .74rem; font-variant-numeric: tabular-nums; text-align: center; }
+.card .wx-h b { font-weight: 600; }
+.card .wx-days { list-style: none; margin: 0; padding: 0; font-size: .84rem; }
+.card .wx-days li { display: grid; grid-template-columns: 5.4em 24px 1fr auto; gap: 8px; align-items: center; padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.card .wx-days .mm { grid-column: 3 / -1; color: #6fb2e8; font-size: .74rem; margin-top: -4px; }
+.card .wx-days .mm:empty { display: none; }
+.card .wx-days b { font-variant-numeric: tabular-nums; font-weight: 600; }
 .card p { margin: 0; font-size: .86rem; line-height: 1.45; }
+.card .card-foto { margin: 0 -14px; display: grid; gap: 3px; }   /* fotka místa přes celou šířku karty */
+.card .card-foto img { width: 100%; height: auto; max-height: 240px; object-fit: contain; display: block; background: rgba(0, 0, 0, .25); }   /* na výšku celá (deska, socha), ne ořez */
+.card .card-foto figcaption { padding: 0 14px; color: var(--muted); font-size: .72rem; }
 .card .close { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; padding: 0; }
 .head { flex-wrap: wrap; row-gap: 0; }
 .head > div:first-child { display: contents; }

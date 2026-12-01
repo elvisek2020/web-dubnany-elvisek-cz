@@ -465,6 +465,7 @@ for _, r in seg.iterrows():
 seg = pd.DataFrame(_rows).reset_index(drop=True)
 # mosty a lávky: úsek označený is_bridge se nekreslí do terénu, ale postaví se jako mostovka (scene.bridges)
 BRIDGE_MIN = UP.get('bridge_min', 8.0)      # kratší „most“ (propustek nad potokem) zůstane obyčejnou cestou
+BRIDGE_SKIP = set(UP.get('skryt_mosty', []))   # id segmentů z Overture, jejichž most se kreslí jako obyčejná cesta (krátký most nad potokem u křižovatky)
 def bridge_parts(r):
     fl = seg_flags(r)
     br = [f.get('between') for f in fl if 'is_bridge' in list(f.get('values'))]
@@ -483,7 +484,7 @@ for _, r in seg.iterrows():
     for a, b_, isb in bp:
         if b_ - a < 1e-6: continue
         g = shapely.ops.substring(r.geom, a, b_, normalized=True)
-        if isb and g.length >= BRIDGE_MIN: bridge_segs.append((g, r)); _bridge_raw.append((g, r)); continue
+        if isb and g.length >= BRIDGE_MIN and r['id'] not in BRIDGE_SKIP: bridge_segs.append((g, r)); _bridge_raw.append((g, r)); continue
         q = r.copy(); q['geom'] = g; _rows.append(q)
 seg = pd.DataFrame(_rows).reset_index(drop=True)
 RCLS = {'track': 'dirt', 'path': 'dirt', 'bridleway': 'dirt', 'footway': 'footway', 'cycleway': 'footway',

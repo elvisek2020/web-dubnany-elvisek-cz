@@ -91,6 +91,22 @@ input[type="range"] { width: 100%; accent-color: var(--lamp); }
 .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
 .layers label { display: flex; gap: 8px; align-items: center; font-size: .88rem; cursor: pointer; min-height: 24px; }
 .layers input { accent-color: var(--grass); width: 16px; height: 16px; }
+/* skupiny vrstev (Mapa, Místa a památky, doplňky): sbalitelné, šipka ▸/▾, počet zapnutých */
+.lgroups { display: grid; gap: 8px; }
+.lgroups > .label { margin: 0; }
+.lgroup { border-bottom: 1px solid rgba(255, 255, 255, .08); padding-bottom: 8px; }
+.lgroup > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.lgroup > summary::-webkit-details-marker { display: none; }
+.lgroup > summary::before { content: "▸"; width: 10px; }
+.lgroup[open] > summary::before { content: "▾"; }
+.lgroup .lcnt { margin-left: auto; min-width: 18px; padding: 0 5px; background: var(--grass); color: #16191f; text-align: center; font-size: .7rem; }
+.lgroup .lcnt:empty { display: none; }
+.lgroup > .layers, .lgroup > .layers1 { margin-top: 6px; }
+.layers1 { display: grid; gap: 6px; }
+.layers1 label { display: flex; gap: 8px; align-items: center; font-size: .88rem; cursor: pointer; min-height: 24px; }
+.layers1 input { accent-color: var(--grass); width: 16px; height: 16px; }
+.layers1 .lico { width: 20px; text-align: center; }
+.layers1 .ln { color: var(--muted); font-size: .78rem; margin-left: auto; }
 details summary { cursor: pointer; font-family: var(--display); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--grass); }
 .places { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 1px; }
 .places button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; padding: 6px 8px; font-size: .9rem; }

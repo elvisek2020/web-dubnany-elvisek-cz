@@ -14,7 +14,7 @@
   .controls .px-btn { width: 44px; height: 44px; opacity: .92; }
   .rail { top: calc(env(safe-area-inset-top, 0px) + 96px); right: 8px; gap: 6px; }
   .rail .tile { width: 48px; min-height: 46px; font-size: .56rem; }
-  details summary, .realtime, .layers label { min-height: 44px; display: flex; align-items: center; }
+  details summary, .realtime, .layers label, .layers1 label { min-height: 44px; display: flex; align-items: center; }
   .results button, .places button { min-height: 44px; }
   dialog.help .close { width: 44px; height: 44px; }
   .folded .panel { transform: none; }

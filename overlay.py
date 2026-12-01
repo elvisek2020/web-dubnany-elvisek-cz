@@ -3,7 +3,7 @@
 python overlay.py  ->  site/overlay.json (společné: kamera, místa, ulice, index adres)
                        site/overlay/<čtverec>.json (budovy, komíny, silnice, voda; prohlížeč je načte až při přiblížení)
 """
-import heapq, json, math
+import heapq, json, math, shutil
 import numpy as np
 from shapely.geometry import MultiPoint
 import os
@@ -323,9 +323,18 @@ for chunk in chunks:
 OBCE = [json.load(open(f'obce/{f}', encoding='utf-8')) for f in sorted(os.listdir('obce')) if f.endswith('.json')] if os.path.isdir('obce') else []
 # místa s krátkým popisem (fakta z dat + ověřené zdroje)
 # místa s krátkým příběhem: mista.json [{"nazev", "lat", "lon", "text"}, ...] (fakta z ověřených zdrojů)
-PLACES = [(m['nazev'], m['lat'], m['lon'], m['text'], m.get('obec')) for m in json.load(open('mista.json', encoding='utf-8'))] if os.path.exists('mista.json') else []
+# fotky míst: mista.json "foto" (soubor ve složce mesto.json "foto_mist", např. dubnany/foto) se zkopíruje do site/foto-mist/
+FOTO_DIR = MESTO.get('foto_mist')
+def foto_mista(m):
+    f = m.get('foto')
+    if not (FOTO_DIR and f and re.fullmatch(r'[\w.-]+\.(webp|jpg|jpeg|png)', f) and os.path.isfile(os.path.join(FOTO_DIR, f))): return {}
+    os.makedirs('site/foto-mist', exist_ok=True)
+    dst = os.path.join('site/foto-mist', f)
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(os.path.join(FOTO_DIR, f)): shutil.copy2(os.path.join(FOTO_DIR, f), dst)
+    return {'foto': {'src': 'foto-mist/' + f, **({'autor': str(m['foto_autor'])} if m.get('foto_autor') else {}), **({'licence': str(m['foto_licence'])} if m.get('foto_licence') else {})}}
+PLACES = [(m['nazev'], m['lat'], m['lon'], m['text'], m.get('obec'), m.get('kategorie'), foto_mista(m)) for m in json.load(open('mista.json', encoding='utf-8'))] if os.path.exists('mista.json') else []
 for o in OBCE:
-    PLACES += [(m['nazev'], m['lat'], m['lon'], m['text'], m.get('obec') or o.get('nazev')) for m in o.get('mista', [])]
+    PLACES += [(m['nazev'], m['lat'], m['lon'], m['text'], m.get('obec') or o.get('nazev'), m.get('kategorie'), foto_mista(m)) for m in o.get('mista', [])]
 
 # sousední mapy: assets/upresneni.json nebo mesto.json (pole "sousedi" / "neighbors"), případně obce/*.json
 UP = json.load(open('assets/upresneni.json', encoding='utf-8')) if os.path.exists('assets/upresneni.json') else {}
@@ -352,12 +361,12 @@ def gz(x, y):
 # co je potřeba dodat ručně (fotky): klíčové objekty z assets/dominanty.json, žluté značky v režimu „vč. rozpracovaného“
 NEEDS = []     # fotky ke všem dominantám jsou dodané (dřív žluté značky 📷)
 places = []
-for name, lat, lon, text, obec in PLACES:
+for name, lat, lon, text, obec, kat, foto in PLACES:
     x, y = to_local(lon, lat)
     c = chunk_of(float(x), float(y))
     if c not in CKEY: continue
     OFF = (0.0, 0.0)
-    places.append({'name': name, 'text': text, 'lon': lon, 'lat': lat, 'k': CKEY[c], 'xy': list(px(float(x), float(y), gz(x, y))[:2]), **({'obec': obec} if obec else {})})
+    places.append({'name': name, 'text': text, 'lon': lon, 'lat': lat, 'k': CKEY[c], 'xy': list(px(float(x), float(y), gz(x, y))[:2]), **({'obec': obec} if obec else {}), **({'kat': kat} if kat else {}), **foto})
 
 neighbors = []
 for s in SOUS_RAW:
@@ -502,7 +511,7 @@ def _plugin_xy(a, b, is_world=False):
     global OFF; OFF = (0.0, 0.0); x, y = (float(a), float(b)) if is_world else to_local(float(b), float(a)); return list(px(float(x), float(y), gz(x, y))[:2])
 _doplnky = _plugins.load_and_run_plugins(MESTO, {**cam, 'w': W, 'h': H}, _plugin_xy)
 json.dump({'w': W, 'h': H, 'cam': cam, 'districts': districts, 'needs': needs, 'xmas': nam, 'chunks': {CKEY[c]: CHUNKS[c] for c in chunks}, 'bus': bus_route, 'trams': trams, 'decks': decks,
-           'streets': streets, 'places': places, 'neighbors': neighbors, **({'signals': signals} if signals else {}), **({'doplnky': _doplnky} if _doplnky else {})},
+           'streets': streets, 'places': places, 'neighbors': neighbors, **({'kategorie_mist': MESTO['kategorie_mist']} if MESTO.get('kategorie_mist') else {}), **({'signals': signals} if signals else {}), **({'doplnky': _doplnky} if _doplnky else {})},
           open('site/overlay.json', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
 json.dump(addr_index, open('site/search.json', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)   # adresy pro hledání, načte se až při psaní
 print('čtverců', len(chunks), 'budov', sum(len(v['buildings']) for v in per_chunk.values()), 'adres', len(addr_index),

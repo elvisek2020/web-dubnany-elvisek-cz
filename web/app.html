@@ -66,8 +66,9 @@
     <label class="realtime" id="realWeatherRow" hidden><input type="checkbox" id="realWeather"> Podle skutečného počasí</label>
   </div>
 
-  <div>
+  <div class="lgroups" id="lgroups">
     <p class="label">Vrstvy</p>
+    <details class="lgroup"><summary>Mapa</summary>
     <div class="layers">
       <label><input type="checkbox" id="l-labels" checked> Popisky</label>
       <label><input type="checkbox" id="l-traffic" checked> Doprava</label>
@@ -77,6 +78,10 @@
       <label hidden><input type="checkbox" id="l-xmas"> Vánoční výzdoba</label>
       <label><input type="checkbox" id="l-hover" checked> Zvýraznit budovy</label>
     </div>
+    </details>
+    <details class="lgroup" id="lgMista" hidden><summary>Místa a&nbsp;památky <span class="lcnt" id="lgMistaCnt"></span></summary>
+      <div class="layers1" id="placeCats"></div>
+    </details>
   </div>
 
   <details id="placesBox">

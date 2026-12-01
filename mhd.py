@@ -175,25 +175,39 @@ if os.path.exists('data_all/segment.parquet'):
 
     def _okraj(sid, x, y):
         i = _st_tree.nearest(shapely.Point(x, y))
-        if i is None: return x, y
+        if i is None: return x, y, False
         l, w = _sl[i]
-        if l.distance(shapely.Point(x, y)) >= w / 2: return x, y
+        dist = l.distance(shapely.Point(x, y))
+        daleko = 10 < dist - w / 2 < 80                    # zastávka GTFS mezi domy (kus od silnice): přitáhnout na okraj nejbližší silnice
+        if dist >= w / 2 and not daleko: return x, y, False
         v = _smer.get(sid); d = l.project(shapely.Point(x, y))
         a, b = l.interpolate(max(0.0, d - 1)), l.interpolate(min(l.length, d + 1))
         strana = None
         if v and math.hypot(*v) > 0.5: strana = -1 if v[0] * (b.x - a.x) + v[1] * (b.y - a.y) >= 0 else 1   # vpravo ve směru jízdy
-        return na_okraj(x, y, l, w, strana)[:2]
-stops, _posun = [], 0
+        if daleko:
+            q = l.interpolate(d)
+            if strana is None: strana = 1 if (b.x - a.x) * (y - q.y) - (b.y - a.y) * (x - q.x) > 0 else -1   # na straně, kde bod leží
+            return (*na_okraj(q.x, q.y, l, w, strana)[:2], True)
+        return (*na_okraj(x, y, l, w, strana)[:2], False)
+stops, _posun, _dal = [], 0, []
 for sid, (x, y) in SXY.items():
     n_ = NI.get(SN.get(sid))
     if n_ is None or n_ not in _obsl or not AREA.contains(shapely.Point(x, y)): continue
     if _okraj and _obsl[n_] == {3}:                     # jen autobusové (tramvaj stojí na koleji)
-        x2, y2 = x, y
-        for _ in range(3): x2, y2 = _okraj(sid, x2, y2)      # u křižovatky může skončit ve vozovce vedlejší silnice
+        x2, y2, dal = x, y, False
+        for _ in range(3):                                 # u křižovatky může skončit ve vozovce vedlejší silnice
+            x2, y2, d_ = _okraj(sid, x2, y2); dal = dal or d_
+        if dal: _dal.append((n_, x, y, x2, y2)); continue   # zastávka mezi domy: rozhodne se, až budou známá ostatní stanoviště
         _posun += (x2, y2) != (x, y); x, y = x2, y2
-    if any(q[0] == n_ and abs(q[1] - x) < 6 and abs(q[2] - y) < 6 for q in stops): continue   # stejné místo vícekrát (nástupiště, stanice)
+    if any(q[0] == n_ and abs(q[1] - x) < 6 and abs(q[2] - y) < 6 for q in stops): continue   # stejné místo vícekrát (nástupiště, stanice)   # stejné místo vícekrát (nástupiště, stanice)
     stops.append([n_, round(x, 1), round(y, 1), 0 if 0 in _obsl[n_] else 3])
-print('zastávek na mapě', len(stops), 'z vozovky na okraj', _posun)
+# zastávka GTFS daleko od silnice: má-li zastávka stejného jména stanoviště do 150 m, je to jen nepřesný bod navíc (vynechat),
+# jinak se přitáhne na okraj nejbližší silnice
+_vyn = 0
+for n_, x, y, x2, y2 in _dal:
+    if any(q[0] == n_ and math.hypot(q[1] - x, q[2] - y) < 150 for q in stops): _vyn += 1; continue
+    stops.append([n_, round(x2, 1), round(y2, 1), 3]); _posun += 1
+print('zastávek na mapě', len(stops), 'z vozovky na okraj', _posun, 'vynechaných bodů mimo silnici', _vyn)
 # odstav na konečné: kolej za zastávkou končí slepě (do 160 m), tramvaj čeká vzadu na konci koleje, ne na nástupišti
 # {tvar: [[[x, y], …] od zastávky po konec koleje, …]}, nejvýš dvě koleje, ať se vozy můžou vystřídat
 import heapq as _hq, math as _m

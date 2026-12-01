@@ -94,6 +94,11 @@
     getUiSlot(slotName = 'sidebar-tabs') { return slotName === 'sidebar-tabs' ? $('pluginTabsSlot') : null; },
     // pravý pás (62-pas.js): dlaždice s ikonou a popiskem; vrátí { el, setPressed(b), setBadge(text), setLabel(text) }
     addRailTile: (o) => railTile(o),
+    // skupina ve Vrstvách: { id, title, open } -> { el, box (sem patří přepínače), setCount(n) }
+    addLayerGroup: (o) => layerGroup(o),
+    // je druh místa (kategorie z mista.json) ve Vrstvách zapnutý a špendlíky nejsou skryté?
+    placeCatOn: (kat) => placeCatOn(kat),
+    closeCard: () => closeCard(),
     // karta místa jako u budov: { title, text, rows: [[popis, hodnota]], lat, lon, link, linkText, target, stack }
     showCard(o = {}) { showCard({ rows: [], ...o, lon: o.lon, lat: o.lat }); },
     toast: (t) => railToast(t),
