@@ -47,5 +47,16 @@ class MistaTest(unittest.TestCase):
                 self.assertNotIn(zakaz, s, z['nazev'])
 
 
+    def test_fotky_existuji_a_jsou_bez_exif(self):
+        from PIL import Image
+        for m in self.mista:
+            if not m.get('foto'):
+                continue
+            f = ROOT / 'dubnany' / 'foto' / m['foto']
+            self.assertTrue(f.is_file(), f'{m["nazev"]}: chybí {f}')
+            with Image.open(f) as im:
+                self.assertFalse(dict(im.getexif()), f'{f.name}: fotka má EXIF (poloha, fotoaparát)')
+                self.assertLessEqual(max(im.size), 1200, f.name)
+
 if __name__ == '__main__':
     unittest.main()

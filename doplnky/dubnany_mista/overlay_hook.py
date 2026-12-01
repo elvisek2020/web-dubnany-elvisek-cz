@@ -13,7 +13,7 @@ def mista(raw: list[dict[str, Any]], project_xy) -> list[dict[str, Any]]:
         if not isinstance(m, dict) or not m.get('nazev') or 'lat' not in m or 'lon' not in m:
             continue
         x, y = project_xy(float(m['lat']), float(m['lon']))[:2]
-        out.append({'n': str(m['nazev']), 'xy': [round(float(x), 1), round(float(y), 1)]})
+        out.append({'n': str(m['nazev']), 'xy': [round(float(x), 1), round(float(y), 1)], **({'kat': str(m['kategorie'])} if m.get('kategorie') else {})})
     return out
 
 

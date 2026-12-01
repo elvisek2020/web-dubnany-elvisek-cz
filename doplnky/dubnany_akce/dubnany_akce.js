@@ -26,34 +26,69 @@
   Izomapa.registerPlugin(ID, {
     onInit(api) {
       const vse = (api.getPluginData(ID)?.akce) || [];
-      let zapnuto = false, posledni = [], mys = null, nad = null;
+      let zapnuto = false, posledni = [], mys = null, nad = null, pinyPred = true, mojeKarta = false, zpet = null, typ = null;   // typ: 'seznam' nebo 'detail' (moje otevřená karta)   // zpet: seznam, ze kterého se otevřel detail
       const aktualni = () => { const t = new Date(); return vse.filter((a) => konec(a) >= t); };
       const probiha = (a, t = new Date()) => zacatek(a) <= t && konec(a) >= t;
 
-      function karta(a) {
+      function karta(a, odkud) {
         api.showCard({ title: a.n, text: a.p || '', rows: [['Kdy', kdy(a)], ['Kde', a.m]], stack: false,
           ...(a.url ? { link: a.url, linkText: 'Více o akci ↗', target: '_blank' } : {}) });
+        mojeKarta = true; typ = 'detail'; zpet = odkud || null;
+        if (zpet) {                                          // detail ze seznamu: tlačítko zpět (zavření karty se taky vrátí na seznam)
+          const ex = document.getElementById('cardExtra'), b = document.createElement('button');
+          b.type = 'button'; b.className = 'px-btn akce-zpet'; b.textContent = '← Zpět na seznam';
+          b.addEventListener('click', () => { const z = zpet; zpet = null; seznam(...z); });
+          ex.replaceChildren(b); ex.hidden = false;
+        }
       }
       function seznam(jen, nadpis) {
+        zpet = null;
         const list = jen || aktualni();
-        if (!list.length) { api.showCard({ title: 'Co se chystá', text: 'Teď v mapě žádné akce nejsou. Seznam doplňujeme ručně podle programu města a spolků.', rows: [] }); return; }
+        if (!list.length) { api.showCard({ title: 'Co se chystá', text: 'Teď v mapě žádné akce nejsou. Seznam doplňujeme ručně podle programu města a spolků.', rows: [] }); mojeKarta = true; typ = 'seznam'; return; }
         api.showCard({ title: nadpis || 'Co se chystá', text: jen ? list[0].m : 'Klepnutím na akci se mapa přesune na místo konání.', rows: [] });
         const ex = document.getElementById('cardExtra'); ex.hidden = false; ex.replaceChildren();
         const ol = document.createElement('ol'); ol.className = 'akce-seznam';
         for (const a of list) {
           const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('span'), n = document.createElement('b'), m = document.createElement('span');
           b.type = 'button'; t.className = 'kdy'; t.textContent = (probiha(a) ? 'Právě probíhá · ' : '') + kdy(a); n.textContent = a.n; m.className = 'kde'; m.textContent = a.m;
-          b.append(t, n, m); b.addEventListener('click', () => { const c = api.getCam(); api.panTo(a.xy[0], a.xy[1], c.w * c.mpp / (PRIBLIZENI_KM * 1000)); karta(a); });
+          b.append(t, n, m); b.addEventListener('click', () => { const c = api.getCam(); api.panTo(a.xy[0], a.xy[1], c.w * c.mpp / (PRIBLIZENI_KM * 1000)); karta(a, [jen, nadpis]); });
           li.append(b); ol.append(li);
         }
-        ex.append(ol);
+        ex.append(ol); mojeKarta = true; typ = 'seznam';
       }
-      const tile = api.addRailTile({ id: ID, label: 'Akce', icon: 'cal', order: 30, title: 'Akce v Dubňanech', pressed: false, onClick: (t) => {
-        zapnuto = !zapnuto; t.setPressed(zapnuto);
-        api.setPinsVisible(!zapnuto);                       // špendlíky míst (DOM nad mapou) by značky akcí zakryly
-        if (zapnuto) { seznam(); api.toast(`Akce zapnuto (${aktualni().length}). Klepnutím na značku v mapě se ukáže datum, místo a odkaz.`); }
-        else api.toast('Akce vypnuto.');
-      } });
+      function prepni(on) {
+        if (on === zapnuto) return;
+        zapnuto = on; tile.setPressed(on); cb.checked = on; skup.setCount(on ? aktualni().length : 0);
+        if (on) {                                            // špendlíky míst (DOM nad mapou) by značky akcí zakryly: skrýt a po vypnutí vrátit, jak byly
+          pinyPred = !document.body.classList.contains('plugins-hide-pins'); api.setPinsVisible(false);
+          seznam(); api.toast(`Akce zapnuto (${aktualni().length}). Klepnutím na značku v mapě se ukáže datum, místo a odkaz.`);
+        } else {
+          api.setPinsVisible(pinyPred);
+          const c = document.getElementById('card');
+          if (mojeKarta && !c.hidden) api.closeCard();
+          mojeKarta = false; api.toast('Akce vypnuto.');
+        }
+      }
+      // zavření detailu akce vrátí seznam, zavření seznamu vypne vrstvu Akce (i dlaždici)
+      document.getElementById('cardClose').addEventListener('click', () => {
+        if (!zapnuto || !mojeKarta) return;
+        if (typ === 'detail') { const z = zpet || []; zpet = null; setTimeout(() => seznam(...z), 0); }
+        else { mojeKarta = false; prepni(false); }
+      });
+      const tile = api.addRailTile({ id: ID, label: 'Akce', icon: 'cal', order: 30, title: 'Akce v Dubňanech', pressed: false,
+        onClick: () => { if (zapnuto && !(mojeKarta && !document.getElementById('card').hidden)) seznam(); else prepni(!zapnuto); } });   // zapnuté, ale seznam zavřený: znovu ukázat seznam
+      const skup = api.addLayerGroup({ id: ID, title: 'Akce' }), lab = document.createElement('label'), cb = document.createElement('input'), ic = document.createElement('span'), nm = document.createElement('span');
+      cb.type = 'checkbox'; ic.className = 'lico'; ic.textContent = '📅'; nm.textContent = 'Akce v Dubňanech';
+      cb.addEventListener('change', () => prepni(cb.checked)); lab.append(cb, ic, nm); skup.box.append(lab);
+      // karta se mohla mezitím přepnout na budovu nebo zastávku: pak už není „moje“
+      new MutationObserver(() => { const t = document.getElementById('cardTitle').textContent; if (!/^(Co se chystá|Akce na tomto místě)$/.test(t) && !aktualni().some((a) => a.n === t)) { mojeKarta = false; zpet = null; } })
+        .observe(document.getElementById('cardTitle'), { childList: true, characterData: true, subtree: true });
+      // dlaždice Akce svítí jen s otevřeným oknem akcí: když okno zmizí (křížek, Esc, klik do mapy, jiná karta), vrstva se vypne
+      let hlidac = 0;
+      new MutationObserver(() => {
+        clearTimeout(hlidac);
+        hlidac = setTimeout(() => { if (zapnuto && (document.getElementById('card').hidden || !mojeKarta)) prepni(false); }, 120);   // detail -> seznam se přepne do 120 ms
+      }).observe(document.getElementById('card'), { attributes: true, attributeFilter: ['hidden'], childList: true, characterData: true, subtree: true });
       const pocet = () => tile.setBadge(aktualni().length || '');
       pocet(); setInterval(pocet, 60 * 1000);
 

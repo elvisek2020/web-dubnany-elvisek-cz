@@ -3,228 +3,291 @@
   "nazev": "Kostel sv. Josefa",
   "lat": 48.92255,
   "lon": 17.10902,
-  "text": "Kostel stojí na místě kaple z roku 1720, jejíž zeď se po zimě 1876 začala naklánět. Farář Václav Oharek prosazoval novostavbu téměř deset let; stavět se začalo v březnu 1885 a v říjnu téhož roku kostel vysvětil brněnský biskup František Sáleský Bauer. Věžní hodiny přibyly roku 1896."
+  "text": "Kostel stojí na místě kaple z roku 1720, jejíž zeď se po zimě 1876 začala naklánět. Farář Václav Oharek prosazoval novostavbu téměř deset let; stavět se začalo v březnu 1885 a v říjnu téhož roku kostel vysvětil brněnský biskup František Sáleský Bauer. Věžní hodiny přibyly roku 1896.",
+  "kategorie": "sakralni",
+  "foto": "P01.webp",
+  "foto_autor": "Pavel Lukeš"
  },
  {
   "nazev": "Fara",
   "lat": 48.92275,
   "lon": 17.10888,
-  "text": "Nová fara vznikla roku 1859 vedle kostela, původní stála od roku 1754 u školy. Kostel, fara, farní zahrada, hřbitov a smuteční síň dnes tvoří jeden sakrální areál."
+  "text": "Nová fara vznikla roku 1859 vedle kostela, původní stála od roku 1754 u školy. Kostel, fara, farní zahrada, hřbitov a smuteční síň dnes tvoří jeden sakrální areál.",
+  "kategorie": "sakralni"
  },
  {
   "nazev": "Socha sv. Jana Nepomuckého",
   "lat": 48.92015,
   "lon": 17.10234,
-  "text": "Barokní socha z roku 1797 stojí v parku v centru města a je zapsanou kulturní památkou."
+  "text": "Barokní socha z roku 1797 stojí v parku v centru města a je zapsanou kulturní památkou.",
+  "kategorie": "pomniky",
+  "foto": "P03.webp",
+  "foto_autor": "Milan Milan"
  },
  {
   "nazev": "Socha sv. Vendelína",
   "lat": 48.9153,
   "lon": 17.09902,
-  "text": "Socha patrona pastýřů a venkovského lidu z roku 1763 stojí v soukromé zahradě v ulici Hodonínská, veřejnosti není volně přístupná."
+  "text": "Socha patrona pastýřů a venkovského lidu z roku 1763 stojí v soukromé zahradě v ulici Hodonínská, veřejnosti není volně přístupná.",
+  "kategorie": "pomniky",
+  "foto": "P04.webp",
+  "foto_autor": "Josef Glauder"
  },
  {
   "nazev": "Socha sv. Libora",
   "lat": 48.95579,
   "lon": 17.14187,
-  "text": "Sochu dala zhotovit Marie Antonie z Lichtenštejna. Původně stála u Jarohněvického rybníka a hleděla k němu, při stavbě železnice ji otočili k cestě; lidově se jí říkalo Liborek. Od roku 1987 je na zdi kostela Všech svatých v Miloticích, na hrázi zůstal jen podstavec."
+  "text": "Sochu dala zhotovit Marie Antonie z Lichtenštejna. Původně stála u Jarohněvického rybníka a hleděla k němu, při stavbě železnice ji otočili k cestě; lidově se jí říkalo Liborek. Od roku 1987 je na zdi kostela Všech svatých v Miloticích, na hrázi zůstal jen podstavec.",
+  "kategorie": "pomniky"
  },
  {
   "nazev": "Kamenný kříž u čerpací stanice",
   "lat": 48.92204,
   "lon": 17.10009,
-  "text": "Kamenný kříž z roku 1784 stojí u silnice směrem na Kyjov nedaleko čerpací stanice, kulturní památkou je od roku 1994."
+  "text": "Kamenný kříž z roku 1784 stojí u silnice směrem na Kyjov nedaleko čerpací stanice, kulturní památkou je od roku 1994.",
+  "kategorie": "sakralni"
  },
  {
   "nazev": "Pomník obětem 1. a 2. světové války",
   "lat": 48.91981,
   "lon": 17.10245,
-  "text": "Pomník nese jména padlých z 1. světové války. Za 2. světovou válku připomíná oběti koncentračních táborů včetně pěti židovských rodin z Dubňan a oběti náletů na obec v roce 1945."
+  "text": "Pomník nese jména padlých z 1. světové války. Za 2. světovou válku připomíná oběti koncentračních táborů včetně pěti židovských rodin z Dubňan a oběti náletů na obec v roce 1945.",
+  "kategorie": "pomniky",
+  "foto": "P10.webp",
+  "foto_autor": "Josef Glauder"
  },
  {
   "nazev": "Boží muka – pomník obětem 1. světové války",
   "lat": 48.94779,
   "lon": 17.09319,
-  "text": "Boží muka z roku 1928 nesou prosbu za mír s letopočty 1914–1918 a připomínají oběti 1. světové války."
+  "text": "Boží muka z roku 1928 nesou prosbu za mír s letopočty 1914–1918 a připomínají oběti 1. světové války.",
+  "kategorie": "sakralni"
  },
  {
   "nazev": "Pomník vojákům Rudé armády",
   "lat": 48.9228,
   "lon": 17.1086,
-  "text": "Pomník se jmény padlých sovětských vojáků vznikl po osvobození v roce 1945."
+  "text": "Pomník se jmény padlých sovětských vojáků vznikl po osvobození v roce 1945.",
+  "kategorie": "pomniky",
+  "foto": "P12.webp",
+  "foto_autor": "Pavel Lukeš"
  },
  {
   "nazev": "Pamětní deska Josefa Chludila",
   "lat": 48.92324,
   "lon": 17.10732,
-  "text": "Horník Josef Chludil se narodil v Dubňanech roku 1898. Gestapo ho zatklo v roce 1942 a o dva roky později zemřel; připomíná ho deska a ulice Josefa Chludila."
+  "text": "Horník Josef Chludil se narodil v Dubňanech roku 1898. Gestapo ho zatklo v roce 1942 a o dva roky později zemřel; připomíná ho deska a ulice Josefa Chludila.",
+  "kategorie": "pomniky",
+  "foto": "P13.webp",
+  "foto_autor": "Josef Glauder"
  },
  {
   "nazev": "Výklenková kaple Božského Srdce Páně",
   "lat": 48.92026,
   "lon": 17.07545,
-  "text": "Drobná kaple z první poloviny 20. století na výjezdu z města k Mutěnicím."
+  "text": "Drobná kaple z první poloviny 20. století na výjezdu z města k Mutěnicím.",
+  "kategorie": "sakralni"
  },
  {
   "nazev": "Kulturní dům a Městský úřad",
   "lat": 48.9178,
   "lon": 17.09542,
-  "text": "Kulturní dům vznikl v roce 1959 spolu se sídlištěm Lignit. Městský úřad se do něj přestěhoval v roce 1994 a od roku 2020 tu funguje kino-kavárna; v prosinci se před budovou zpívá na schodech."
+  "text": "Kulturní dům vznikl v roce 1959 spolu se sídlištěm Lignit. Městský úřad se do něj přestěhoval v roce 1994 a od roku 2020 tu funguje kino-kavárna; v prosinci se před budovou zpívá na schodech.",
+  "kategorie": "volny_cas",
+  "foto": "P16.webp",
+  "foto_autor": "Blanka Stejskalová"
  },
  {
   "nazev": "Sídliště Lignit",
   "lat": 48.91741,
   "lon": 17.09442,
-  "text": "S rozvojem dolů vznikly v 50. letech hornické ubytovny a v roce 1960 sídliště Lignit. Počet obyvatel vzrostl z necelých 4 000 v roce 1950 na historické maximum přes 7 000 v roce 1962."
+  "text": "S rozvojem dolů vznikly v 50. letech hornické ubytovny a v roce 1960 sídliště Lignit. Počet obyvatel vzrostl z necelých 4 000 v roce 1950 na historické maximum přes 7 000 v roce 1962.",
+  "kategorie": "hornictvi"
  },
  {
   "nazev": "Důl Alberti / Josef",
   "lat": 48.93424,
   "lon": 17.10497,
-  "text": "Baťův lignitový důl, po válce přejmenovaný na Josef, byl lanovkou propojený s Dolem Tomáš. Na jeho místě je dnes Kemp Josef."
+  "text": "Baťův lignitový důl, po válce přejmenovaný na Josef, byl lanovkou propojený s Dolem Tomáš. Na jeho místě je dnes Kemp Josef.",
+  "kategorie": "hornictvi"
  },
  {
   "nazev": "Důl 1. máj",
   "lat": 48.9295,
   "lon": 17.12248,
-  "text": "Důl začal jako baťovská štola Tomáš II. Těžní jáma byla v provozu od roku 1953 a těžba tu skončila v březnu 1984."
+  "text": "Důl začal jako baťovská štola Tomáš II. Těžní jáma byla v provozu od roku 1953 a těžba tu skončila v březnu 1984.",
+  "kategorie": "hornictvi"
  },
  {
   "nazev": "Důl 1. máj II",
   "lat": 48.91122,
   "lon": 17.07015,
-  "text": "Poslední dubňanský důl: kvůli tekoucím pískům se jáma hloubila zmrazováním hornin. Těžil od roku 1981 do 31. května 1994, kdy skončila 170 let dlouhá éra lignitu v Dubňanech; pod zemí zůstaly miliony tun zásob."
+  "text": "Poslední dubňanský důl: kvůli tekoucím pískům se jáma hloubila zmrazováním hornin. Těžil od roku 1981 do 31. května 1994, kdy skončila 170 let dlouhá éra lignitu v Dubňanech; pod zemí zůstaly miliony tun zásob.",
+  "kategorie": "hornictvi"
  },
  {
   "nazev": "Důl Osvobození",
   "lat": 48.9056,
   "lon": 17.1267,
-  "text": "Důl postavený v letech 1953–1958 jako první zasáhl útlum těžby rozhodnutý na podzim 1990."
+  "text": "Důl postavený v letech 1953–1958 jako první zasáhl útlum těžby rozhodnutý na podzim 1990.",
+  "kategorie": "hornictvi"
  },
  {
   "nazev": "Expozice hornictví a sklářství a Slovácká jizba",
   "lat": 48.92184,
   "lon": 17.10415,
-  "text": "Expozice ukazuje štolu s nářadím a svítilnami, figuríny horníků a ukázky dubňanského skla a hornin. Ve Slovácké jizbě jsou místní kroje."
+  "text": "Expozice ukazuje štolu s nářadím a svítilnami, figuríny horníků a ukázky dubňanského skla a hornin. Ve Slovácké jizbě jsou místní kroje.",
+  "kategorie": "hornictvi"
  },
  {
   "nazev": "Jarohněvice",
   "lat": 48.92408,
   "lon": 17.07374,
-  "text": "Lidově Jaroňovice. V roce 1408 tu stála tvrz, dvůr, mlýn a kostel; středověká ves později zpustla a dnešní osada si nejspíš ponechala jen její jméno."
+  "text": "Lidově Jaroňovice. V roce 1408 tu stála tvrz, dvůr, mlýn a kostel; středověká ves později zpustla a dnešní osada si nejspíš ponechala jen její jméno.",
+  "kategorie": "zanikla"
  },
  {
   "nazev": "Zaniklá tvrz Jarohněvice",
   "lat": 48.94438,
   "lon": 17.07417,
-  "text": "Tvrz je doložena roku 1408, po husitských válkách sloužila loupežníkům a v roce 1464 se uvádí jako hrad. Koncem 15. století zanikla."
+  "text": "Tvrz je doložena roku 1408, po husitských válkách sloužila loupežníkům a v roce 1464 se uvádí jako hrad. Koncem 15. století zanikla.",
+  "kategorie": "zanikla"
  },
  {
   "nazev": "Jarohněvický dvůr",
   "lat": 48.9198,
   "lon": 17.06536,
-  "text": "Vrchnostenský dvůr stojí na dnešním místě nejméně od roku 1576 a podle historika Václava Ilčíka patřil k největším na Moravě."
+  "text": "Vrchnostenský dvůr stojí na dnešním místě nejméně od roku 1576 a podle historika Václava Ilčíka patřil k největším na Moravě.",
+  "kategorie": "zanikla"
  },
  {
   "nazev": "Jarohněvický rybník",
   "lat": 48.92711,
   "lon": 17.0634,
-  "text": "Největší rybník v okrese Hodonín, přezdívaný Dubňanské moře. Podle obrysu v OpenStreetMap má vodní plocha asi 88 ha. V 18. století byl ještě větší, ve 2. polovině 19. století ho vypustili a v 50. letech 20. století obnovili. Slouží k chovu ryb, ochraně před povodněmi a je významným ptačím územím."
+  "text": "Největší rybník v okrese Hodonín, přezdívaný Dubňanské moře. Podle obrysu v OpenStreetMap má vodní plocha asi 88 ha. V 18. století byl ještě větší, ve 2. polovině 19. století ho vypustili a v 50. letech 20. století obnovili. Slouží k chovu ryb, ochraně před povodněmi a je významným ptačím územím.",
+  "kategorie": "priroda",
+  "foto": "J05.webp",
+  "foto_autor": "Ondřej Sobek"
  },
  {
   "nazev": "Bývalé nádraží Dubňany",
   "lat": 48.92368,
   "lon": 17.07462,
-  "text": "Po trati Mutěnice–Dubňany–Kyjov jezdily osobní vlaky v letech 1900–2004. Nádraží leželo daleko od centra, dnes vede místo kolejí cyklostezka Mutěnka a v budově je občerstvení a penzion."
+  "text": "Po trati Mutěnice–Dubňany–Kyjov jezdily osobní vlaky v letech 1900–2004. Nádraží leželo daleko od centra, dnes vede místo kolejí cyklostezka Mutěnka a v budově je občerstvení a penzion.",
+  "kategorie": "zanikla"
  },
  {
   "nazev": "Základy románského kostela",
   "lat": 48.94318,
   "lon": 17.07849,
-  "text": "V září 1927 tu archeologové odkryli základy vyhořelého kostela ze 13. století a kosterní pozůstatky z okolního hřbitova."
+  "text": "V září 1927 tu archeologové odkryli základy vyhořelého kostela ze 13. století a kosterní pozůstatky z okolního hřbitova.",
+  "kategorie": "sakralni"
  },
  {
   "nazev": "Močidla",
   "lat": 48.915,
   "lon": 17.1032,
-  "text": "Rybníky s odpočinkovou zónou a altánem s výhledem do krajiny."
+  "text": "Rybníky s odpočinkovou zónou a altánem s výhledem do krajiny.",
+  "kategorie": "priroda",
+  "foto": "N03.webp",
+  "foto_autor": "Milan Milan"
  },
  {
   "nazev": "Náklo",
   "lat": 48.93778,
   "lon": 17.13716,
-  "text": "Návrší Náklo (265 m) mezi Dubňany a Ratíškovicemi, lokalita hlaváčku jarního. Nejvyšší bod katastru Dubňan (262 m) leží asi 600 m západně od vrcholu."
+  "text": "Návrší Náklo (265 m) mezi Dubňany a Ratíškovicemi, lokalita hlaváčku jarního. Nejvyšší bod katastru Dubňan (262 m) leží asi 600 m západně od vrcholu.",
+  "kategorie": "priroda"
  },
  {
   "nazev": "Cyklostezka Mutěnka",
   "lat": 48.92505,
   "lon": 17.07684,
-  "text": "Cyklostezka po tělese zrušené trati Mutěnice–Dubňany–Kyjov navazuje na Moravské vinařské stezky."
+  "text": "Cyklostezka po tělese zrušené trati Mutěnice–Dubňany–Kyjov navazuje na Moravské vinařské stezky.",
+  "kategorie": "priroda",
+  "foto": "N06.webp",
+  "foto_autor": "František Úhler"
  },
  {
   "nazev": "Fotovoltaická elektrárna Dubňany",
   "lat": 48.9228,
   "lon": 17.08792,
-  "text": "Elektrárna s více než 12 000 panely a výkonem 2,164 MW, uvedená do provozu v říjnu 2008, byla na podzim 2008 krátce největší fotovoltaickou elektrárnou v Česku."
+  "text": "Elektrárna s více než 12 000 panely a výkonem 2,164 MW, uvedená do provozu v říjnu 2008, byla na podzim 2008 krátce největší fotovoltaickou elektrárnou v Česku.",
+  "kategorie": "firmy"
  },
  {
   "nazev": "Dubňanská hora",
   "lat": 48.92245,
   "lon": 17.037,
-  "text": "Viniční trať a ulička vinných sklepů na katastru Mutěnic, kterou obhospodařují převážně Dubňané. Spolek vinařů tu pořádá otevřené sklepy."
+  "text": "Viniční trať a ulička vinných sklepů na katastru Mutěnic, kterou obhospodařují převážně Dubňané. Spolek vinařů tu pořádá otevřené sklepy.",
+  "kategorie": "priroda"
  },
  {
   "nazev": "ZUŠ, knihovna a Kulturní a informační centrum",
   "lat": 48.92164,
   "lon": 17.10401,
-  "text": "Budova staré školy dnes slouží ZUŠ, městské knihovně a informačnímu centru s expozicí hornictví a sklářství. Obecní knihovna funguje od roku 1921."
+  "text": "Budova staré školy dnes slouží ZUŠ, městské knihovně a informačnímu centru s expozicí hornictví a sklářství. Obecní knihovna funguje od roku 1921.",
+  "kategorie": "volny_cas",
+  "foto": "V05.webp",
+  "foto_autor": "Pavel Palička"
  },
  {
   "nazev": "Sportcentrum Želva",
   "lat": 48.91101,
   "lon": 17.09878,
-  "text": "Sportovní hala z roku 2003 s kuželnou, bowlingem, squashem, posilovnou a restaurací."
+  "text": "Sportovní hala z roku 2003 s kuželnou, bowlingem, squashem, posilovnou a restaurací.",
+  "kategorie": "volny_cas",
+  "foto": "V06.webp"
  },
  {
   "nazev": "Stadion FK Baník Dubňany",
   "lat": 48.91176,
   "lon": 17.09957,
-  "text": "Fotbalový klub založený roku 1924 v hostinci U Dubu nese od roku 1949 hornické jméno Baník. Stadion pojme 1 200 diváků."
+  "text": "Fotbalový klub založený roku 1924 v hostinci U Dubu nese od roku 1949 hornické jméno Baník. Stadion pojme 1 200 diváků.",
+  "kategorie": "volny_cas"
  },
  {
   "nazev": "Přírodní areál",
   "lat": 48.91131,
   "lon": 17.09743,
-  "text": "Amfiteátr se dvěma pódii, kde se konají Slavnosti města a letní akce."
+  "text": "Amfiteátr se dvěma pódii, kde se konají Slavnosti města a letní akce.",
+  "kategorie": "volny_cas"
  },
  {
   "nazev": "Koupaliště",
   "lat": 48.91528,
   "lon": 17.09446,
-  "text": "Koupaliště s 50m bazénem, bazénem pro neplavce a tobogánem prošlo velkou rekonstrukcí v roce 2020."
+  "text": "Koupaliště s 50m bazénem, bazénem pro neplavce a tobogánem prošlo velkou rekonstrukcí v roce 2020.",
+  "kategorie": "volny_cas",
+  "foto": "V09.webp",
+  "foto_autor": "Zdeněk Hercík"
  },
  {
   "nazev": "Sokolovna",
   "lat": 48.92082,
   "lon": 17.10148,
-  "text": "Sokolovna otevřená roku 1921 sloužila po roce 1948 jako sklad, Sokolu se vrátila po roce 1989."
+  "text": "Sokolovna otevřená roku 1921 sloužila po roce 1948 jako sklad, Sokolu se vrátila po roce 1989.",
+  "kategorie": "volny_cas"
  },
  {
   "nazev": "Okna Macek a.s.",
   "lat": 48.92109,
   "lon": 17.07506,
-  "text": "Výrobce oken a dveří působící od roku 1996 je největším zaměstnavatelem ve městě."
+  "text": "Výrobce oken a dveří působící od roku 1996 je největším zaměstnavatelem ve městě.",
+  "kategorie": "firmy"
  },
  {
   "nazev": "Minipivovar Dubňák a Restaurace U Kače",
   "lat": 48.91645,
   "lon": 17.09784,
-  "text": "Řemeslný minipivovar uvařil první várku 9. září 2019 a vaří spodně i svrchně kvašená piva."
+  "text": "Řemeslný minipivovar uvařil první várku 9. září 2019 a vaří spodně i svrchně kvašená piva.",
+  "kategorie": "firmy"
  },
  {
   "nazev": "Sklárna Horní huť",
   "lat": 48.92781,
   "lon": 17.0873,
-  "text": "Sklárna založená roku 1868 vyráběla duté sklo, láhve a sklenice. Ve 30. letech ji obnovil Bedřich Vrtal z Kyjova, po válce byla znárodněna a výroba skončila po roce 2000."
+  "text": "Sklárna založená roku 1868 vyráběla duté sklo, láhve a sklenice. Ve 30. letech ji obnovil Bedřich Vrtal z Kyjova, po válce byla znárodněna a výroba skončila po roce 2000.",
+  "kategorie": "hornictvi"
  }
 ]

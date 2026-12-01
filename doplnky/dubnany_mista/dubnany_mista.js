@@ -40,7 +40,7 @@
         if (!daleko) { if (nad) { nad = null; api.setCursor(''); } return; }
         const r = Math.round(view.sx < 0.08 ? 4 : 5);
         for (const m of body) {
-          if (!view.vis(m.xy[0], m.xy[1], 20)) continue;
+          if (!view.vis(m.xy[0], m.xy[1], 20) || (api.placeCatOn && !api.placeCatOn(m.kat))) continue;
           const [x, y] = view.toScreen(m.xy[0], m.xy[1]);
           const X = Math.round(x), Y = Math.round(y);
           posledni.push([X, Y, m]);

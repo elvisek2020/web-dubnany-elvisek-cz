@@ -4,3 +4,4 @@
 .card .akce-seznam button:hover { border-color: #e27a5c; }
 .card .akce-seznam .kdy { color: #e27a5c; font-size: .78rem; font-variant-numeric: tabular-nums; }
 .card .akce-seznam .kde { color: var(--muted); font-size: .78rem; }
+.card .akce-zpet { justify-self: start; padding: 6px 10px; font-size: .84rem; }

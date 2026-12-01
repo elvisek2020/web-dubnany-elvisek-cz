@@ -204,5 +204,7 @@
   "daa851b9-b11a-4ee6-9737-dc0afa30e827": {
    "r": "gabled"
   }
- }
+ },
+ "_zdroj_mosty": "Krátké mosty nad Dubňanským potokem u křižovatky Hodonínská / Ke Koupališti / U Mlýna: mostovky se na křižovatce kříží a tvoří zábradlí přes vjezd, proto obyčejná cesta (připomínka uživatele 1. 12. 2026).",
+ "skryt_mosty": ["3eab0d23-7176-4719-be3a-034dfccbae01", "fe12386a-c0ae-4315-b9d1-272c6ccce2dc"]
 }
