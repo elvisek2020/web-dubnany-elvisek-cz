@@ -116,7 +116,8 @@ fi
 
 # Konfliktní kopie od synchronizace (iCloud Drive a spol. při přepsání souboru vyrobí „název 2.webp“).
 # Izomapa takové názvy nevyrábí, na server nepatří a zdvojnásobily by release.
-KOPIE="$(find "$SRC" -type f -name '* [2-9].*' | head -3)"
+# -H: site může být symlink do pracovní složky mimo iCloud (deploy/prace_odkazy.sh), BSD find ho jinak nesleduje
+KOPIE="$(find -H "$SRC" -type f \( -name '* [2-9].*' -o -name '* [2-9]' \) | head -3)"
 [ -z "$KOPIE" ] || die "v $SRC/ jsou konfliktní kopie od synchronizace (např. ${KOPIE%%$'\n'*}). Smaž je, nebo dej projekt mimo synchronizovanou složku"
 # verze.json: verze mapy, ze kterého commitu vznikla a s jakým upstreamem (vrací /verze.json).
 VERZE="$VERZE" COMMIT="$COMMIT" UPSTREAM="$UPSTREAM" DIRTY="$DIRTY" REZIM="$REZIM" SRC="$SRC" python3 -I - <<'PY'
@@ -145,7 +146,7 @@ echo "› nahrávám $SRC/ → releases/$VERZE/ ${LINK:+(nezměněné soubory pr
 
 if [ -n "$DRY" ]; then echo "› nanečisto: hotovo, nic nezapsáno"; exit 0; fi
 
-LOKAL="$(find "$SRC" -type f ! -name .DS_Store | wc -l | tr -d ' ')"
+LOKAL="$(find -H "$SRC" -type f ! -name .DS_Store | wc -l | tr -d ' ')"
 VZDAL="$(remote "find '$REL/$VERZE' -type f ! -name .hotovo | wc -l" | tr -d ' ')"
 [ "$LOKAL" = "$VZDAL" ] || die "nesedí počet souborů (lokálně $LOKAL, server $VZDAL). Spusť znovu, naváže se."
 
@@ -153,6 +154,11 @@ VZDAL="$(remote "find '$REL/$VERZE' -type f ! -name .hotovo | wc -l" | tr -d ' '
 printf '%s %s\n' "$VERZE" "$LOKAL" > build/.hotovo
 "$RSYNC" -a --chmod=Fu=rw,Fgo=r -e "$SSH" build/.hotovo "$IZOMAPA_SSH:$REL/$VERZE/.hotovo"
 rm -f build/.hotovo "$STAV"
+
+# Kopie vydaného webu do zálohované složky (vydano/ v repu). Release je už nahraný, chyba ho neruší.
+if [ "$REZIM" = "release" ]; then
+  deploy/vydano.sh || echo "POZOR: kopie do vydano/ selhala, release je nahraný. Zopakuj deploy/vydano.sh" >&2
+fi
 
 cat <<EOF
 

@@ -15,5 +15,9 @@ fi
 if git ls-files | grep -E '(^|/)_docs/|settings\.local\.json$|(^|/)\.env$|(^|/)CLAUDE\.local\.md$|\.sqlite$'; then
   echo "CHYBA: v gitu jsou lokální soubory, které do veřejného repa nepatří (viz výše)."; chyba=1
 fi
+# Symlinky pracovních složek (deploy/prace_odkazy.sh) nesou místní cestu a do gitu nepatří.
+if git ls-files -s | awk '$1 == "120000" {print $4}' | grep .; then
+  echo "CHYBA: v gitu jsou symlinky (viz výše), nejspíš pracovní složky mimo iCloud."; chyba=1
+fi
 [ $chyba = 0 ] && echo "kontrola před pushem: OK"
 exit $chyba

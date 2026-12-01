@@ -35,8 +35,18 @@ Obecný provozní postup. Hodnoty konkrétního serveru (adresa, uživatel, cest
 
 **Build stroj s macOS:** `publikuj.sh` potřebuje GNU rsync (`brew install rsync`). Systémový
 `/usr/bin/rsync` je openrsync a se serverovým rsync 3.x se u tisíců souborů náhodně zasekne.
-Repo nepatří do složky synchronizované s iCloud Drive (výchozí `~/Documents`): při přepsání dlaždic
-vyrábí kopie `název 2.webp`. `publikuj.sh` takový `site/` odmítne nahrát.
+**Repo ve složce synchronizované s iCloud Drive** (výchozí `~/Documents`): render přepisuje tisíce
+souborů a iCloud z nich dělá konfliktní kopie `název 2.webp` (`publikuj.sh` takový `site/` odmítne).
+Pracovní složky proto leží mimo synchronizaci:
+- `IZOMAPA_PRACE` v `.env` (absolutní cesta mimo iCloud) a jednou `deploy/prace_odkazy.sh --presun`:
+  přesune `build/`, `site/`, `data/`, `data_all/`, `data_c*/` a v repu nechá symlinky.
+- Před `./postav.sh` (hlavně po přidání čtverců) `deploy/prace_odkazy.sh`: založí chybějící odkazy, jinak by
+  pipeline založila skutečnou složku v iCloudu.
+- Symlinknutou složku nikdy nemazat celou (`rm -rf site` smaže odkaz, `rm -rf site/` celý cíl), jen obsah:
+  `find site/ -mindepth 1 -delete`.
+- `.venv` a `node_modules` zůstávají v repu (render do nich nepíše, venv ani npm symlink nesnesou).
+- Po publikaci `publikuj.sh` spustí `deploy/vydano.sh`: hotový web zkopíruje do `vydano/` v repu
+  (jen změny, na místě), takže vydaná verze je v iCloudu.
 
 ## 3. Návrat
 

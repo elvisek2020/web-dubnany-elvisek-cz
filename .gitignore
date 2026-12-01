@@ -85,3 +85,11 @@ wrangler.toml
 /.claude/launch.json
 /.claude/settings.local.json
 /mesto.json.bak
+# Pracovní složky můžou být na build stroji symlinky do složky mimo iCloud (deploy/prace_odkazy.sh).
+# Upstreamové vzory s lomítkem (build/, site/, data_*/) platí jen pro složky, symlink nepokryjí.
+/build
+/site
+/data
+/data_*
+# poslední vydaná verze webu, kopie site/ po publikaci (deploy/vydano.sh)
+/vydano/

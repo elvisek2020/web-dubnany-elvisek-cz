@@ -16,10 +16,16 @@ IGNOROVAT = [
     'mesto.json.bak', 'assets/zabaged.json', 'assets/dmp_vysky.json', 'assets/doplnky/kempy.json',
     'site/index.html', 'build/x', 'data_all/x.parquet', 'fotky/kostel/1.jpg', 'podklady/x.json',
     'podklady-soukrome/x', 'pamatky/kostel.js',
+    # pracovní složky jako symlinky mimo iCloud (deploy/prace_odkazy.sh) a kopie vydaného webu
+    'build', 'site', 'data', 'data_all', 'data_c0_1', 'vydano/index.html',
 ]
 
 
 def ignorovany(cesta):
+    # Za symlinkem git cestu odmítne („beyond a symbolic link“), ověří se tedy samotný odkaz.
+    prvni = cesta.split('/')[0]
+    if (ROOT / prvni).is_symlink():
+        cesta = prvni
     r = subprocess.run(['git', 'check-ignore', '-q', '--no-index', cesta], cwd=ROOT,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return r.returncode == 0
