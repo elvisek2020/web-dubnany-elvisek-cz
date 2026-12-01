@@ -67,8 +67,19 @@ Pracovní složky proto leží mimo synchronizaci:
 
 - Zdroj: GTFS IDS JMK (KORDIS JMK, data.brno.cz, CC BY). Feed se obnovuje týdně a platí jen několik
   týdnů dopředu.
-- Obnova (build stroj, jednou týdně): `.venv/bin/python mhd.py --stahnout` → kontrola → rsync
-  `site/mhd.json` do `zive/mhd.json` na serveru (`deploy/mhd_obnova.sh`, launchd).
+- Obnova (build stroj, jednou týdně): `deploy/mhd_obnova.sh` stáhne GTFS (`mhd.py --stahnout`),
+  zkontroluje `site/mhd.json` (linky, spoje, platnost aspoň týden dopředu), nahraje ho do `zive/mhd.json`
+  a ověří, že ho web vrací. Nanečisto `deploy/mhd_obnova.sh -n`. Při chybě ukáže upozornění na Macu.
+- Plán v launchd (každé pondělí 7:15) běží z **vlastního klonu repa mimo `~/Documents`**, protože úloha
+  na pozadí do Dokumentů (iCloud Drive) bez zvláštního povolení macOS nesmí. Jednorázové založení:
+  ```bash
+  cd "$IZOMAPA_PRACE" && git clone https://github.com/elvisek2020/web-dubnany-elvisek-cz.git repo-mhd
+  cp <repo>/.env repo-mhd/ && cp -R <repo>/.venv repo-mhd/   # .venv: kopie, launchd z Dokumentů číst nesmí
+  cd repo-mhd && deploy/prace_odkazy.sh && deploy/mhd_obnova.sh -n && deploy/mhd_obnova.sh --instaluj
+  launchctl kickstart gui/$(id -u)/izomapa.<adresář projektu>.mhd             # zkušební běh, log v ~/Library/Logs/
+  ```
+  Klon si před každým během stáhne z GitHubu poslední kód a `mesto.json` (`git pull --ff-only`), takže
+  jízdní řády odpovídají naposledy pushnuté konfiguraci. Zrušení: `deploy/mhd_obnova.sh --odinstaluj`.
 - Po vypršení feedu mapa nezhasne, vozidla jezdí podle dne v týdnu ze starého řádu. Obnovu je
   přesto potřeba hlídat.
 
