@@ -1,9 +1,10 @@
 # Izometrické Dubňany: architektura
 
-Interaktivní izometrická pixel-art mapa Dubňan (okres Hodonín) včetně Jarohněvic a Dubňanské hory,
+Interaktivní izometrická pixel-art mapa Dubňan (okres Hodonín) včetně Jarohněvic,
 https://dubnany.elvisek.cz. Mapa je postavená nástrojem [izomapa](https://github.com/adamklatovsky/izomapa)
 od Adama Klatovského (AGPL-3.0-or-later). Tento repozitář je jeho veřejný fork: obecný kód izomapy
-se tu nemění, přibývají jen data města, vlastní doplňky a nasazení.
+se tu mění jen výjimečně (volba „azimut“ pro pohled kamery od jihu, vhodná jako PR do upstreamu),
+jinak přibývají jen data města, vlastní doplňky a nasazení.
 
 ## Co kde vzniká
 

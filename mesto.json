@@ -6,8 +6,9 @@
   "Dubňany"
  ],
  "podtitul": "Dubňany a Jarohněvice z otevřených dat, ve stylu SimCity 2000.",
- "popis": "Izometrická pixel-art mapa Dubňan, Jarohněvic a Dubňanské hory ve stylu SimCity 2000. Roční období, den a noc, počasí, MHD a příběhy míst.",
+ "popis": "Izometrická pixel-art mapa Dubňan a Jarohněvic ve stylu SimCity 2000. Roční období, den a noc, počasí, MHD a příběhy míst.",
  "url": "https://dubnany.elvisek.cz",
+ "pohled": [48.91867, 17.09503, 2.55],
  "stred": [17.083349, 48.911886],
  "polovina": 1150.0,
  "ctverce": [

@@ -314,7 +314,7 @@ k vydání, zda je potřeba znovu připravit data nebo vyrenderovat mapu.
 ## Izometrické Dubňany (tento fork)
 
 Tento repozitář je veřejný fork izomapy pro **[Izometrické Dubňany](https://dubnany.elvisek.cz)**,
-mapu Dubňan (okres Hodonín) včetně Jarohněvic a Dubňanské hory. Obecný kód izomapy se tu nemění.
+mapu Dubňan (okres Hodonín) včetně Jarohněvic. Obecný kód izomapy se tu mění jen výjimečně (volba „azimut“).
 Přibývá jen konfigurace města (`mesto.json`, `mista.json`, `assets/`), vlastní doplňky
 (`doplnky/dubnany_*`) a nasazení na vlastní server místo Cloudflare. Úpravy obecného kódu jdou
 jako pull request do [adamklatovsky/izomapa](https://github.com/adamklatovsky/izomapa).
