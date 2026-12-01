@@ -311,10 +311,15 @@
     // názvy čtvrtí: jako mraky – vidět při oddálení, s přiblížením plynule mizí
     {
       const fadeD = Math.max(0, Math.min(1, (0.22 - sx) / 0.14));
-      if (fadeD > 0 && $('l-labels').checked) {
-        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = fadeD * 0.9;   // hotové obrázky názvů (nazev v 84-kresleni-vozidel.js) na celé pixely
+      // název obce může zůstat vidět i blíž ("nazev_obce_priblizeni" v mesto.json, výchozí 1 = stejně jako čtvrti)
+      const KO = {{NAZEV_OBCE_PRIBLIZENI}}, fadeO = Math.max(0, Math.min(1, (0.22 * KO - sx) / (0.14 * KO)));
+      if ((fadeD > 0 || fadeO > 0) && $('l-labels').checked) {
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);   // hotové obrázky názvů (nazev v 84-kresleni-vozidel.js) na celé pixely
         const boxes = [];
         for (const d of DISTRICTS) {                      // od největší čtvrti; překrývající se menší popisek vynechat
+          const fd = d.k === 'obec' ? fadeO : fadeD;
+          if (!(fd > 0)) continue;
+          ctx.globalAlpha = fd * 0.9;
           const x = ox + d.xy[0] * sx, y = oy + d.xy[1] * sx;
           if (x < -200 || y < -60 || x > cw + 200 || y > ch + 60) continue;
           const big = d.k === 'obec' ? 1.15 : d.k === 'cast' ? 0.72 : d.a > 3 ? 1 : 0.82;   // obec větší, místní část menší
