@@ -30,6 +30,13 @@ if MESTO.get('rozliseni', 'zakladni') not in ROZLISENI:
     raise SystemExit(f'mesto.json: "rozliseni" má být "zakladni" nebo "detailni", ne {MESTO["rozliseni"]!r}')
 MPP = ROZLISENI[MESTO.get('rozliseni', 'zakladni')]
 MPP_OVERLAY = 0.2
+# Směr kamery: "azimut" = odkud se díváme, stupně od severu po směru hodin. Výchozí 225 = od jihozápadu (čtverce
+# jsou na obrazovce kosočtverce, vidět jsou jižní a západní stěny); 180 = od jihu (spodní hrana mapy je vodorovná,
+# vidět jsou jižní stěny). Změna znamená nový render celé mapy (azimut je ve scéně, a tedy v otisku renderu).
+AZIMUTY = (225, 180)
+AZ_DEG = MESTO.get('azimut', 225)
+if AZ_DEG not in AZIMUTY:
+    raise SystemExit(f'mesto.json: "azimut" může být {" nebo ".join(map(str, AZIMUTY))}, ne {AZ_DEG!r}')
 
 # Mapa je skládačka čtverců 2·HALF; i roste na východ, j na sever. Čtverec (0, 0) musí být v seznamu.
 CHUNKS = {tuple(c): 'hotovo' for c in MESTO['ctverce']}
@@ -77,8 +84,10 @@ def skirt_edges(c):
 KX = math.cos(math.radians(LAT0)) * 111320.0
 KY = 110574.0
 
-EL = math.asin(math.tan(math.atan(0.5)))   # 30° -> dimetrie 2:1
-AZ = math.radians(225)                     # pohled od jihozápadu
+EL = math.asin(math.tan(math.atan(0.5)))   # 30°: při pohledu od JZ dimetrie 2:1, při pohledu od J sever zkrácený na 1/2
+AZ = math.radians(AZ_DEG)                  # výchozí 225 = pohled od jihozápadu
+# vodorovný směr ke kameře ve světě (východ, sever); u 225 přesně (−1/√2, −1/√2), sin a cos 225° se liší v posledním bitu
+KAMERA = (-1 / math.sqrt(2), -1 / math.sqrt(2)) if AZ_DEG == 225 else (round(math.sin(AZ), 12) + 0.0, round(math.cos(AZ), 12) + 0.0)
 CAM_Z = np.array([math.sin(AZ) * math.cos(EL), math.sin(EL), -math.cos(AZ) * math.cos(EL)])
 CAM_X = np.cross([0, 1, 0], CAM_Z); CAM_X /= np.linalg.norm(CAM_X)
 CAM_Y = np.cross(CAM_Z, CAM_X)
@@ -101,6 +110,8 @@ def view(x, y, h):
 class Image2D:
     """převod lokálních souřadnic na pixely výsledného obrázku (z info.json rendereru)"""
     def __init__(self, info):
+        if info.get('az', 225) != AZ_DEG:
+            raise SystemExit(f'dlaždice jsou vykreslené s azimutem {info.get("az", 225)}, mesto.json má {AZ_DEG}: spusť ./postav.sh render')
         self.x0, self.y1, self.mpp = info['x0'], info['y1'], info['mpp']
 
     def px(self, x, y, h):

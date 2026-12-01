@@ -2075,7 +2075,7 @@ for _k in geo.MESTO.get('vanocni_stanky') or []:
 TOP = max([b['e'] + b['rh'] for b in buildings] + [t[2] + t[3] for t in trees] + [c[3] for c in skaly] + [float(H.max())])
 json.dump({'chunk': CHUNK, 'center': [CX, CY], 'half': HALF, 'step': STEP, 'n': N, 'hmin': HMIN, 'heights': [round(float(v), 2) for v in H.ravel()],
            'ms': MS, 'hext': [round(float(v), 2) for v in HX.ravel()], 'nb': NB, 'margin': geo.MARGIN, 'skirt': geo.skirt_edges(CHUNK),
-           'floor': geo.FLOOR, 'top': round(TOP, 1),
+           'floor': geo.FLOOR, 'top': round(TOP, 1), **({'az': geo.AZ_DEG} if geo.AZ_DEG != 225 else {}),
            'buildings': buildings, 'trees': trees, 'props': props, 'cars': cars, 'buses': buses, 'portals': portals, 'lines': lines_out,
            'herds': herds_out, **({'skaly': skaly} if SKALY is not None else {}),
            'xmas': xmas, 'rinks': rinks, 'stalls': stalls,

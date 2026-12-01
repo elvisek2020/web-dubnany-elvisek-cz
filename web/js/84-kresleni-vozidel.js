@@ -128,7 +128,7 @@
     for (let i = 0; i < 6; i++) {
       const z0 = 1.2 + i * 1.75, r = 3.7 - i * 0.56;
       for (let k = 0; k < 7 - i; k++) {
-        const u = 0.12 + rnd(n * 100 + i * 10 + k) * 0.6, a = (225 + (rnd(n * 100 + i * 10 + k + 5) - 0.5) * 150) * Math.PI / 180;   // přivrácená strana (pohled od JZ)
+        const u = 0.12 + rnd(n * 100 + i * 10 + k) * 0.6, a = ((AZD === 225 ? 225 : 90 - AZD) + (rnd(n * 100 + i * 10 + k + 5) - 0.5) * 150) * Math.PI / 180;   // přivrácená strana (ke kameře)
         lights.push(toImg(x + Math.cos(a) * r * (1 - u), y + Math.sin(a) * r * (1 - u), g + z0 + 3.0 * u));
       }
     }

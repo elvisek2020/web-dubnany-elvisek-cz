@@ -2,14 +2,15 @@
   // souřadnice: pixely čtverce (0, 0), šířka W = 1 v souřadnicích pohledu; ostatní čtverce jsou posunuté
   // UM = metry na pixel souřadnic prohlížeče (obrysy, animace: vždy 0,2); base.mpp = rozlišení dlaždic (0,2, u detailního 0,1)
   const base = TILES.base || { x0: OV.cam.x0, y1: OV.cam.y1, mpp: OV.cam.mpp, status: 'hotovo' }, UM = OV.cam.mpp;
-  const LAYERS = [{ key: 'c0_0', status: base.status, src: (v) => TILES[v], x: 0, y: 0, w: 1 }];
+  const hrelOf = (t) => (t ? +t.Image.Size.Height / +t.Image.Size.Width : undefined);   // poměr výška/šířka obrázku čtverce
+  const LAYERS = [{ key: 'c0_0', status: base.status, src: (v) => TILES[v], x: 0, y: 0, w: 1, hrel: hrelOf(TILES.autumn || TILES.lights) }];
   for (const [key, ch] of Object.entries(TILES.chunks || {})) {
     const any = ch.autumn || ch.lights; if (!any) continue;
     const dx = (any.x0 - base.x0) / UM, dy = (base.y1 - any.y1) / UM;
-    LAYERS.push({ key, status: ch.status, src: (v) => ch[v], x: dx / W, y: dy / W, w: +any.Image.Size.Width * base.mpp / UM / W });
+    LAYERS.push({ key, status: ch.status, src: (v) => ch[v], x: dx / W, y: dy / W, w: +any.Image.Size.Width * base.mpp / UM / W, hrel: hrelOf(any) });
   }
-  // pořadí vrstev podle hloubky: pohled od JZ, takže čtverce dál na S a V (větší i + j) se kreslí dřív (níž)
-  const far = (k) => { const [i, j] = k.slice(1).split('_').map(Number); return i + j; };
+  // pořadí vrstev podle hloubky: vzdálenější čtverce se kreslí dřív (níž); od JZ větší i + j, od J větší j
+  const far = (k) => { const [i, j] = k.slice(1).split('_').map(Number); return camFar(i, j); };
   LAYERS.sort((a, b) => far(b.key) - far(a.key));
   if (!WIP) { $('wipSel').parentElement.hidden = true; state.wip = true; }   // vše hotové: bez přepínače, celá mapa   // bez rozpracovaných čtverců (např. náhled v artefaktu)
   const shown = (k) => state.wip || (LAYERS.find((l) => l.key === k) || {}).status === 'hotovo';
@@ -227,7 +228,7 @@
   function homeBounds() {
     const vis = LAYERS.filter((l) => shown(l.key));
     const x0 = Math.min(...vis.map((l) => l.x)), y0 = Math.min(...vis.map((l) => l.y));
-    const x1 = Math.max(...vis.map((l) => l.x + l.w)), y1 = Math.max(...vis.map((l) => l.y + (l.day ? l.day.getBounds().height : 0.56)));
+    const x1 = Math.max(...vis.map((l) => l.x + l.w)), y1 = Math.max(...vis.map((l) => l.y + (l.day ? l.day.getBounds().height : l.w * (l.hrel || 0.56))));
     return new OpenSeadragon.Rect(x0, y0, x1 - x0, y1 - y0);
   }
   function goView(v, imm = false) {

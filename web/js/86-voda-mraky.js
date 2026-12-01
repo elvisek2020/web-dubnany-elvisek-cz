@@ -14,7 +14,7 @@
   // mraky
   // mraky: 30 náhodně nad celou mapou (souřadnice obrázku čtverce 0,0, mapa sahá i do záporných)
   const MX0 = Math.min(...LAYERS.map((l) => l.x)) * W, MX1 = Math.max(...LAYERS.map((l) => l.x + l.w)) * W;
-  const MY0 = Math.min(...LAYERS.map((l) => l.y)) * W, MY1 = Math.max(...LAYERS.map((l) => l.y + l.w * 0.56)) * W;
+  const MY0 = Math.min(...LAYERS.map((l) => l.y)) * W, MY1 = Math.max(...LAYERS.map((l) => l.y + l.w * (l.hrel || 0.56))) * W;
   const clouds = Array.from({ length: 30 }, (_, i) => {
     const blocks = []; const n = 5 + Math.floor(rnd(i + 40) * 5);
     for (let k = 0; k < n; k++) { const cx = (rnd(i * 13 + k) - 0.5) * 40, cy = (rnd(i * 17 + k) - 0.5) * 12, rr = 5 + rnd(i * 7 + k) * 7;

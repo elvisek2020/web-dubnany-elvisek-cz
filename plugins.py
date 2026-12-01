@@ -124,6 +124,9 @@ def _collect_plugin_libs(
     return lib_ids, lib_scripts, lib_styles
 
 
+JEN_POHLED_OD_JZ = {'kempy', 'pole', 'lode', 'letiste', 'vlacek'}
+
+
 def load_and_run_plugins(
     mesto: dict[str, Any],
     cam: dict[str, Any],
@@ -141,6 +144,10 @@ def load_and_run_plugins(
     active = discover_plugin_configs(mesto, assets_p, plugins_p)
     if not active:
         return {}
+    # doplňky, které zatím počítají jen s pohledem od jihozápadu (viditelné stěny, zákryt, vítr natvrdo)
+    jen_jz = sorted(set(active) & JEN_POHLED_OD_JZ)
+    if mesto.get('azimut', 225) != 225 and jen_jz:
+        raise SystemExit(f'doplňky {", ".join(jen_jz)} zatím umí jen pohled od jihozápadu (azimut 225), mesto.json má {mesto["azimut"]}')
 
     result: dict[str, dict[str, Any]] = {}
     copied_libs: dict[str, tuple[list[str], list[str]]] = {}

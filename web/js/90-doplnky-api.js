@@ -32,6 +32,9 @@
     },
     getView() { const c = viewer.viewport.getCenter(true); return { x: c.x * W, y: c.y * W, zoom: viewer.viewport.getZoom(true) }; },
     getCam: () => ({ ...cam, w: W, h: Hh }),
+    camDir: () => CAMV.slice(),                                        // vodorovný směr ke kameře (východ, sever); od JZ (−0,71; −0,71)
+    camVis: (nx, ny) => camVis(nx, ny),                                // stěna s vodorovnou normálou (nx, ny) je vidět
+    camFar: (x, y) => camFar(x, y),                                    // větší = dál od kamery (pořadí kreslení)
     toImg: (x, y, h = 0) => toImg(x, y, h),
     imgToWorld: (ix, iy) => imgToWorld(ix, iy),
     gz: (x, y) => gz(x, y),

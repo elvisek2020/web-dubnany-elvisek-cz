@@ -2,11 +2,11 @@
 
 python compose.py [varianta] [měřítko] [výstup.png] [i,j ...]   např. python compose.py autumn 8 build/nahled.png
 (měřítko = kolikrát zmenšit oproti 0,2 m/px, platí stejně pro základní i detailní rozlišení)
-Čtverce se skládají od nejvzdálenějšího (pohled od JZ: větší i + j = dál), stejně jako v prohlížeči.
+Čtverce se skládají od nejvzdálenějšího (pohled od JZ: větší i + j = dál; od J: větší j = dál), stejně jako v prohlížeči.
 """
 import json, os, sys
 from PIL import Image
-from geo import CHUNKS, chunk_dir
+from geo import AZ_DEG, CHUNKS, KAMERA, chunk_dir
 
 Image.MAX_IMAGE_PIXELS = None
 variant = sys.argv[1] if len(sys.argv) > 1 else 'autumn'
@@ -20,7 +20,7 @@ def src(c):
 
 
 chunks = [c for c in CHUNKS if os.path.exists(f'{src(c)}/info.json') and (not only or c in only)]
-chunks.sort(key=lambda c: -(c[0] + c[1]))
+chunks.sort(key=lambda c: -(c[0] + c[1]) if AZ_DEG == 225 else c[0] * KAMERA[0] + c[1] * KAMERA[1])
 infos = {c: json.load(open(f'{src(c)}/info.json')) for c in chunks}
 mpp = infos[chunks[0]]['mpp']
 scale *= max(1, round(0.2 / mpp))      # měřítko je vůči 0,2 m/px: u detailního rozlišení (0,1) stejně velký náhled

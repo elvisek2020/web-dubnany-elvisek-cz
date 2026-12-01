@@ -45,9 +45,11 @@
     const sg = { a, b, nx, ny, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2] };
     for (let k = 0; k <= Math.ceil(L / 16); k++) { const q = tgk(a[0] + (b[0] - a[0]) * k / Math.ceil(L / 16 || 1), a[1] + (b[1] - a[1]) * k / Math.ceil(L / 16 || 1)); if (!DG.has(q)) DG.set(q, new Set()); DG.get(q).add(sg); }
   }
+  // okno buněk 16 m, ve kterém můžou být překážky před bodem: 4 buňky ke kameře, 2 od ní (od JZ [−4, 2] v obou osách)
+  const OCC = CAMV.map((c) => (c < -0.3 ? -4 : c > 0.3 ? -2 : -3));
   function deckShapes(x, y, z, dv, bb, out) {
     const cx = Math.floor(x / 16), cy = Math.floor(y / 16), seen = new Set();
-    for (let i = cx - 4; i <= cx + 2; i++) for (let j = cy - 4; j <= cy + 2; j++) for (const s of DG.get(tgc(i, j)) || []) {
+    for (let i = cx + OCC[0]; i <= cx + OCC[0] + 6; i++) for (let j = cy + OCC[1]; j <= cy + OCC[1] + 6; j++) for (const s of DG.get(tgc(i, j)) || []) {
       if (seen.has(s)) continue; seen.add(s);
       { const ex = s.b[0] - s.a[0], ey = s.b[1] - s.a[1], t = Math.max(0, Math.min(1, ((x - s.a[0]) * ex + (y - s.a[1]) * ey) / ((ex * ex + ey * ey) || 1)));
         const deckZ = s.a[2] + (s.b[2] - s.a[2]) * t;
@@ -108,8 +110,8 @@
   // na obrazovce překrývá, stojí vždy před ní, takže bez porovnání hloubky ořízne všechno v buňkách a v bb (bez mostovek)
   function treeShapes(x, y, z, bb, m = 0, cells = null) {       // m = okraj v pixelech obrázku (zaokrouhlení při kreslení)
     const dv = cells ? Infinity : depth(x, y, z), out = [], cx = Math.floor(x / 16), cy = Math.floor(y / 16), A = stromy(), k0 = 0.2 / cam.mpp;
-    const [i0, j0, i1, j1] = cells || [cx - 4, cy - 4, cx + 2, cy + 2];
-    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (const t of TG.get(tgc(i, j)) || []) {   // stromy před vozidlem (k jihozápadu) až ~60 m
+    const [i0, j0, i1, j1] = cells || [cx + OCC[0], cy + OCC[1], cx + OCC[0] + 6, cy + OCC[1] + 6];
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (const t of TG.get(tgc(i, j)) || []) {   // stromy před vozidlem (ke kameře) až ~60 m
       const [tx, ty, tz, h, con] = t;
       if (!cells && depth(tx, ty, tz) >= dv - 0.3) continue;                               // strom je za vozidlem
       if (A) {                                                                    // přesná kresba stromu
@@ -169,7 +171,7 @@
   function drawTrain(trip, el, line, sx, ox, oy, night) {
     const name = trainOf(line), cars = TRAINS[name].cars, T = cars.reduce((a, c) => a + c.len + 0.4, -0.4);
     let at = T / 2; const parts = cars.map((c, i) => { const o = mhdPos(trip, el, T, at - c.len / 2); at -= c.len + 0.4; o.lane = 0; o.noLights = i > 0; return [o, c, i]; });
-    parts.sort((a, b) => (b[0].x + b[0].y) - (a[0].x + a[0].y));
+    parts.sort((a, b) => camFar(b[0].x, b[0].y) - camFar(a[0].x, a[0].y));
     let any = false;
     for (const [o, c, i] of parts) if (drawVehicle(o, c.len, 2.82, `train|${name}|${i}`, sx, ox, oy, night, 4)) any = true;
     at = T / 2; drawTrain.pts = [];                           // body po celé délce vlaku (po ~5 m): na vlak jde kliknout kdekoli

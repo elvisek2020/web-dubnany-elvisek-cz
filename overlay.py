@@ -7,7 +7,7 @@ import heapq, json, math
 import numpy as np
 from shapely.geometry import MultiPoint
 import os
-from geo import CAM_X, CAM_Y, CHUNKS, HALF, KX, KY, LAT0, LON0, MESTO, MPP_OVERLAY, Image2D, chunk_center, chunk_dir, to_local
+from geo import AZ_DEG, CAM_X, CAM_Y, CHUNKS, HALF, KX, KY, LAT0, LON0, MESTO, MPP_OVERLAY, Image2D, chunk_center, chunk_dir, to_local
 
 # souřadnice obrázku = pixely čtverce (0, 0); ostatní čtverce leží mimo (záporné / větší souřadnice)
 info = json.load(open('build/tiles_autumn/info.json', encoding='utf-8'))
@@ -399,6 +399,8 @@ for s in SOUS_RAW:
 
 cam = {'x0': info['x0'], 'y1': info['y1'], 'mpp': info['mpp'], 'X': list(map(float, CAM_X)), 'Y': list(map(float, CAM_Y)),
        'half': HALF, 'grounds': grounds}
+if AZ_DEG != 225:
+    cam['az'] = AZ_DEG          # prohlížeč z něj bere směr ke kameře (viditelné stěny vozidel, zákryt stromy)
 # vánoční strom na náměstí (zima): mesto.json vanocni_strom = [lat, lon] (příp. více stromů z obce/*.json)
 stromy = []
 for s in [MESTO.get('vanocni_strom')] + [o.get('vanocni_strom') for o in OBCE]:

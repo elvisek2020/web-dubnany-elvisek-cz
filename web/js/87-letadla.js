@@ -16,12 +16,12 @@
     if (PLANESPR.has(key)) return PLANESPR.get(key);
     const a = k / NDIR * Math.PI * 2, fx_ = Math.cos(a), fy_ = Math.sin(a), sxv = -fy_, syv = fx_;
     const O = toImg(0, 0, 0), R = (s, t, h) => { const p = toImg(fx_ * s + sxv * t, fy_ * s + syv * t, h); return [p[0] - O[0], p[1] - O[1]]; };
-    const vis = (nx, ny) => nx + ny < 0;
+    const vis = camVis;
     const sun = (nx, ny, nz) => nx * SUNV[0] + ny * SUNV[1] + nz * SUNV[2];
     const faces = [];
     const Q = (pts, rgb, normal) => {
       const d = normal ? sun(normal[0], normal[1], normal[2]) : 0;
-      faces.push({ pts: pts.map((p) => R(p[0], p[1], p[2])), col: lit(rgb, d), depth: pts.reduce((acc, p) => acc + (fx_ * p[0] + sxv * p[1]) + (fy_ * p[0] + syv * p[1]) - p[2] * 1.5, 0) / pts.length });
+      faces.push({ pts: pts.map((p) => R(p[0], p[1], p[2])), col: lit(rgb, d), depth: pts.reduce((acc, p) => acc + camFar(fx_ * p[0] + sxv * p[1], fy_ * p[0] + syv * p[1]) - p[2] * 1.5, 0) / pts.length });
     };
 
     if (cat === 'jet') {
@@ -377,7 +377,7 @@
 
       // Poziční a výstražná světla: červené na levém křídle, zelené na pravém, bílé vzadu; vidět jsou jen z těch směrů, odkud svítí
       // (jako ve skutečnosti: červené z úhlu −10° až 110° vlevo od nosu, zelené z 10° vpravo až 110°, bílé zadní z ±110° až 180°).
-      // Kamera je na jihozápadě, tj. dívá se na severovýchod. Bílý strobo a červený maják blikají i ve dne.
+      // Kamera je ve směru CAMV (od JZ: na jihozápadě, dívá se na severovýchod). Bílý strobo a červený maják blikají i ve dne.
       {
         const a = k / NDIR * Math.PI * 2, fx_ = Math.cos(a), fy_ = Math.sin(a), sxv = -fy_, syv = fx_;
         const jt = p.cat === 'jet';
@@ -386,7 +386,7 @@
           const pt = toImg(p.x + fx_ * s_ + sxv * t_, p.y + fy_ * s_ + syv * t_, gz0 + vH + h_);
           return [Math.round(ox + pt[0] * sx), Math.round(oy + pt[1] * sx)];
         };
-        const hx = Math.sin(rad), hy = Math.cos(rad), vx = -Math.SQRT1_2, vy = -Math.SQRT1_2;   // směr letu a směr ke kameře (x východ, y sever)
+        const hx = Math.sin(rad), hy = Math.cos(rad), vx = CAMV[0], vy = CAMV[1];   // směr letu a směr ke kameře (x východ, y sever)
         const phi = Math.atan2(hx * vy - hy * vx, hx * vx + hy * vy) * 180 / Math.PI;           // > 0: kamera je vlevo od směru letu
         const sz = Math.max(3, Math.round(4 * sx));
         if (night > 0.25) {
