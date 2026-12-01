@@ -11,17 +11,21 @@
  "stred": [17.083349, 48.911886],
  "polovina": 1150.0,
  "ctverce": [
+  [-1, 2],
   [0, 2],
-  [-2, 1],
+  [1, 2],
   [-1, 1],
   [0, 1],
   [1, 1],
-  [-2, 0],
   [-1, 0],
   [0, 0],
-  [1, 0]
+  [1, 0],
+  [-1, -1],
+  [0, -1],
+  [1, -1]
  ],
  "rozliseni": "detailni",
+ "azimut": 180,
  "href": 176.7,
  "dno": -46,
  "mhd": {
@@ -40,14 +44,32 @@
   {
    "nazev": "Hodonín",
    "url": "https://hodonin.paulhubiss.cz",
-   "lat": 48.895,
-   "lon": 17.12
+   "_zdroj": "silnice II/431 na jižním okraji mapy (Overture/OSM)",
+   "lat": 48.88069,
+   "lon": 17.114
   },
   {
    "nazev": "Kyjov",
    "url": "https://kyjov.skoula.cz",
-   "lat": 48.968,
-   "lon": 17.095
+   "_zdroj": "silnice II/431 na severním okraji mapy (Overture/OSM)",
+   "lat": 48.96389,
+   "lon": 17.08865
+  },
+  {
+   "nazev": "Ratíškovice",
+   "url": "https://www.ratiskovice.com/",
+   "target": "_blank",
+   "_zdroj": "silnice III/4254 na východním okraji mapy (Overture/OSM), web obce z Wikidat Q2352852",
+   "lat": 48.91926,
+   "lon": 17.1305
+  },
+  {
+   "nazev": "Mutěnice",
+   "url": "https://mutenice.cz/",
+   "target": "_blank",
+   "_zdroj": "silnice III/4254 na západním okraji mapy (Overture/OSM), web obce z Wikidat Q2521029",
+   "lat": 48.90866,
+   "lon": 17.03619
   }
  ],
  "dalsi_zdroje": [
