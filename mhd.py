@@ -150,13 +150,50 @@ _obsl = {}
 for q in out:
     if routes[q[0]][1] == 2: continue
     for i in range(0, len(q[6]), 2): _obsl.setdefault(q[6][i], set()).add(routes[q[0]][1])
-stops = []
+# stanoviště autobusu ve vozovce (GTFS i OSM ho často dávají do osy) posunout na okraj silnice: na stranu, kam vůz jede vpravo
+_okraj = None
+import math
+if os.path.exists('data_all/segment.parquet'):
+    import pyarrow.parquet as _pq
+    from nastroje.silnice import DRIVE, rwidth
+    from nastroje.zastavky import na_okraj
+    _sl, _blizko = [], AREA.buffer(300)
+    for r in _pq.read_table('data_all/segment.parquet', columns=['subtype', 'class', 'subclass', 'access_restrictions', 'geometry']).to_pylist():
+        if r['subtype'] != 'road' or r['class'] not in DRIVE: continue
+        g = shapely.from_wkb(r['geometry'])
+        if g.geom_type != 'LineString': continue
+        l_ = shapely.LineString([to_local(*c) for c in g.coords])
+        if _blizko.intersects(l_): _sl.append((l_, rwidth(r)))
+    _st_tree = shapely.STRtree([l for l, _ in _sl])
+    _smer = {}                                              # zastávka -> součet směrů jízdy (k další zastávce spoje)
+    for t in trips:
+        s_ = [z[4] for z in st.get(t['trip_id'], []) if z[4] in SXY]
+        for i, z in enumerate(s_):
+            a_, b_ = (z, s_[i + 1]) if i + 1 < len(s_) else (s_[i - 1], z) if i else (z, z)
+            v = _smer.setdefault(z, [0.0, 0.0]); dx, dy = SXY[b_][0] - SXY[a_][0], SXY[b_][1] - SXY[a_][1]; n = math.hypot(dx, dy) or 1
+            v[0] += dx / n; v[1] += dy / n
+
+    def _okraj(sid, x, y):
+        i = _st_tree.nearest(shapely.Point(x, y))
+        if i is None: return x, y
+        l, w = _sl[i]
+        if l.distance(shapely.Point(x, y)) >= w / 2: return x, y
+        v = _smer.get(sid); d = l.project(shapely.Point(x, y))
+        a, b = l.interpolate(max(0.0, d - 1)), l.interpolate(min(l.length, d + 1))
+        strana = None
+        if v and math.hypot(*v) > 0.5: strana = -1 if v[0] * (b.x - a.x) + v[1] * (b.y - a.y) >= 0 else 1   # vpravo ve směru jízdy
+        return na_okraj(x, y, l, w, strana)[:2]
+stops, _posun = [], 0
 for sid, (x, y) in SXY.items():
     n_ = NI.get(SN.get(sid))
     if n_ is None or n_ not in _obsl or not AREA.contains(shapely.Point(x, y)): continue
+    if _okraj and _obsl[n_] == {3}:                     # jen autobusové (tramvaj stojí na koleji)
+        x2, y2 = x, y
+        for _ in range(3): x2, y2 = _okraj(sid, x2, y2)      # u křižovatky může skončit ve vozovce vedlejší silnice
+        _posun += (x2, y2) != (x, y); x, y = x2, y2
     if any(q[0] == n_ and abs(q[1] - x) < 6 and abs(q[2] - y) < 6 for q in stops): continue   # stejné místo vícekrát (nástupiště, stanice)
     stops.append([n_, round(x, 1), round(y, 1), 0 if 0 in _obsl[n_] else 3])
-print('zastávek na mapě', len(stops))
+print('zastávek na mapě', len(stops), 'z vozovky na okraj', _posun)
 # odstav na konečné: kolej za zastávkou končí slepě (do 160 m), tramvaj čeká vzadu na konci koleje, ne na nástupišti
 # {tvar: [[[x, y], …] od zastávky po konec koleje, …]}, nejvýš dvě koleje, ať se vozy můžou vystřídat
 import heapq as _hq, math as _m

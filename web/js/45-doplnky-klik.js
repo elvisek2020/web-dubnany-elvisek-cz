@@ -22,7 +22,7 @@
       if (pl) { planeFollow(pl[2]); return; }
     }
     const v = MHD.drawn.find((q) => Math.hypot(q[0] - e.position.x, q[1] - e.position.y) < 18);
-    if (v) { mhdFollow(v[2]); return; }
+    if (v) { showTrip(v[2]); return; }
     const [ix, iy] = vpToImg(e.position);
     const st = stopAt(ix, iy);
     if (st) { showStop(st); return; }
@@ -30,17 +30,18 @@
     if (b) showBuilding(b); else showPoint(ix, iy);
   });
   $('osd').addEventListener('pointermove', (e) => {
-    if (pluginCursor || pluginCapture) { state.hover = null; $('osd').style.cursor = pluginCursor; return; }
+    if (pluginCursor || pluginCapture) { state.hover = state.hoverStop = null; $('osd').style.cursor = pluginCursor; return; }
     const r = $('osd').getBoundingClientRect();
     const mx = e.clientX - r.left, my = e.clientY - r.top;
     if (typeof PLANES !== 'undefined') {
       PLANES.hover = PLANES.drawn.find((q) => Math.hypot(q[0] - mx, q[1] - my) < 26)?.[2] || null;
-      if (PLANES.hover) { $('osd').style.cursor = 'pointer'; return; }
+      if (PLANES.hover) { state.hoverStop = null; $('osd').style.cursor = 'pointer'; return; }
     }
-    if (!$('l-hover').checked || e.pointerType === 'touch') { state.hover = null; $('osd').style.cursor = ''; return; }
+    if (!$('l-hover').checked || e.pointerType === 'touch') { state.hover = state.hoverStop = null; $('osd').style.cursor = ''; return; }
     const [ix, iy] = vpToImg(new OpenSeadragon.Point(mx, my));
-    state.hover = hit(ix, iy);
-    $('osd').style.cursor = state.hover || stopAt(ix, iy) ? 'pointer' : '';
+    state.hoverStop = stopAt(ix, iy);                     // klik dá zastávce přednost před budovou, zvýraznění taky
+    state.hover = state.hoverStop ? null : hit(ix, iy);
+    $('osd').style.cursor = state.hover || state.hoverStop ? 'pointer' : '';
   });
 
 

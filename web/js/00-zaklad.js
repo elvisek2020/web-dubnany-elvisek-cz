@@ -23,12 +23,12 @@
   const camFacing = (nx, ny, p) => (AZD === 225 ? nx + ny < p : -(nx * CAMV[0] + ny * CAMV[1]) * Math.SQRT2 < p);   // jako nx + ny < p u 225
   const camFar = (x, y) => (AZD === 225 ? x + y : -(x * CAMV[0] + y * CAMV[1]) * Math.SQRT2);           // větší = dál od kamery (pořadí kreslení)
   // real wind for chimney smoke: wind (east, north) projected by the map camera (from the south-west: east is right and up)
-  let realWind = null, realWeather = null, applyRealWeather = () => {};
+  let realWind = null, realWeather = null, applyRealWeather = () => {}, realTemp = null, realCode = null, onRealData = () => {};   // teplota a kód počasí pro dlaždici Počasí (62-pas.js)
   // model hlásí kód srážek i při 0 mm: padat smí jen to, co opravdu padá
   const wmoWeather = (c, mm) => mm === 0 && ((c >= 51 && c <= 67) || (c >= 71 && c <= 77) || (c >= 80 && c <= 86) || c >= 95) ? 'clear' : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95 ? 'rain' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : c === 45 || c === 48 ? 'fog' : 'clear';
-  const loadWind = () => fetch(`https://api.open-meteo.com/v1/forecast?latitude=${OV.cam.lat0}&longitude=${OV.cam.lon0}&current=precipitation,wind_speed_10m,wind_direction_10m,weather_code&wind_speed_unit=ms`)
+  const loadWind = () => fetch(`https://api.open-meteo.com/v1/forecast?latitude=${OV.cam.lat0}&longitude=${OV.cam.lon0}&current=precipitation,wind_speed_10m,wind_direction_10m,weather_code,temperature_2m,is_day&wind_speed_unit=ms`)
     .then((r) => r.json()).then(({ current: c }) => {
-      if ({{POCASI}}) { realWeather = wmoWeather(c.weather_code, c.precipitation); applyRealWeather(); }
+      if ({{POCASI}}) { realWeather = wmoWeather(c.weather_code, c.precipitation); applyRealWeather(); realTemp = c.temperature_2m; realCode = [c.weather_code, c.is_day, c.precipitation]; onRealData(); }
       if (!{{VITR}}) return;
       const from = c.wind_direction_10m * Math.PI / 180, e = -Math.sin(from), n = -Math.cos(from);
       const C = OV.cam;
@@ -39,7 +39,7 @@
   const $ = (id) => document.getElementById(id);
   const isMobile = () => matchMedia('(max-width: 640px)').matches;
   let uiDepth = 0, uiPop = false, uiBackAt = 0, uiSelf = 0;
-  const state = { season: 'summer', night: 0, weather: 'clear', sel: null, hover: null, wip: false };
+  const state = { season: 'summer', night: 0, weather: 'clear', sel: null, hover: null, selStop: null, hoverStop: null, wip: false };
   const hashTokens = (location.hash || '').slice(1).split('@')[0].split('-');
   const SEASON_TOKEN = { jaro: 'spring', leto: 'summer', podzim: 'autumn', zima: 'winter' };
   for (const t of hashTokens) { if (SEASON_TOKEN[t]) state.season = SEASON_TOKEN[t]; if (t === 'noc') state.night = 1; if (t === 'soumrak') state.night = 0.42; if (t === 'vse') state.wip = true; }

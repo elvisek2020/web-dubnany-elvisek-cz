@@ -396,8 +396,57 @@
     }
     return out;
   }
-  function mhdFollow(i) {                                  // kliknutí na vozidlo: pohled jede za ním, lišta ukazuje linku, cíl a další zastávku
-    MHD.follow = i; $('follow').hidden = false; mhdFollowText(); closeCard();
+  function mhdFollow(i, keepCard) {                        // Sledovat: pohled jede za vozidlem, lišta ukazuje linku, cíl a další zastávku
+    MHD.follow = i; $('follow').hidden = false; mhdFollowText(); if (!keepCard) closeCard();
+  }
+  // karta spoje (klik na vozidlo): odkud, kam, další zastávka, tlačítka Sledovat a Zobrazit trasu, jízdní řád spoje (projeté zastávky sbalené)
+  const DRUH = ['Tramvaj', '', 'Vlak', 'Autobus'];
+  function showTrip(i, refresh) {
+    const t = MHD.trips[i], [line, typ] = MHD.routes[t[0]], z = t[6], a = MHD.act.find((q) => q[0] === i);
+    if (!a) { if (refresh) { MHD.card = null; $('cardText').hidden = false; $('cardText').textContent = 'Spoj dojel do cílové zastávky.'; } return; }
+    const hm = (s) => { const v = Math.round(s / 60) % 1440; return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`; };
+    let dalsi = z.length;                                    // index další zastávky (stojí-li v zastávce, je to ona)
+    for (let k = 0; k < z.length; k += 2) if (z[k + 1] >= a[1] - 20) { dalsi = k; break; }
+    const past = MHD.card && MHD.card.i === i ? MHD.card.past : false, route = MHD.route;
+    if (!refresh) {
+      showCard({ title: `${DRUH[typ] || 'Spoj'} ${line} → ${MHD.names[t[5]]}`, text: '', rows: [] });
+      MHD.route = route && route.i === i ? route : null;
+      const b = document.createElement('span'); b.className = `linka linka-${typ}`; b.textContent = line;
+      $('cardTitle').replaceChildren(`${DRUH[typ] || 'Spoj'} `, b, ` → ${MHD.names[t[5]]}`);
+    }
+    MHD.card = { i, past };
+    const rows = [['Odkud', MHD.names[z[0]]], ['Kam', MHD.names[t[5]]],
+      ['Další zastávka', a[2] ? `stojí na konečné, odjezd ${hm(t[3])}` : dalsi < z.length ? `${MHD.names[z[dalsi]]} v ${hm(t[3] + z[dalsi + 1])}` : '']];
+    const dl = $('cardDl'); dl.replaceChildren(); dl.classList.remove('stack');
+    for (const [k, v] of rows) { if (!v) continue; const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); }
+    const ex = $('cardExtra'); ex.replaceChildren(); ex.hidden = false;
+    const bar = document.createElement('div'); bar.className = 'trip-btns';
+    const bF = document.createElement('button'), bR = document.createElement('button');
+    bF.type = bR.type = 'button'; bF.className = bR.className = 'px-btn';
+    bF.textContent = MHD.follow === i ? '■ Nesledovat' : '▶ Sledovat'; bF.setAttribute('aria-pressed', String(MHD.follow === i));
+    bR.textContent = MHD.route ? 'Skrýt trasu' : 'Zobrazit trasu'; bR.setAttribute('aria-pressed', String(!!MHD.route));
+    bF.addEventListener('click', () => { if (MHD.follow === i) { MHD.follow = null; $('follow').hidden = true; } else mhdFollow(i, true); showTrip(i, true); });
+    bR.addEventListener('click', () => { MHD.route = MHD.route ? null : { i, sh: t[1] }; showTrip(i, true); });
+    bar.append(bF, bR);
+    const h = document.createElement('div'); h.className = 'trip-h'; h.textContent = 'Jízdní řád spoje';
+    const ol = document.createElement('ol'); ol.className = 'trip-tt';
+    const n = Math.min(dalsi, z.length) / 2;
+    if (n > 0) {
+      const li = document.createElement('li'), btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'trip-past';
+      btn.textContent = `${past ? '▾' : '▸'} ${n} ${n === 1 ? 'projetá zastávka' : n < 5 ? 'projeté zastávky' : 'projetých zastávek'}`;
+      btn.addEventListener('click', () => { MHD.card.past = !MHD.card.past; showTrip(i, true); });
+      li.append(btn); ol.append(li);
+    }
+    for (let k = 0; k < z.length; k += 2) {
+      if (k < dalsi && !past) continue;
+      const li = document.createElement('li'), tm = document.createElement('span'), nm = document.createElement('span');
+      li.className = k < dalsi ? 'byla' : k === dalsi ? 'dalsi' : '';
+      tm.textContent = hm(t[3] + z[k + 1]); nm.textContent = MHD.names[z[k]]; li.append(tm, nm); ol.append(li);
+    }
+    const p = document.createElement('p'); p.className = 'trip-note';
+    p.textContent = 'Poloha vozu je dopočtená z jízdního řádu (otevřená data GTFS), skutečné zpoždění mapa nezná.';
+    ex.append(bar, h, ol, p);
   }
   function mhdFollowText() {
     const i = MHD.follow, a = MHD.act.find((q) => q[0] === i);
@@ -413,6 +462,21 @@
     if (MHD.follow !== null) { MHD.follow = null; $('follow').hidden = true; }
     if (typeof PLANES !== 'undefined' && PLANES.follow !== null) { PLANES.follow = null; $('follow').hidden = true; }
   });
+  function drawTripRoute(sx, ox, oy, cw, ch) {           // ztmavená mapa, trasa spoje a jeho zastávky (body trasy v obrázku se spočítají jednou)
+    const r = MHD.route, sh = MHD.shapes[r.sh], t = MHD.trips[r.i];
+    if (!sh.img) sh.img = sh.w.map(([x, y]) => toImg(x, y, gz(x, y)));
+    if (!r.st) {                                             // zastávky spoje: body trasy podle ujeté vzdálenosti v jízdním řádu (seq: [čas, metry, …])
+      const q = t[4]; r.st = [];
+      for (let k = 1; k < q.length; k += 2) { const o = shapePos(sh, Math.min(sh.L, q[k])); if (!r.st.some((p) => Math.hypot(p[0] - o.ix, p[1] - o.iy) < 4)) r.st.push([o.ix, o.iy]); }
+    }
+    ctx.save(); ctx.fillStyle = 'rgba(12,16,28,.45)'; ctx.fillRect(0, 0, cw, ch);
+    ctx.lineJoin = ctx.lineCap = 'round'; ctx.beginPath();
+    sh.img.forEach(([ix, iy], k) => (k ? ctx.lineTo(ox + ix * sx, oy + iy * sx) : ctx.moveTo(ox + ix * sx, oy + iy * sx)));
+    ctx.strokeStyle = '#16191f'; ctx.lineWidth = 7; ctx.stroke();
+    ctx.strokeStyle = MHD.routes[t[0]][1] === 0 ? '#e0574b' : MHD.routes[t[0]][1] === 2 ? '#4fae74' : '#4a9be0'; ctx.lineWidth = 4; ctx.stroke();
+    for (const [ix, iy] of r.st) { ctx.beginPath(); ctx.arc(ox + ix * sx, oy + iy * sx, 4.5, 0, 2 * Math.PI); ctx.fillStyle = '#f3efe2'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#16191f'; ctx.stroke(); }
+    ctx.restore();
+  }
   function odstavPos(trip, ceka, poradi) {                 // tramvaj na konečné, kde kolej za zastávkou slepě končí: z nástupiště dozadu na konec koleje, před odjezdem zpátky
     const pole = MHD.odstav && MHD.odstav[trip[1]];
     if (!pole) return null;
@@ -455,7 +519,8 @@
     }
     const rows = [...groups.entries()].sort((a, b) => a[1][0] - b[1][0]).slice(0, 10).map(([k, v]) => [k, `${hm(v[0])} (${za(v[0])})` + v.slice(1).map((d) => ', ' + hm(d)).join('')]);
     showCard({ title: `Zastávka ${MHD.names[s.n]}`, text: rows.length ? 'Odjezdy podle jízdního řádu, bez zpoždění.' : 'V příští hodině odtud podle jízdního řádu nic nejede.',
-      rows, lon: s.x / cam.kx + cam.lon0, lat: s.y / cam.ky + cam.lat0 });
+      rows, stack: true, lon: s.x / cam.kx + cam.lon0, lat: s.y / cam.ky + cam.lat0 });
+    state.sel = null; state.selStop = s.n;                 // zvýraznit všechna stanoviště zastávky (89-kresleni.js)
   }
   const stopAt = (ix, iy) => {                              // zastávka pod kliknutím (do ~20 px na obrazovce, nejméně 6 m)
     if (!MHD.stopPts) return null;

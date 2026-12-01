@@ -17,6 +17,14 @@
   bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); display: flex; gap: 6px;
 }
 .controls .px-btn { width: 44px; height: 44px; padding: 0; font-size: 1.2rem; }
+/* pravý pás: rychlé vrstvy (Počasí, Místa, doplňky přes Izomapa.addRailTile) */
+.rail { position: fixed; z-index: 4; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 8px; }
+.rail[hidden] { display: none; }
+.rail .tile { position: relative; width: 56px; min-height: 52px; padding: 5px 2px 4px; display: grid; justify-items: center; gap: 2px; font-family: var(--display); font-size: .62rem; line-height: 1.1; }
+.rail .tile svg { width: 22px; height: 22px; display: block; }
+.rail .tile b { font-size: .9rem; font-weight: 500; }
+.rail .tile .badge { position: absolute; top: -6px; right: -6px; min-width: 18px; padding: 1px 4px; background: var(--tile); color: #fff; border: 2px solid #16191f; font-size: .62rem; line-height: 1.2; text-align: center; }
+.rail .tile .badge:empty { display: none; }
 .minimap {
   position: fixed; z-index: 3; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
   background: var(--panel); border: 2px solid var(--edge); box-shadow: 4px 4px 0 rgba(0, 0, 0, .35); padding: 4px; display: grid; gap: 4px;

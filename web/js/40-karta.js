@@ -1,10 +1,12 @@
   // ---------- karta ----------
   const ROOF = { flat: 'plochá', gabled: 'sedlová', hipped: 'valbová', pyramidal: 'stanová' };
-  function showCard({ title, text, rows, lon, lat, k, link, linkText, target }) {
+  function showCard({ title, text, rows, lon, lat, k, link, linkText, target, stack }) {
+    state.selStop = null;                                  // vybranou zastávku nastaví showStop až po kartě
+    $('cardExtra').replaceChildren(); $('cardExtra').hidden = true; if (typeof MHD !== 'undefined') { MHD.card = null; MHD.route = null; }   // karta spoje (70-animace.js) to po showCard nastaví znovu
     $('cardTitle').textContent = title;
     if (k && !(LAYERS.find((l) => l.key === k) || {}).status?.startsWith('hotovo')) { const t = document.createElement('span'); t.className = 'wip-tag'; t.textContent = 'Rozpracováno'; $('cardTitle').append(' ', t); }
     $('cardText').hidden = !text; $('cardText').textContent = text || '';
-    const dl = $('cardDl'); dl.replaceChildren();
+    const dl = $('cardDl'); dl.replaceChildren(); dl.classList.toggle('stack', !!stack);   // stack: popis nad hodnotou (dlouhé řádky, např. odjezdy)
     for (const [k, v] of rows) { if (v === undefined || v === null || v === '') continue; const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); }
     const links = $('cardLinks'); links.replaceChildren();
     if (link) {
@@ -90,7 +92,7 @@
     if (pl) { showCard({ title: pl.name, text: pl.text, lon: pl.lon, lat: pl.lat, k: pl.k, rows: [] }); return; }
     showCard({ title: 'Vybrané místo', rows: [], lon, lat });
   }
-  const closeCard = () => { $('card').hidden = true; state.sel = null; };
+  const closeCard = () => { $('card').hidden = true; state.sel = null; state.selStop = null; if (typeof MHD !== 'undefined') { MHD.card = null; MHD.route = null; } };
   $('cardClose').addEventListener('click', closeCard);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('card').hidden && !document.querySelector('dialog[open]') && !e.target.matches('input, textarea')) closeCard(); });
   // mobil: kartu jde stáhnout prstem dolů

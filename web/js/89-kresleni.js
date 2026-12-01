@@ -46,11 +46,24 @@
       b.hull.forEach(([x, y], i) => (i ? ctx.lineTo(ox + x * sx, oy + y * sx) : ctx.moveTo(ox + x * sx, oy + y * sx)));
       ctx.closePath(); ctx.stroke();
     }
+    // zvýrazněná / vybraná zastávka MHD: elipsa na zemi kolem stanoviště (poloměr 3 m, na obrazovce aspoň 7 px), vybraná i se všemi stanovišti
+    if (MHD.stopPts && (state.hoverStop || state.selStop !== null)) {
+      const rx = Math.max(7, 3 / UM * sx);
+      for (const s of MHD.stopPts) {
+        const sel = s.n === state.selStop;
+        if (!sel && s !== state.hoverStop) continue;
+        const X = ox + s.ix * sx, Y = oy + s.iy * sx;
+        ctx.beginPath(); ctx.ellipse(X, Y, rx, rx / 2, 0, 0, 2 * Math.PI);
+        ctx.fillStyle = 'rgba(242,198,109,.22)'; ctx.fill();
+        ctx.strokeStyle = sel ? '#f2c66d' : 'rgba(242,198,109,.9)'; ctx.lineWidth = sel ? 2.5 : 1.5; ctx.stroke();
+      }
+    }
+    if (MHD.route) drawTripRoute(sx, ox, oy, cw, ch);       // Zobrazit trasu (karta spoje): pod vozidly, nad budovami
     drawUlice(sx, ox, oy, cw, ch, dpr);                   // názvy ulic (87-nazvy-ulic.js), pod vozidly a čísly linek
     // jedoucí spoje MHD jednou za sekundu: pro dopravu i pro lidi na nástupišti (ti jdou i s vypnutou dopravou)
     if (MHD.on && ($('l-traffic').checked || (PLAT.on && $('l-people').checked))) {
       const ns = Math.floor(now / 1000);
-      if (ns !== MHD.t) { MHD.t = ns; MHD.act = mhdActive(); updateXings(); if (MHD.follow !== null) mhdFollowText(); }
+      if (ns !== MHD.t) { MHD.t = ns; MHD.act = mhdActive(); updateXings(); if (MHD.follow !== null) mhdFollowText(); if (MHD.card && !$('card').hidden) showTrip(MHD.card.i, true); }
     }
     // doprava
     if ($('l-traffic').checked) {
@@ -95,7 +108,7 @@
       }
       if (MHD.on) {
         const ns = MHD.t;
-        MHD.drawn = [];
+        MHD.drawn = []; if (window.__test) window.__test.mhd = MHD.drawn;   // testy: kde jsou na obrazovce vozidla MHD
         if (MHD.follow !== null) {
           const a = MHD.act.find((q) => q[0] === MHD.follow);
           if (a) { const o = mhdPos(MHD.trips[a[0]], a[2] ? 0 : a[1] + (now / 1000 - ns) - (busWait.get(a[0]) || 0)); viewer.viewport.panTo(new OpenSeadragon.Point(o.ix / W, o.iy / W), true); }

@@ -10,7 +10,8 @@ from PIL import Image, ImageDraw, ImageFilter
 import geo
 from geo import HALF, HREF
 from nastroje.tabulky import radky
-from nastroje.zastavky import nastupiste_pas, pristresky
+from nastroje.silnice import DRIVE, RW, rwidth
+from nastroje.zastavky import na_okraj, nastupiste_pas, pristresky
 from nastroje.budovy import karta, vychozi_zdi
 from nastroje.tenis import tenis_mrizka
 
@@ -485,21 +486,8 @@ for _, r in seg.iterrows():
         if isb and g.length >= BRIDGE_MIN: bridge_segs.append((g, r)); _bridge_raw.append((g, r)); continue
         q = r.copy(); q['geom'] = g; _rows.append(q)
 seg = pd.DataFrame(_rows).reset_index(drop=True)
-RW = {'motorway': 18, 'trunk': 12, 'primary': 10, 'secondary': 9, 'tertiary': 8, 'residential': 6, 'unclassified': 6,
-      'living_street': 5, 'service': 3.6, 'pedestrian': 4, 'track': 3, 'footway': 1.8, 'path': 1.6,
-      'cycleway': 2, 'steps': 2, 'bridleway': 1.6, 'unknown': 3}
-def rwidth(r):
-    """šířka silnice: RW je obousměrná; jednosměrný pás dvoupásové silnice ~60 %, sjezd (link) jeden pruh 5 m"""
-    w = RW.get(r['class'], 3)
-    if r['class'] not in ('motorway', 'trunk', 'primary', 'secondary', 'tertiary'): return w
-    if str(r.get('subclass')) == 'link': return min(w, 5.0)
-    acc = r.get('access_restrictions')
-    oneway = acc is not None and not isinstance(acc, float) and any(
-        a.get('access_type') == 'denied' and (a.get('when') or {}).get('heading') == 'backward' and a.get('between') is None for a in acc)
-    return round(w * 0.6, 1) if oneway else w
 RCLS = {'track': 'dirt', 'path': 'dirt', 'bridleway': 'dirt', 'footway': 'footway', 'cycleway': 'footway',
         'steps': 'paved', 'pedestrian': 'cobble'}
-DRIVE = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'service'}
 roads = []
 for _, r in seg.iterrows():
     c = r['class']
@@ -1587,7 +1575,15 @@ for _, r in inf.iterrows():
     elif k == 'power_pole': props['pole'].append([g.x, g.y, z, ang])
     elif k in ('bus_stop', 'platform'):
         nd2 = nearest_dir(g, drive_tree, drive_lines, 20)
-        _zast.append((g.x, g.y, dict(r.source_tags if r.get('source_tags') is not None else {}).get('shelter'), [g.x, g.y, z, nd2[0] if nd2 else ang]))
+        zx, zy = g.x, g.y
+        if k == 'bus_stop':                                 # bod OSM bývá v ose nebo ve vozovce: přístřešek na okraj silnice (1,2 m za obrubník)
+            for _ in range(3):                              # u křižovatky může skončit ve vozovce vedlejší silnice
+                vv = [drive_lines[i] for i in drive_tree.query(Point(zx, zy).buffer(10))]
+                vv = [(l, w) for l, w, *_ in vv if l.distance(Point(zx, zy)) < w / 2]
+                if not vv: break
+                l, w = max(vv, key=lambda t: t[1]); zx, zy, _ = na_okraj(zx, zy, l, w, odstup=1.2)
+            if (zx, zy) != (g.x, g.y): z = float(ground(zx, zy))
+        _zast.append((zx, zy, dict(r.source_tags if r.get('source_tags') is not None else {}).get('shelter'), [zx, zy, z, nd2[0] if nd2 else ang]))
 props['shelter'] = [_zast[i][3] for i in pristresky(_zast)]   # OSM shelter=no bez přístřešku, z bodů do 14 m přednost shelter=yes
 # lampy podél ulic (v datech jich je jen pár desítek)
 lamp_tree = shapely.STRtree(lamp_pts) if lamp_pts else None

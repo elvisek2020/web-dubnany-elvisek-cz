@@ -60,3 +60,22 @@ def osm_zastavky(parquet):
         g = shapely.from_wkb(r['geometry'])
         if g.geom_type == 'Point': out.append((nm, *(float(v) for v in to_local(g.x, g.y))))
     return out
+
+
+def na_okraj(x, y, l, w, strana=None, odstup=1.0):
+    """bod (x, y) ve vozovce silnice l (osa, LineString) široké w m posune kolmo k ose na okraj vozovky + odstup m.
+    strana: 1 vlevo, -1 vpravo od směru kreslení osy; None = strana, na které bod leží (na ose vpravo).
+    Bod, který už je mimo vozovku, vrátí beze změny. Vrátí (x, y, posunuto)."""
+    import shapely
+    p = shapely.Point(x, y); d = l.project(p)
+    a, b = l.interpolate(max(0.0, d - 1)), l.interpolate(min(l.length, d + 1))
+    tx, ty = b.x - a.x, b.y - a.y; n = math.hypot(tx, ty)
+    if n == 0: return x, y, False
+    nx, ny = -ty / n, tx / n                                  # normála vlevo od směru osy
+    q = l.interpolate(d); s = (x - q.x) * nx + (y - q.y) * ny
+    cil = w / 2 + odstup
+    if strana is None:
+        if abs(s) >= w / 2: return x, y, False
+        strana = 1 if s > 0.3 else -1
+    elif s * strana >= w / 2: return x, y, False              # už stojí za okrajem na správné straně
+    return q.x + nx * strana * cil, q.y + ny * strana * cil, True

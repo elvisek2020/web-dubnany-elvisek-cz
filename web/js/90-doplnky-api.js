@@ -92,6 +92,11 @@
       if (typeof env.night === 'number') { state.night = Math.max(0, Math.min(1, env.night)); $('night').value = Math.round(state.night * 100); applyTime(); }
     },
     getUiSlot(slotName = 'sidebar-tabs') { return slotName === 'sidebar-tabs' ? $('pluginTabsSlot') : null; },
+    // pravý pás (62-pas.js): dlaždice s ikonou a popiskem; vrátí { el, setPressed(b), setBadge(text), setLabel(text) }
+    addRailTile: (o) => railTile(o),
+    // karta místa jako u budov: { title, text, rows: [[popis, hodnota]], lat, lon, link, linkText, target, stack }
+    showCard(o = {}) { showCard({ rows: [], ...o, lon: o.lon, lat: o.lat }); },
+    toast: (t) => railToast(t),
   };
   if (OV.doplnky && Object.keys(OV.doplnky).length) {
     const loadedStyles = new Set(), loadedScripts = new Map();
