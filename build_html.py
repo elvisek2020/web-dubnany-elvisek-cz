@@ -92,6 +92,8 @@ def postav_stranku(M, html_out='site/index.html', og_cesta='og.jpg', je_obec=Fal
         'DOMU_CELEK': 'true' if M.get('domu_celek') else 'false',
         # název obce zůstane vidět i při tolikrát větším přiblížení než názvy čtvrtí (výchozí 1 = stejně jako ony)
         'NAZEV_OBCE_PRIBLIZENI': json.dumps(float(M.get('nazev_obce_priblizeni') or 1)),
+        # oddálit jde nejvýš tak, aby byla vidět celá mapa (bez prázdna kolem); výchozí: o kus víc
+        'ODDALENI_MAPA': 'true' if M.get('oddaleni_mapa') else 'false',
         'STROM': json.dumps(strom if isinstance(strom, list) and len(strom) == 2 else None),
         'XMAS_LL': json.dumps((lambda v: v if v and isinstance(v[0], list) else [v] if v else [])(M.get('vanocni_strom'))),   # vánoční stromy [[lat, lon], ...]
         'KLUZISTE': json.dumps(M.get('kluziste') or []),

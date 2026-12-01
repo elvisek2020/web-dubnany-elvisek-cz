@@ -186,6 +186,11 @@
     viewer.viewport.fitBounds(homeBounds(), true);
     { const b = homeBounds(), side = Math.max(b.width, b.height) * 1.04, tx = b.x - (side - b.width) / 2, ty = b.y - (side - b.height) / 2;   // čtverec kolem mapy místo 200 × 200: omezení oddálení a posunu platí k mapě
       for (const it of [warmItem, darkItem]) if (it) { it.setPosition(new OpenSeadragon.Point(tx, ty), true); it.setWidth(side, true); } }
+    // "oddaleni_mapa" v mesto.json: nejmenší přiblížení = celá mapa v okně (nejvýš na jedné ose prázdno), při změně okna znovu
+    if ({{ODDALENI_MAPA}}) {
+      const omez = () => { const b = homeBounds(), a = viewer.viewport.getAspectRatio(); viewer.viewport.minZoomLevel = Math.min(1 / b.width, 1 / (b.height * a)); viewer.viewport.applyConstraints(); };
+      omez(); viewer.addHandler('resize', omez);
+    }
     // odkaz na místo: #zima-noc@50.76984,15.05836,2 (zeměpisná šířka, délka, přiblížení = šířka výřezu v km)
     // ...,1 = značka přesně na místě (odkaz z administrace hlášení); jen jedna značka a jeden čekající výběr, i po dalších odkazech
     let herePin = null, hereAt = null;
