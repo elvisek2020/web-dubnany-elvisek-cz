@@ -1,0 +1,78 @@
+{
+  "_info": "Akce v Dubňanech pro doplněk dubnany_akce. Jen ověřené akce s odkazem na zdroj; od/do ISO 8601 s posunem (+01:00 v zimě, +02:00 v létě) nebo jen datum.",
+  "_poloha": "KIC: adresní bod Komenského 282 (RÚIAN přes Overture address). Areál na Kradlově: OSM leisure=pitch „Hřiště Kradlov“ u ul. Lesní (Overture land_use). Přírodní areál: pódium OSM node 13532260126 (amenity=stage), stejně jako místo „Přírodní areál“ v mista.json.",
+  "akce": [
+    {
+      "nazev": "Poutníci s nadějí",
+      "od": "2026-11-30",
+      "do": "2026-12-04",
+      "misto": "Kulturní a informační centrum, Komenského 282",
+      "popis": "Výstava fotografií mobilní hospicové péče, denně 8:00–16:00.",
+      "lat": 48.921844,
+      "lon": 17.104152,
+      "url": "https://dubnany.eu/poutnici-s-nadeji",
+      "zdroj": "https://dubnany.eu/kalendar-udalosti (1. 12. 2026)"
+    },
+    {
+      "nazev": "Poutníci s nadějí",
+      "od": "2026-12-07",
+      "do": "2026-12-11",
+      "misto": "Kulturní a informační centrum, Komenského 282",
+      "popis": "Výstava fotografií mobilní hospicové péče, denně 8:00–16:00.",
+      "lat": 48.921844,
+      "lon": 17.104152,
+      "url": "https://dubnany.eu/poutnici-s-nadeji",
+      "zdroj": "https://dubnany.eu/kalendar-udalosti (1. 12. 2026)"
+    },
+    {
+      "nazev": "Poutníci s nadějí",
+      "od": "2026-12-14",
+      "do": "2026-12-18",
+      "misto": "Kulturní a informační centrum, Komenského 282",
+      "popis": "Výstava fotografií mobilní hospicové péče, denně 8:00–16:00.",
+      "lat": 48.921844,
+      "lon": 17.104152,
+      "url": "https://dubnany.eu/poutnici-s-nadeji",
+      "zdroj": "https://dubnany.eu/kalendar-udalosti (1. 12. 2026)"
+    },
+    {
+      "nazev": "Vytvoř si svou sadu andělek",
+      "od": "2026-12-04T16:00:00+01:00",
+      "do": "2026-12-04T18:00:00+01:00",
+      "misto": "Kulturní a informační centrum, Komenského 282",
+      "lat": 48.921844,
+      "lon": 17.104152,
+      "url": "https://dubnany.eu/vytvor-si-svou-sadu-andelek",
+      "zdroj": "https://dubnany.eu/kalendar-udalosti (1. 12. 2026)"
+    },
+    {
+      "nazev": "Od zelňaček ke gurmánskému zážitku",
+      "od": "2026-12-05T16:00:00+01:00",
+      "misto": "areál na Kradlově, ul. Lesní",
+      "lat": 48.911224,
+      "lon": 17.104381,
+      "url": "https://dubnany.eu/od-zelnacek-ke-gurmanskemu-zazitku",
+      "zdroj": "https://dubnany.eu/kalendar-udalosti (1. 12. 2026)"
+    },
+    {
+      "nazev": "Tublatanka",
+      "od": "2027-06-12T19:00:00+02:00",
+      "misto": "Přírodní areál",
+      "popis": "Koncert, brány v 19:00, předkapela ve 20:00, Tublatanka ve 21:30.",
+      "lat": 48.91097,
+      "lon": 17.09751,
+      "url": "https://www.smsticket.cz/vstupenky/64612-tublatanka-dubnany-prirodni-areal-dubnany",
+      "zdroj": "https://www.smsticket.cz/mista/5644-prirodni-areal-dubnany (1. 12. 2026)"
+    },
+    {
+      "nazev": "Adam Ďurica",
+      "od": "2027-07-23T20:00:00+02:00",
+      "misto": "Přírodní areál",
+      "popis": "Koncert, areál otevřen ve 20:00, Jan Klubus s kapelou ve 21:00, Adam Ďurica ve 22:30.",
+      "lat": 48.91097,
+      "lon": 17.09751,
+      "url": "https://www.smsticket.cz/vstupenky/78157-adam-durica-prirodni-areal-dubnany",
+      "zdroj": "https://www.smsticket.cz/mista/5644-prirodni-areal-dubnany (1. 12. 2026)"
+    }
+  ]
+}

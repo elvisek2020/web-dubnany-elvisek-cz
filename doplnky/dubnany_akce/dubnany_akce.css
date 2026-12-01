@@ -1,0 +1,6 @@
+/* seznam „Co se chystá“ v kartě (doplněk dubnany_akce) */
+.card .akce-seznam { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.card .akce-seznam button { width: 100%; display: grid; gap: 1px; padding: 6px 8px; text-align: left; font: inherit; font-size: .84rem; color: var(--ink); background: rgba(255, 255, 255, .04); border: 2px solid rgba(255, 255, 255, .08); cursor: pointer; }
+.card .akce-seznam button:hover { border-color: #e27a5c; }
+.card .akce-seznam .kdy { color: #e27a5c; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.card .akce-seznam .kde { color: var(--muted); font-size: .78rem; }

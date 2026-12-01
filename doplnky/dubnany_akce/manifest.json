@@ -1,0 +1,8 @@
+{
+  "id": "dubnany_akce",
+  "name": "Akce v Dubňanech",
+  "version": "1.0.0",
+  "description": "Kulturní a společenské akce na konkrétních místech: dlaždice Akce v pravém pásu, značky v mapě a karta s datem, časem, místem a odkazem. Proběhlé akce zmizí samy podle českého času.",
+  "hook": "overlay_hook.py",
+  "scripts": ["dubnany_akce.js"]
+}

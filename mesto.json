@@ -88,5 +88,5 @@
   }
  ],
  "les_zrnitost": true,
- "doplnky": {"dubnany_mista": true}
+ "doplnky": {"dubnany_mista": true, "dubnany_akce": true}
 }
