@@ -4,6 +4,7 @@ python overlay.py  ->  site/overlay.json (společné: kamera, místa, ulice, ind
                        site/overlay/<čtverec>.json (budovy, komíny, silnice, voda; prohlížeč je načte až při přiblížení)
 """
 import heapq, json, math, shutil
+from nastroje.ulice import tahy
 import numpy as np
 from shapely.geometry import MultiPoint
 import os
@@ -265,7 +266,7 @@ for chunk in chunks:
     ulice = []
     for n_, (pr_, ls_) in sorted(_ul.items()):
         g_ = shapely.ops.linemerge(shapely.geometry.MultiLineString(ls_))
-        for l_ in getattr(g_, 'geoms', [g_]):
+        for l_ in (shapely.geometry.LineString(c) for c in tahy([list(q.coords) for q in getattr(g_, 'geoms', [g_])])):   # přes křižovatky rovně dál (popisek na celé ulici)
             if l_.length >= 60:                    # krátké kousky (konec ulice u hranice čtverce) popisek neunesou
                 ulice.append([n_, pr_, [v for x, y in l_.simplify(2).coords for v in (round(x + OFF[0]), round(y + OFF[1]))]])
 

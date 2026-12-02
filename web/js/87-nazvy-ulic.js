@@ -7,16 +7,17 @@
   let ulKey = '', ulT = 0, ulOut = [], ulPrev = new Map(), ulUi = [0, []];
   onChunk.push((k, d) => {
     for (const [n, pr, w] of d.ulice || []) {
-      const u = { n, pr, k, ix: [], iy: [], d: [], s: [], bb: [1e9, 1e9, -1e9, -1e9] };
+      const u = { n, pr, k, ix: [], iy: [], d: [], s: [], bb: [1e9, 1e9, -1e9, -1e9], m: 0 };   // m: délka ve světě (metry)
       for (let i = 0; i < w.length; i += 2) {
         const h = gz(w[i], w[i + 1]), [a, b] = toImg(w[i], w[i + 1], h), j = u.ix.length;
         u.ix.push(a); u.iy.push(b); u.d.push(depth(w[i], w[i + 1], h));
         u.s.push(j ? u.s[j - 1] + Math.hypot(a - u.ix[j - 1], b - u.iy[j - 1]) : 0);
         u.bb = [Math.min(u.bb[0], a), Math.min(u.bb[1], b), Math.max(u.bb[2], a), Math.max(u.bb[3], b)];
+        if (i) u.m += Math.hypot(w[i] - w[i - 2], w[i + 1] - w[i - 1]);
       }
       UL.push(u);
     }
-    UL.sort((a, b) => a.pr - b.pr || b.s[b.s.length - 1] - a.s[a.s.length - 1]);   // hlavní a delší dostanou místo dřív
+    UL.sort((a, b) => a.pr - b.pr || b.m - a.m);   // hlavní a delší (ve skutečnosti, ne na obrazovce: ulice k severu je v izometrii zkrácená) dostanou místo dřív
     ulKey = '';
   });
   const ulAt = (u, s) => {                                 // bod ulice ve vzdálenosti s (pixely obrázku) od začátku: [ix, iy, hloubka]
