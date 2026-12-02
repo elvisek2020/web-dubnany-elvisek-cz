@@ -26,7 +26,7 @@
   Izomapa.registerPlugin(ID, {
     onInit(api) {
       const vse = (api.getPluginData(ID)?.akce) || [];
-      let zapnuto = false, posledni = [], mys = null, nad = null, pinyPred = true, mojeKarta = false, zpet = null, typ = null;   // typ: 'seznam' nebo 'detail' (moje otevřená karta)   // zpet: seznam, ze kterého se otevřel detail
+      let zapnuto = false, posledni = [], mys = null, nad = null, mojeKarta = false, zpet = null, typ = null;   // typ: 'seznam' nebo 'detail' (moje otevřená karta)   // zpet: seznam, ze kterého se otevřel detail
       const aktualni = () => { const t = new Date(); return vse.filter((a) => konec(a) >= t); };
       const probiha = (a, t = new Date()) => zacatek(a) <= t && konec(a) >= t;
 
@@ -53,11 +53,9 @@
       function prepni(on) {
         if (on === zapnuto) return;
         zapnuto = on; tile.setPressed(on); cb.checked = on; skup.setCount(on ? aktualni().length : 0);
-        if (on) {                                            // špendlíky míst (DOM nad mapou) by značky akcí zakryly: skrýt a po vypnutí vrátit, jak byly
-          pinyPred = !document.body.classList.contains('plugins-hide-pins'); api.setPinsVisible(false);
+        if (on) {                                            // vrstvy Místa a Podniky nechává, jak jsou (každá dlaždice ovládá jen svou vrstvu)
           seznam(); api.toast(`Akce zapnuto (${aktualni().length}). Klepnutím na značku v mapě se ukáže datum, místo a odkaz.`);
         } else {
-          api.setPinsVisible(pinyPred);
           const c = document.getElementById('card');
           if (mojeKarta && !c.hidden) api.closeCard();
           mojeKarta = false; api.toast('Akce vypnuto.');
@@ -75,14 +73,15 @@
       cb.type = 'checkbox'; ic.className = 'lico'; ic.textContent = '📅'; nm.textContent = 'Akce v Dubňanech';
       cb.addEventListener('change', () => prepni(cb.checked)); lab.append(cb, ic, nm); skup.box.append(lab);
       // karta se mohla mezitím přepnout na budovu nebo zastávku: pak už není „moje“
-      new MutationObserver(() => { const t = document.getElementById('cardTitle').textContent; if (!/^(Co se chystá|Akce na tomto místě)$/.test(t) && !aktualni().some((a) => a.n === t)) { mojeKarta = false; zpet = null; } })
-        .observe(document.getElementById('cardTitle'), { childList: true, characterData: true, subtree: true });
-      // dlaždice Akce svítí jen s otevřeným oknem akcí: když okno zmizí (křížek, Esc, klik do mapy, jiná karta), vrstva se vypne
-      let hlidac = 0;
+      // Počasí a Akce se střídají: otevřená předpověď počasí vypne Akce (a zapnutí Akcí nahradí předpověď seznamem, dlaždice Počasí zhasne sama)
       new MutationObserver(() => {
-        clearTimeout(hlidac);
-        hlidac = setTimeout(() => { if (zapnuto && (document.getElementById('card').hidden || !mojeKarta)) prepni(false); }, 120);   // detail -> seznam se přepne do 120 ms
-      }).observe(document.getElementById('card'), { attributes: true, attributeFilter: ['hidden'], childList: true, characterData: true, subtree: true });
+        const t = document.getElementById('cardTitle').textContent;
+        if (!/^(Co se chystá|Akce na tomto místě)$/.test(t) && !aktualni().some((a) => a.n === t)) { mojeKarta = false; zpet = null; }
+        if (t === 'Předpověď počasí' && zapnuto) prepni(false);
+      })
+        .observe(document.getElementById('cardTitle'), { childList: true, characterData: true, subtree: true });
+      // vrstva Akce zůstává zapnutá, i když kartu nahradí jiná (podnik, místo, budova) nebo se zavře klikem do mapy;
+      // vypne ji jen dlaždice Akce, přepínač ve Vrstvách nebo křížek seznamu akcí
       const pocet = () => tile.setBadge(aktualni().length || '');
       pocet(); setInterval(pocet, 60 * 1000);
 
