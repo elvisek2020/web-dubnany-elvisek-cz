@@ -289,5 +289,14 @@
   "lon": 17.0873,
   "text": "Sklárna založená roku 1868 vyráběla duté sklo, láhve a sklenice. Ve 30. letech ji obnovil Bedřich Vrtal z Kyjova, po válce byla znárodněna a výroba skončila po roce 2000.",
   "kategorie": "hornictvi"
+ },
+ {
+  "nazev": "Kamenná brána",
+  "lat": 48.92688,
+  "lon": 17.077126,
+  "text": "Kamennou bránu na travnatém pahorku s kamennými sloupky a balvany kolem postavili v letech 2015–2016 u cyklostezky Mutěnka. Podle provozovatele je areál uspořádaný podle posvátné geometrie a slouží k odpočinku a meditaci.",
+  "kategorie": "volny_cas",
+  "foto": "V11.webp",
+  "foto_autor": "Lukáš Megastar"
  }
 ]

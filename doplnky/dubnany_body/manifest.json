@@ -1,0 +1,8 @@
+{
+ "id": "dubnany_body",
+ "name": "Místa a podniky",
+ "version": "1.0.0",
+ "description": "Obchody, služby, jídlo, úřady, sport a další místa v Dubňanech: dlaždice Podniky v pravém pásu, druhy ve Vrstvách, značky v mapě a karta s adresou, otevírací dobou a webem.",
+ "hook": "overlay_hook.py",
+ "scripts": ["dubnany_body.js"]
+}

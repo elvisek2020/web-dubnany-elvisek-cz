@@ -1,0 +1,11 @@
+{
+ "_info": "Volby uživatele ze stránky Místa a podniky Dubňan (databáze artefaktu, kolekce rozhodnuti a nove), stažené 2. 12. 2026. stav: mapa | ven; nazev = oprava názvu; pozn = poznámka.",
+ "rozhodnuti": {
+  "b002": {"stav": "mapa"},
+  "b019": {"stav": "ven"}, "b020": {"stav": "ven"}, "b030": {"stav": "ven"}, "b038": {"stav": "ven"}, "b045": {"stav": "ven"},
+  "b048": {"nazev": "Pramen"},
+  "b050": {"stav": "ven"}, "b051": {"stav": "ven"}, "b053": {"stav": "ven"},
+  "b108": {"stav": "mapa"}, "b112": {"stav": "ven"}, "b113": {"stav": "ven"}
+ },
+ "nove": []
+}

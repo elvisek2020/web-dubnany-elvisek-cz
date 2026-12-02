@@ -91,5 +91,5 @@
  "foto_mist": "dubnany/foto",
  "jen_v_zime": ["vyzdoba", "kour"],
  "kategorie_mist": {"sakralni": {"nazev": "Kostely, kaple a kříže", "ikona": "⛪"}, "pomniky": {"nazev": "Sochy, pomníky a desky", "ikona": "🗿"}, "hornictvi": {"nazev": "Hornictví a sklářství", "ikona": "⛏"}, "zanikla": {"nazev": "Jarohněvice a zaniklá místa", "ikona": "🏚"}, "priroda": {"nazev": "Příroda a krajina", "ikona": "🌳", "vychozi": true}, "volny_cas": {"nazev": "Kultura, sport a volný čas", "ikona": "🎭", "vychozi": true}, "firmy": {"nazev": "Firmy a průmysl", "ikona": "🏭"}},
- "doplnky": {"dubnany_mista": true, "dubnany_akce": true}
+ "doplnky": {"dubnany_mista": true, "dubnany_akce": true, "dubnany_body": true}
 }

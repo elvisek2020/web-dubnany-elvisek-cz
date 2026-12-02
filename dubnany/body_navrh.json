@@ -1,0 +1,2003 @@
+{
+ "kategorie": {
+  "jidlo": "Jídlo a pití",
+  "obchody": "Obchody",
+  "sluzby": "Služby",
+  "zdravi": "Zdraví",
+  "urady": "Úřady a školy",
+  "sport": "Sport a volný čas",
+  "kultura": "Kultura",
+  "ubytovani": "Ubytování",
+  "vino": "Víno a vinařství",
+  "firmy": "Firmy a výroba",
+  "spolky": "Spolky"
+ },
+ "body": [
+  {
+   "nazev": "Baník Dubňany",
+   "kategorie": "jidlo",
+   "lat": 48.912361,
+   "lon": 17.098497,
+   "adresa": null,
+   "web": "https://www.smsticket.cz/vstupenky/69048-lepsi-uz-to-nebude-special-kulturni-dum-dubnany-zdenek-pohlreich-milos-pokorny",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 13970694748",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=restaurant",
+   "id": "b001"
+  },
+  {
+   "nazev": "Hospoda Na Kradlově",
+   "kategorie": "jidlo",
+   "lat": 48.911444,
+   "lon": 17.103987,
+   "adresa": null,
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places a53f1757-4f2d-41a2-a54b-ab08211fa158 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "bar",
+   "jistota": 0.77,
+   "id": "b002"
+  },
+  {
+   "nazev": "Hospoda Pod Lipů",
+   "kategorie": "jidlo",
+   "lat": 48.919742,
+   "lon": 17.101023,
+   "adresa": null,
+   "web": "http://sipkydubnany.cz/",
+   "oteviraci": "Mo-Th 09:00-24:00, Fr,Sa 09:00-02:00, Su 10:00-24:00",
+   "zdroj_polohy": "OSM node 2043078416",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=pub",
+   "id": "b003"
+  },
+  {
+   "nazev": "Hospoda U Pace",
+   "kategorie": "jidlo",
+   "lat": 48.915778,
+   "lon": 17.090504,
+   "adresa": "Nádražní 461/71",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 27c5c991-f536-442b-b797-608a17526da6 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "bar",
+   "jistota": 0.85,
+   "id": "b004"
+  },
+  {
+   "nazev": "Kafé Kalupinka",
+   "kategorie": "jidlo",
+   "lat": 48.916576,
+   "lon": 17.099129,
+   "adresa": "Hodonínská 313/74",
+   "oteviraci": null,
+   "web": "https://kafekalupinka.cz/",
+   "zdroj_polohy": "Overture Places 06699325-e8e3-4dd2-89c7-80f0a24799e7 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "coffee_shop",
+   "jistota": 0.95,
+   "id": "b005"
+  },
+  {
+   "nazev": "Kebab House Dubňany",
+   "kategorie": "jidlo",
+   "lat": 48.916789,
+   "lon": 17.092437,
+   "adresa": "Hornická 1020",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places d81651aa-a983-465e-9140-3c7de5404efa (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "fast_food_restaurant",
+   "jistota": 0.72,
+   "id": "b006"
+  },
+  {
+   "nazev": "Pavučinky",
+   "kategorie": "jidlo",
+   "lat": 48.920352,
+   "lon": 17.100281,
+   "adresa": "Malá strana",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 148370b8-5f77-4616-b67d-0f12d0715bf8 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "bar",
+   "jistota": 0.8,
+   "id": "b007"
+  },
+  {
+   "nazev": "Pizza Markýz",
+   "kategorie": "jidlo",
+   "lat": 48.915759,
+   "lon": 17.090477,
+   "adresa": null,
+   "web": "https://www.jidlomarkyz.cz/",
+   "oteviraci": "Mo-Th 14:30-22:00; Fr 14:30-24:00; Sa 10:00-24:00; Su 10:00-22:00",
+   "zdroj_polohy": "OSM node 13970694747",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=restaurant",
+   "id": "b008"
+  },
+  {
+   "nazev": "Restaurace Kradlov",
+   "kategorie": "jidlo",
+   "lat": 48.911266,
+   "lon": 17.104054,
+   "adresa": null,
+   "web": null,
+   "oteviraci": "Mo-Th 14:00-22:00, Fr 14:00-24:00, Sa 10:00-24:00, Su 10:00-22:00",
+   "zdroj_polohy": "OSM node 13970694740",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=restaurant",
+   "id": "b009"
+  },
+  {
+   "nazev": "Restaurace Na Koupališti",
+   "kategorie": "jidlo",
+   "lat": 48.915265,
+   "lon": 17.095703,
+   "adresa": "Ke Koupališti 1491",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 00b53a0a-9c58-41f5-9353-5a5fb9579767 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "fast_food_restaurant",
+   "jistota": 0.96,
+   "id": "b010"
+  },
+  {
+   "nazev": "Snack Bar",
+   "kategorie": "jidlo",
+   "lat": 48.917041,
+   "lon": 17.095883,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 2074316131",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=restaurant",
+   "id": "b011"
+  },
+  {
+   "nazev": "U CHytilů",
+   "kategorie": "jidlo",
+   "lat": 48.918469,
+   "lon": 17.083621,
+   "adresa": null,
+   "web": "https://www.restauraceuchytilu.cz/",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 13970694741",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=restaurant",
+   "id": "b012"
+  },
+  {
+   "nazev": "U Horáků",
+   "kategorie": "jidlo",
+   "lat": 48.923696,
+   "lon": 17.073779,
+   "adresa": "Jarohněvice 1410",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 197026044",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=biergarten",
+   "id": "b013"
+  },
+  {
+   "nazev": "U Kače",
+   "kategorie": "jidlo",
+   "lat": 48.916493,
+   "lon": 17.09782,
+   "adresa": null,
+   "web": "https://dubnak.cz/",
+   "oteviraci": "Mo-Th 14:00-21:00; Fr,Sa 13:00-24:00; Su 13:00-20:00",
+   "zdroj_polohy": "OSM node 7729116134",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=restaurant",
+   "pribeh": "Minipivovar Dubňák a Restaurace U Kače",
+   "id": "b014"
+  },
+  {
+   "nazev": "U Kanára",
+   "kategorie": "jidlo",
+   "lat": 48.917808,
+   "lon": 17.085735,
+   "adresa": null,
+   "web": "http://www.dubnany.nolimit.cz",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 13970694745",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=restaurant",
+   "id": "b015"
+  },
+  {
+   "nazev": "U koupalište",
+   "kategorie": "jidlo",
+   "lat": 48.915237,
+   "lon": 17.095756,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 3485921311",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=restaurant",
+   "id": "b016"
+  },
+  {
+   "nazev": "Zmrzlina v DUBŇANECH",
+   "kategorie": "jidlo",
+   "lat": 48.917206,
+   "lon": 17.098777,
+   "adresa": "Hodonínská 1464",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 9a27a445-efb8-4bd6-a8e5-933bde0464e3 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "casual_eatery",
+   "jistota": 0.8,
+   "id": "b017"
+  },
+  {
+   "nazev": "Autodíly Dubňany - Jaroslav Svora",
+   "kategorie": "obchody",
+   "lat": 48.914299,
+   "lon": 17.099051,
+   "adresa": "Hodonínská 485",
+   "oteviraci": null,
+   "web": "http://www.scarcentrum.cz/",
+   "zdroj_polohy": "Overture Places 56217274-c4c3-4964-b9f9-7db24f4201e9 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "vehicle_parts_store",
+   "jistota": 0.64,
+   "id": "b018",
+   "osoba": true
+  },
+  {
+   "nazev": "Carp-B E&I sro",
+   "kategorie": "obchody",
+   "lat": 48.91923,
+   "lon": 17.09849,
+   "adresa": "Křičkova 2890/14",
+   "oteviraci": null,
+   "web": "http://www.carp-b.cz/",
+   "zdroj_polohy": "Overture Places beb4b235-ab94-4cb4-9bd2-ff8bcfdfe298 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "sporting_goods_store",
+   "jistota": 0.56,
+   "id": "b019"
+  },
+  {
+   "nazev": "Chovatelské potřeby",
+   "kategorie": "obchody",
+   "lat": 48.916236,
+   "lon": 17.095755,
+   "adresa": null,
+   "web": "http://www.chovatelske-potreby-dubnany.cz/",
+   "oteviraci": "Mo-Fr 08:00-11:00,13:00-17:00; Sa 08:00-11:00",
+   "zdroj_polohy": "OSM node 7729082079",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "shop=pet",
+   "id": "b020"
+  },
+  {
+   "nazev": "Coop",
+   "kategorie": "obchody",
+   "lat": 48.91724,
+   "lon": 17.092468,
+   "adresa": null,
+   "web": "https://www.jednota-hodonin.cz/prodejny/107",
+   "oteviraci": "Mo-Fr 06:30-17:30; Sa 06:30-11:00; PH off",
+   "zdroj_polohy": "OSM node 3144975171",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "shop=convenience",
+   "id": "b021"
+  },
+  {
+   "nazev": "Drogerie a Parfumerie Janasová",
+   "kategorie": "obchody",
+   "lat": 48.916822,
+   "lon": 17.09214,
+   "adresa": "Hornická 1021",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 31133b73-a6ee-4b8a-a9d4-7c001d3c1a31 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "personal_care_and_beauty_store",
+   "jistota": 0.9,
+   "id": "b022"
+  },
+  {
+   "nazev": "Drogerie Květinářství",
+   "kategorie": "obchody",
+   "lat": 48.91673,
+   "lon": 17.092235,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 2051817850",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=florist",
+   "id": "b023"
+  },
+  {
+   "nazev": "Elektro Kubeš",
+   "kategorie": "obchody",
+   "lat": 48.91833,
+   "lon": 17.099325,
+   "adresa": "Hodonínská 99",
+   "web": "http://elektrokubes.cz/",
+   "oteviraci": "Mo-Fr 09:00-17:00, Sa 09:00-12:00",
+   "zdroj_polohy": "OSM way 149227261",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "shop=electronics",
+   "id": "b024"
+  },
+  {
+   "nazev": "Enapo",
+   "kategorie": "obchody",
+   "lat": 48.918318,
+   "lon": 17.084154,
+   "adresa": "Na Pískách 1236",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 149228584",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=convenience",
+   "id": "b025"
+  },
+  {
+   "nazev": "Farmářské a dárkové produkty Dubňany",
+   "kategorie": "obchody",
+   "lat": 48.91905,
+   "lon": 17.09965,
+   "adresa": "Hodonínská 103",
+   "oteviraci": null,
+   "web": "https://www.vinarskydum.cz/darky-pochutiny-nejen-pro-vinare/",
+   "zdroj_polohy": "Overture Places 90156dc9-19d4-431a-8014-c7b8b35a7ad5 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "flowers_and_gifts_store",
+   "jistota": 0.74,
+   "id": "b026"
+  },
+  {
+   "nazev": "Harca s.r.o.",
+   "kategorie": "obchody",
+   "lat": 48.923656,
+   "lon": 17.073743,
+   "adresa": "Jarohněvice 431",
+   "oteviraci": null,
+   "web": "https://www.stavebninyharca.cz/",
+   "zdroj_polohy": "Overture Places d750a781-ae55-48fb-a386-cbcbed203567 (Microsoft, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "hardware_home_and_garden_store",
+   "jistota": 0.99,
+   "id": "b027"
+  },
+  {
+   "nazev": "Hodinářství Šustek",
+   "kategorie": "obchody",
+   "lat": 48.916696,
+   "lon": 17.099509,
+   "adresa": "U Zdravotního střediska 1649",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 777fe6c6-936f-42b7-b120-4642e51bd9f3 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "fashion_and_apparel_store",
+   "jistota": 0.72,
+   "id": "b028"
+  },
+  {
+   "nazev": "Insport",
+   "kategorie": "obchody",
+   "lat": 48.920127,
+   "lon": 17.099922,
+   "adresa": "Hodonínská 107",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 149227666",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=sports",
+   "id": "b029"
+  },
+  {
+   "nazev": "Kotásek",
+   "kategorie": "obchody",
+   "lat": 48.916781,
+   "lon": 17.098074,
+   "adresa": null,
+   "web": null,
+   "oteviraci": "Mo-Fr 08:00-16:30; Sa 07:30-10:00",
+   "zdroj_polohy": "OSM node 3363350709",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=greengrocer",
+   "id": "b030"
+  },
+  {
+   "nazev": "Kratochvíla - Kuchyně",
+   "kategorie": "obchody",
+   "lat": 48.920874,
+   "lon": 17.080683,
+   "adresa": "Na Dílech 1259",
+   "oteviraci": null,
+   "web": "https://www.kratochvila.cz/",
+   "zdroj_polohy": "Overture Places 8ce14988-074b-47de-bda8-ef7b6ff8d6f6 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "hardware_home_and_garden_store",
+   "jistota": 0.66,
+   "id": "b031"
+  },
+  {
+   "nazev": "Květinářství U VÁHY",
+   "kategorie": "obchody",
+   "lat": 48.916715,
+   "lon": 17.099477,
+   "adresa": "U Zdravotního střediska",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places cbe4e506-feab-4597-87ff-68c564bce85d (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "flowers_and_gifts_store",
+   "jistota": 0.66,
+   "id": "b032"
+  },
+  {
+   "nazev": "Květiny u kopretin",
+   "kategorie": "obchody",
+   "lat": 48.922405,
+   "lon": 17.10866,
+   "adresa": "Komenského",
+   "oteviraci": null,
+   "web": "http://kvetiny-u-kopretin.webnode.cz/",
+   "zdroj_polohy": "Overture Places 024a2d81-0687-4362-9772-a1c68dc369ea (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "flowers_and_gifts_store",
+   "jistota": 0.65,
+   "id": "b033"
+  },
+  {
+   "nazev": "Libor Gališ",
+   "kategorie": "obchody",
+   "lat": 48.920462,
+   "lon": 17.103296,
+   "adresa": "Komenského 270",
+   "oteviraci": null,
+   "web": "https://www.liborgalis.eu/",
+   "zdroj_polohy": "Overture Places df9223c5-99ba-4812-8db9-75e9e794bf8c (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "electronics_store",
+   "jistota": 0.66,
+   "id": "b034",
+   "osoba": true
+  },
+  {
+   "nazev": "Maso uzeniny Krásno",
+   "kategorie": "obchody",
+   "lat": 48.917443,
+   "lon": 17.098888,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 3363350705",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=butcher",
+   "id": "b035"
+  },
+  {
+   "nazev": "Maxiva",
+   "kategorie": "obchody",
+   "lat": 48.921072,
+   "lon": 17.075063,
+   "adresa": "Nádražní 1701",
+   "oteviraci": null,
+   "web": "https://eshop.maxiva.cz/",
+   "zdroj_polohy": "Overture Places 787c82d2-6ffd-40f0-8a85-df376795fc6f (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "hardware_home_and_garden_store",
+   "jistota": 0.87,
+   "id": "b036"
+  },
+  {
+   "nazev": "MiniMarket",
+   "kategorie": "obchody",
+   "lat": 48.918361,
+   "lon": 17.097483,
+   "adresa": "Hornická 1181",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 149227827",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=mall",
+   "id": "b037"
+  },
+  {
+   "nazev": "Miva - Obchod pro Váš koníček",
+   "kategorie": "obchody",
+   "lat": 48.917416,
+   "lon": 17.094968,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 2051815605",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=garden_centre",
+   "id": "b038"
+  },
+  {
+   "nazev": "Moravská keramika",
+   "kategorie": "obchody",
+   "lat": 48.923312,
+   "lon": 17.110034,
+   "adresa": "Hřbitovní 8/412",
+   "oteviraci": null,
+   "web": "http://moravskakeramika.cz/",
+   "zdroj_polohy": "Overture Places fa2896b1-28be-4083-ad3c-4c948ec0998d (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "hardware_home_and_garden_store",
+   "jistota": 0.9,
+   "id": "b039"
+  },
+  {
+   "nazev": "NGTFISH.cz",
+   "kategorie": "obchody",
+   "lat": 48.918893,
+   "lon": 17.088316,
+   "adresa": "Palackého 1552",
+   "oteviraci": null,
+   "web": "http://www.ngtfish.cz/",
+   "zdroj_polohy": "Overture Places e7308b96-e2a6-412e-9a56-466582d517b8 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "sporting_goods_store",
+   "jistota": 0.8,
+   "id": "b040"
+  },
+  {
+   "nazev": "Vinařské potřeby",
+   "kategorie": "obchody",
+   "lat": 48.919048,
+   "lon": 17.099663,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 149234875",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=department_store",
+   "id": "b041"
+  },
+  {
+   "nazev": "Okna Macek",
+   "kategorie": "obchody",
+   "lat": 48.919996,
+   "lon": 17.100834,
+   "adresa": "Hodonínská 1624",
+   "oteviraci": null,
+   "web": "http://www.oknamacek.cz",
+   "zdroj_polohy": "Overture Places c7c0bf7f-33f6-43e0-bf7c-0d15a611b4c9 (Foursquare, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "hardware_home_and_garden_store",
+   "jistota": 0.77,
+   "id": "b042"
+  },
+  {
+   "nazev": "Pekárna Ratíškovice",
+   "kategorie": "obchody",
+   "lat": 48.916856,
+   "lon": 17.098085,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 3363350707",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=bakery",
+   "id": "b043"
+  },
+  {
+   "nazev": "Pekařství Grufík",
+   "kategorie": "obchody",
+   "lat": 48.917392,
+   "lon": 17.098847,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 3363350706",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=bakery",
+   "id": "b044"
+  },
+  {
+   "nazev": "Potraviny",
+   "kategorie": "obchody",
+   "lat": 48.940833,
+   "lon": 17.115556,
+   "adresa": "Jezérka 451",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places a48a8cd4-e05d-4020-aba7-57881374e89e (AllThePlaces, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "convenience_store",
+   "jistota": 0.8,
+   "id": "b045"
+  },
+  {
+   "nazev": "Potraviny Milotice",
+   "kategorie": "obchody",
+   "lat": 48.914167,
+   "lon": 17.085278,
+   "adresa": "Dědina 34",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 5cb5f8de-4aa5-47e4-9ef5-417247997f97 (AllThePlaces, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "convenience_store",
+   "jistota": 0.8,
+   "mimo": true,
+   "id": "b046"
+  },
+  {
+   "nazev": "Potraviny - MINI MARKET",
+   "kategorie": "obchody",
+   "lat": 48.918331,
+   "lon": 17.097563,
+   "adresa": "Hornická 1181",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places d43b3e99-9303-44eb-8eae-662e9bf90ed0 (AllThePlaces, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "convenience_store",
+   "jistota": 0.8,
+   "id": "b047"
+  },
+  {
+   "nazev": "pramen",
+   "kategorie": "obchody",
+   "lat": 48.916565,
+   "lon": 17.099059,
+   "adresa": null,
+   "web": null,
+   "oteviraci": "Mo-Fr 06:30-18:00; Sa 06:30-11:30",
+   "zdroj_polohy": "OSM way 149234859",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=convenience",
+   "id": "b048"
+  },
+  {
+   "nazev": "Prodejna Jindra",
+   "kategorie": "obchody",
+   "lat": 48.923676,
+   "lon": 17.073767,
+   "adresa": "Jarohněvice 1410",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 55c130fc-c91e-42d7-981e-3b950f89765b (AllThePlaces, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "convenience_store",
+   "jistota": 0.8,
+   "id": "b049"
+  },
+  {
+   "nazev": "Rebell Bike",
+   "kategorie": "obchody",
+   "lat": 48.918034,
+   "lon": 17.099083,
+   "adresa": "Hodonínská 97",
+   "oteviraci": null,
+   "web": "http://www.kola-mayo.cz",
+   "zdroj_polohy": "Overture Places 156fbfe7-d56b-4af6-921f-7a6e91380da3 (Foursquare, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "sporting_goods_store",
+   "jistota": 0.77,
+   "id": "b050"
+  },
+  {
+   "nazev": "RUSH, spol",
+   "kategorie": "obchody",
+   "lat": 48.91466,
+   "lon": 17.090653,
+   "adresa": "Luční 1528",
+   "oteviraci": null,
+   "web": "http://www.rushkrby.cz",
+   "zdroj_polohy": "Overture Places fc34751e-db6e-4fc6-9790-676805fc43c3 (Foursquare, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "hardware_home_and_garden_store",
+   "jistota": 0.77,
+   "id": "b051"
+  },
+  {
+   "nazev": "Wooden vision - originální projekty z masivu",
+   "kategorie": "obchody",
+   "lat": 48.92037,
+   "lon": 17.07444,
+   "adresa": "Nádražní 1702",
+   "oteviraci": null,
+   "web": "http://www.woodenvision.cz/",
+   "zdroj_polohy": "Overture Places 099a54cb-2ed1-4319-bf11-76d7768ce880 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "fashion_and_apparel_store",
+   "jistota": 0.58,
+   "id": "b053"
+  },
+  {
+   "nazev": "Auto Moto Pneu Klima SERVIS",
+   "kategorie": "sluzby",
+   "lat": 48.920992,
+   "lon": 17.103486,
+   "adresa": "Komenského 1787",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 5e78c61f-2f28-4182-8216-3ecc6f3dcdab (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "automotive_service",
+   "jistota": 0.78,
+   "id": "b054"
+  },
+  {
+   "nazev": "Čerpací stanice Dubňany – MVD s.r.o.",
+   "kategorie": "sluzby",
+   "lat": 48.923511,
+   "lon": 17.100405,
+   "adresa": "Hodonínská 1819",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 6f7f1d46-bd3c-45b3-94da-1c4c2fd90a81 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "gas_station",
+   "jistota": 0.7,
+   "id": "b055",
+   "foto": "b055 Čerpací stanice Dubňany.jpg"
+  },
+  {
+   "nazev": "Česká pošta",
+   "kategorie": "sluzby",
+   "lat": 48.916761,
+   "lon": 17.099428,
+   "adresa": "U Zdravotního střediska 1649",
+   "oteviraci": null,
+   "web": "https://www.ceskaposta.cz",
+   "zdroj_polohy": "Overture Places 7498d59d-32fc-4901-8103-9e1190e30685 (Foursquare, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "shipping_or_delivery_service",
+   "jistota": 0.77,
+   "id": "b056"
+  },
+  {
+   "nazev": "Česká spořitelna",
+   "kategorie": "sluzby",
+   "lat": 48.917489,
+   "lon": 17.095031,
+   "adresa": null,
+   "web": "http://www.csas.cz/",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 13004034804",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=atm",
+   "id": "b057"
+  },
+  {
+   "nazev": "ČSOB",
+   "kategorie": "sluzby",
+   "lat": 48.916747,
+   "lon": 17.099362,
+   "adresa": null,
+   "web": null,
+   "oteviraci": "24/7",
+   "zdroj_polohy": "OSM node 7729082073",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=atm",
+   "id": "b058"
+  },
+  {
+   "nazev": "DoVody.cz",
+   "kategorie": "sluzby",
+   "lat": 48.91796,
+   "lon": 17.09921,
+   "adresa": "Hodonínská 97",
+   "oteviraci": null,
+   "web": "http://www.dovody.cz/",
+   "zdroj_polohy": "Overture Places a898e13b-22cf-4475-8399-e544c859da17 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "home_service",
+   "jistota": 0.53,
+   "id": "b059"
+  },
+  {
+   "nazev": "H&S - Help&Service",
+   "kategorie": "sluzby",
+   "lat": 48.930613,
+   "lon": 17.121779,
+   "adresa": "1. máje 1590",
+   "oteviraci": null,
+   "web": "http://www.helpandservice.cz/",
+   "zdroj_polohy": "Overture Places 9cb12080-c60f-4cd0-8b1c-859638de4608 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "automotive_service",
+   "jistota": 0.81,
+   "id": "b060"
+  },
+  {
+   "nazev": "Hanák",
+   "kategorie": "sluzby",
+   "lat": 48.920708,
+   "lon": 17.078085,
+   "adresa": "Nádražní 1695",
+   "oteviraci": null,
+   "web": "http://www.hanak-sitotisk.cz/",
+   "zdroj_polohy": "Overture Places 9459c201-c607-4aa7-951e-10ef30518e2a (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "printing_service",
+   "jistota": 0.57,
+   "id": "b061"
+  },
+  {
+   "nazev": "It's my life",
+   "kategorie": "sluzby",
+   "lat": 48.916867,
+   "lon": 17.092373,
+   "adresa": "Hornická 1020",
+   "oteviraci": null,
+   "web": "http://www.itsmylife.cz/",
+   "zdroj_polohy": "Overture Places 864988d7-b9c4-4663-a354-62489ea3f28d (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "wellness_service",
+   "jistota": 0.5,
+   "id": "b062"
+  },
+  {
+   "nazev": "Kadeřnický salon Fany",
+   "kategorie": "sluzby",
+   "lat": 48.918357,
+   "lon": 17.099646,
+   "adresa": "Hodonínská 1782",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 43fef496-8a2d-4e5b-b0b3-6b7cc345bf0c (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "wellness_service",
+   "jistota": 0.98,
+   "id": "b063"
+  },
+  {
+   "nazev": "Kadeřníctví Jarka",
+   "kategorie": "sluzby",
+   "lat": 48.91797,
+   "lon": 17.08703,
+   "adresa": "Hornická 1698",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 8d77dd12-9234-47b5-b71b-ebf5ace60b67 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "personal_or_beauty_service",
+   "jistota": 0.84,
+   "id": "b064"
+  },
+  {
+   "nazev": "Kotel pro Váš dům",
+   "kategorie": "sluzby",
+   "lat": 48.917424,
+   "lon": 17.098916,
+   "adresa": "Hodonínská 1840",
+   "oteviraci": null,
+   "web": "http://www.kotelprovasdum.cz/",
+   "zdroj_polohy": "Overture Places c6000652-c5f0-48d7-b83b-be81e70db39b (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "home_service",
+   "jistota": 0.92,
+   "id": "b065"
+  },
+  {
+   "nazev": "Krejčovství Olga Baštová",
+   "kategorie": "sluzby",
+   "lat": 48.915936,
+   "lon": 17.092287,
+   "adresa": "Nádražní 611",
+   "oteviraci": null,
+   "web": "http://www.krejcovstvi.er.cz/",
+   "zdroj_polohy": "Overture Places 8adde01d-b598-46d3-914e-b744e2eefb47 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "home_service",
+   "jistota": 0.65,
+   "id": "b066",
+   "osoba": true
+  },
+  {
+   "nazev": "Kulturní A Informační Centrum Dubňany",
+   "kategorie": "sluzby",
+   "lat": 48.921672,
+   "lon": 17.104177,
+   "adresa": "Komenského 282/17",
+   "oteviraci": null,
+   "web": "http://www.dubnany.eu/",
+   "zdroj_polohy": "Overture Places 10d29d58-f229-4d65-a3cc-ceb4c80e9fe4 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "event_or_party_service",
+   "jistota": 0.93,
+   "pribeh": "ZUŠ, knihovna a Kulturní a informační centrum",
+   "id": "b067"
+  },
+  {
+   "nazev": "Masáže Darja Dubňany, kineziotaping",
+   "kategorie": "sluzby",
+   "lat": 48.9111,
+   "lon": 17.099173,
+   "adresa": "Hodonínská 1680",
+   "oteviraci": null,
+   "web": "http://masaze-darja.cz/",
+   "zdroj_polohy": "Overture Places 00cd7726-192f-4ff1-8bf0-6346a5baeb60 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "wellness_service",
+   "jistota": 0.71,
+   "id": "b069",
+   "osoba": true
+  },
+  {
+   "nazev": "O.k. Studio",
+   "kategorie": "sluzby",
+   "lat": 48.918761,
+   "lon": 17.095641,
+   "adresa": "Palackého 1707",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 7c2140c6-27ee-462d-9875-b6b9dad3c7bd (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "personal_or_beauty_service",
+   "jistota": 0.98,
+   "id": "b070"
+  },
+  {
+   "nazev": "Pivovar Dubňák",
+   "kategorie": "sluzby",
+   "lat": 48.916456,
+   "lon": 17.097745,
+   "adresa": "Nádražní 7/5",
+   "web": "https://dubnak.cz/",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 7717256709",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "craft=brewery",
+   "pribeh": "Minipivovar Dubňák a Restaurace U Kače",
+   "id": "b071"
+  },
+  {
+   "nazev": "Salon krásy Erika",
+   "kategorie": "sluzby",
+   "lat": 48.917,
+   "lon": 17.08398,
+   "adresa": "Fr. Vlacha 1742",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 480895ba-28c6-4dce-b45b-a2170f4a37b5 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "personal_or_beauty_service",
+   "jistota": 0.64,
+   "id": "b072"
+  },
+  {
+   "nazev": "Štipčák",
+   "kategorie": "sluzby",
+   "lat": 48.915467,
+   "lon": 17.099198,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 2043079454",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "shop=car_repair",
+   "id": "b073"
+  },
+  {
+   "nazev": "Toxa Group Spol",
+   "kategorie": "sluzby",
+   "lat": 48.918672,
+   "lon": 17.097233,
+   "adresa": "Palackého 1148",
+   "oteviraci": null,
+   "web": "http://www.toxabazeny.cz",
+   "zdroj_polohy": "Overture Places e1f45789-2c1f-4de4-a87b-4ae67e4ce602 (Foursquare, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "professional_service",
+   "jistota": 0.77,
+   "id": "b074"
+  },
+  {
+   "nazev": "TS Dukos Dubňany, p.o.",
+   "kategorie": "sluzby",
+   "lat": 48.919096,
+   "lon": 17.088567,
+   "adresa": "Palackého 1406",
+   "oteviraci": null,
+   "web": "http://www.tsdukos.cz/",
+   "zdroj_polohy": "Overture Places f8e22854-fafa-4774-897b-e146755bc6ba (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "home_service",
+   "jistota": 0.92,
+   "id": "b075"
+  },
+  {
+   "nazev": "Wellness Studio Hodonín",
+   "kategorie": "sluzby",
+   "lat": 48.918847,
+   "lon": 17.096721,
+   "adresa": "Horní valy 3859/4",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 4dae286f-47e4-4c4d-94b5-f9932ffc1449 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "wellness_service",
+   "jistota": 0.72,
+   "mimo": true,
+   "id": "b076"
+  },
+  {
+   "nazev": "BylinkyOdHanky",
+   "kategorie": "zdravi",
+   "lat": 48.916801,
+   "lon": 17.098115,
+   "adresa": "Hodonínská 1668",
+   "oteviraci": null,
+   "web": "http://www.bylinkyodhanky.cz/",
+   "zdroj_polohy": "Overture Places a4172e27-4e13-4610-97ae-0175b423c360 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "complementary_and_alternative_medicine",
+   "jistota": 0.58,
+   "id": "b077"
+  },
+  {
+   "nazev": "Dětská ambulance",
+   "kategorie": "zdravi",
+   "lat": 48.916634,
+   "lon": 17.099914,
+   "adresa": "U Zdravotního střediska 1644",
+   "web": null,
+   "oteviraci": "Mo,We-Fr 07:00-13:00, Tu 10:00-12:00,13:00-18:00",
+   "zdroj_polohy": "OSM way 149231661",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=doctors",
+   "id": "b078"
+  },
+  {
+   "nazev": "Gynekologie MUDr. Jozef Milian",
+   "kategorie": "zdravi",
+   "lat": 48.916238,
+   "lon": 17.100643,
+   "adresa": "U Zdravotního střediska 1542",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places de77fe81-f899-41e0-bcde-41df51af6c73 (Microsoft, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "reproductive_perinatal_and_womens_care",
+   "jistota": 0.85,
+   "id": "b079",
+   "osoba": true
+  },
+  {
+   "nazev": "Král DENT s.r.o.",
+   "kategorie": "zdravi",
+   "lat": 48.915811,
+   "lon": 17.099858,
+   "adresa": "U Zdravotního střediska 1542",
+   "oteviraci": null,
+   "web": "http://kraldent.cz/",
+   "zdroj_polohy": "Overture Places 6497d10a-ab6f-47fa-af20-1fee4bb60a0a (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "surgery",
+   "jistota": 0.91,
+   "id": "b080"
+  },
+  {
+   "nazev": "Lékárna Dubňany",
+   "kategorie": "zdravi",
+   "lat": 48.915982,
+   "lon": 17.100132,
+   "adresa": null,
+   "web": "https://www.lekarnadubnany.cz/",
+   "oteviraci": "Mo,We,Fr 07:00-15:30; Tu,Th 07:00-17:00",
+   "zdroj_polohy": "OSM node 2076221392",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=pharmacy",
+   "id": "b081"
+  },
+  {
+   "nazev": "Naše malá farma",
+   "kategorie": "zdravi",
+   "lat": 48.91893,
+   "lon": 17.08948,
+   "adresa": "Palackého 1709",
+   "oteviraci": null,
+   "web": "http://www.nasemalafarma.cz/",
+   "zdroj_polohy": "Overture Places d37e40a1-359a-45a9-97c6-00a6bfa5b15a (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "pharmacy_and_drug_store",
+   "jistota": 0.69,
+   "id": "b082"
+  },
+  {
+   "nazev": "Zdravotní středisko",
+   "kategorie": "zdravi",
+   "lat": 48.915915,
+   "lon": 17.100186,
+   "adresa": "U Zdravotního střediska 1542",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 149227851",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=doctors",
+   "id": "b083"
+  },
+  {
+   "nazev": "Centrum pro rodinu Srdíčko",
+   "kategorie": "urady",
+   "lat": 48.920563,
+   "lon": 17.103649,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 13970694743",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=kindergarten",
+   "id": "b084"
+  },
+  {
+   "nazev": "Dubňany",
+   "kategorie": "urady",
+   "lat": 48.916795,
+   "lon": 17.099263,
+   "adresa": null,
+   "web": "https://www.postaonline.cz/detail-pobocky/-/pobocky/detail/69603",
+   "oteviraci": "Mo-Fr 08:00-11:00,13:00-17:00;Sa 08:00-10:00",
+   "zdroj_polohy": "OSM node 2043036408",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=post_office",
+   "id": "b085"
+  },
+  {
+   "nazev": "Dům s pečovatelskou službou Strom života",
+   "kategorie": "urady",
+   "lat": 48.917291,
+   "lon": 17.088462,
+   "adresa": "Hornická 602",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 149227822",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=social_facility",
+   "id": "b086"
+  },
+  {
+   "nazev": "Gerbera pečovatelský domov Dubňany",
+   "kategorie": "urady",
+   "lat": 48.917421,
+   "lon": 17.08133,
+   "adresa": null,
+   "web": "https://www.domov-gerbera.cz/",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 8084954117",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=social_facility",
+   "id": "b087"
+  },
+  {
+   "nazev": "Hasiči Dubňany",
+   "kategorie": "urady",
+   "lat": 48.91958,
+   "lon": 17.10215,
+   "adresa": "Komenského 288",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places bdd3c19e-f0bc-4691-b234-0deaf7f636a6 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "fire_station",
+   "jistota": 0.65,
+   "id": "b088"
+  },
+  {
+   "nazev": "Mateřská škola",
+   "kategorie": "urady",
+   "lat": 48.91553,
+   "lon": 17.096583,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 1567009542",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=kindergarten",
+   "id": "b089"
+  },
+  {
+   "nazev": "Mateřská škola 1",
+   "kategorie": "urady",
+   "lat": 48.916871,
+   "lon": 17.093499,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 13970694746",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=kindergarten",
+   "id": "b090"
+  },
+  {
+   "nazev": "Město Dubňany Oficiální profil",
+   "kategorie": "urady",
+   "lat": 48.917453,
+   "lon": 17.090609,
+   "adresa": "náměstí 15. dubna 1149",
+   "oteviraci": null,
+   "web": "https://youtube.com/@mestodubnany1964",
+   "zdroj_polohy": "Overture Places af0f66a6-6c04-4bbd-8e88-cfa8943b131f (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "government_office",
+   "jistota": 0.94,
+   "id": "b091"
+  },
+  {
+   "nazev": "Městská knihovna",
+   "kategorie": "urady",
+   "lat": 48.921695,
+   "lon": 17.103961,
+   "adresa": null,
+   "web": "http://www.knihovnadubnany.webk.cz/",
+   "oteviraci": "Mo,Tu,Th,Fr 08:00-11:30, Mo,Tu 13:00-17:00, Th 13:00-18:00, Sep-Jun: Fr 13:00-15:00",
+   "zdroj_polohy": "OSM way 149227824",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=library",
+   "pribeh": "ZUŠ, knihovna a Kulturní a informační centrum",
+   "id": "b092"
+  },
+  {
+   "nazev": "Městská policie",
+   "kategorie": "urady",
+   "lat": 48.917757,
+   "lon": 17.095616,
+   "adresa": "náměstí 15. dubna 1149",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 13004010202",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=police",
+   "id": "b093"
+  },
+  {
+   "nazev": "Městský úřad Dubňany",
+   "kategorie": "urady",
+   "lat": 48.917837,
+   "lon": 17.095442,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 3828081512",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=townhall",
+   "pribeh": "Kulturní dům a Městský úřad",
+   "id": "b094"
+  },
+  {
+   "nazev": "Policie ČR",
+   "kategorie": "urady",
+   "lat": 48.916108,
+   "lon": 17.099792,
+   "adresa": "U Zdravotního střediska 1541",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 149233601",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=police",
+   "id": "b095"
+  },
+  {
+   "nazev": "Výtvarka ZUŠ Dubňany",
+   "kategorie": "urady",
+   "lat": 48.92185,
+   "lon": 17.10415,
+   "adresa": "Komenského 282/17",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places e45c1447-8bb6-4c4c-91d3-a7b6f68c46eb (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "specialty_school",
+   "jistota": 0.91,
+   "id": "b096"
+  },
+  {
+   "nazev": "Základní škola Dubňany",
+   "kategorie": "urady",
+   "lat": 48.910356,
+   "lon": 17.099007,
+   "adresa": null,
+   "web": "https://www.zsdubnany.cz/",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 1475048750",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "amenity=school",
+   "id": "b097"
+  },
+  {
+   "nazev": "Základní umělecká škola Dubňany",
+   "kategorie": "urady",
+   "lat": 48.921848,
+   "lon": 17.104179,
+   "adresa": null,
+   "web": "http://www.zusdubnany.cz/",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 13970694742",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "amenity=school",
+   "id": "b098"
+  },
+  {
+   "nazev": "Dětské hřiště",
+   "kategorie": "sport",
+   "lat": 48.921881,
+   "lon": 17.103937,
+   "adresa": "Komenského 17",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 15a13827-661a-456f-9693-eb127ec9082f (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "playground",
+   "jistota": 0.63,
+   "id": "b099"
+  },
+  {
+   "nazev": "Malý bazén",
+   "kategorie": "sport",
+   "lat": 48.915207,
+   "lon": 17.094023,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 50924787",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "leisure=swimming_pool",
+   "id": "b100"
+  },
+  {
+   "nazev": "Městské koupaliště Dubňany",
+   "kategorie": "sport",
+   "lat": 48.915103,
+   "lon": 17.09461,
+   "adresa": null,
+   "web": "http://www.koupalistedubnany.cz/",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM relation 7608574",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "leisure=water_park",
+   "pribeh": "Koupaliště",
+   "id": "b101"
+  },
+  {
+   "nazev": "SOKOL GYM",
+   "kategorie": "sport",
+   "lat": 48.92076,
+   "lon": 17.101027,
+   "adresa": "Lipová",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places b42a3dc2-e1a3-4560-abcd-ebdec7d84372 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "gym",
+   "jistota": 0.83,
+   "id": "b102"
+  },
+  {
+   "nazev": "Sokolovna Dubňany",
+   "kategorie": "sport",
+   "lat": 48.920856,
+   "lon": 17.101352,
+   "adresa": null,
+   "web": "https://www.sokol.eu/sokolovna/tj-sokol-dubnany",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 149231471",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "leisure=sports_centre",
+   "pribeh": "Sokolovna",
+   "id": "b103"
+  },
+  {
+   "nazev": "Sportcentrum Želva",
+   "kategorie": "sport",
+   "lat": 48.910972,
+   "lon": 17.098566,
+   "adresa": null,
+   "web": "https://www.dubnany.eu/sportcentrum-zelva",
+   "oteviraci": "Su-Th 08:00-22:00; Fr,Sa 08:00-23:00",
+   "zdroj_polohy": "OSM way 86322993",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "leisure=sports_hall",
+   "pribeh": "Sportcentrum Želva",
+   "id": "b104"
+  },
+  {
+   "nazev": "T. J. Sokol Dubňany",
+   "kategorie": "sport",
+   "lat": 48.920874,
+   "lon": 17.101213,
+   "adresa": "Lipová 653",
+   "oteviraci": null,
+   "web": "https://sokol.eu/sokolovna/tj-sokol-dubnany",
+   "zdroj_polohy": "Overture Places fbeba619-8d3f-4b54-a132-2f0f40ddf07a (AllThePlaces, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "sport_or_fitness_facility",
+   "jistota": 0.8,
+   "id": "b105"
+  },
+  {
+   "nazev": "Velký bazén",
+   "kategorie": "sport",
+   "lat": 48.915234,
+   "lon": 17.094875,
+   "adresa": null,
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 50992020",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "leisure=swimming_pool",
+   "id": "b106"
+  },
+  {
+   "nazev": "ŽELVA Dubňany - florbal",
+   "kategorie": "sport",
+   "lat": 48.910996,
+   "lon": 17.099076,
+   "adresa": "Hodonínská 1680",
+   "oteviraci": null,
+   "web": "http://www.ligaxflorbal.com/",
+   "zdroj_polohy": "Overture Places c873b24e-4c4f-41e4-8785-5bde1fef190c (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "gym",
+   "jistota": 0.75,
+   "id": "b107"
+  },
+  {
+   "nazev": "Camp Josef Agency",
+   "kategorie": "kultura",
+   "lat": 48.934283,
+   "lon": 17.10472,
+   "adresa": null,
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 28f45440-044c-4d61-80d2-37d7edc7601e (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "music_venue",
+   "jistota": 0.74,
+   "id": "b108",
+   "osoba": true
+  },
+  {
+   "nazev": "Dubnian",
+   "kategorie": "kultura",
+   "lat": 48.916939,
+   "lon": 17.090042,
+   "adresa": null,
+   "oteviraci": null,
+   "web": "http://www.dubnany.eu/",
+   "zdroj_polohy": "Overture Places 139c59d5-a3d5-41d9-8d13-2b229f3fe672 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "arts_and_entertainment",
+   "jistota": 0.82,
+   "id": "b109"
+  },
+  {
+   "nazev": "Expozice hornictví a sklářství",
+   "kategorie": "kultura",
+   "lat": 48.921845,
+   "lon": 17.10415,
+   "adresa": "Komenského 282",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM node 1287965384",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "tourism=museum",
+   "pribeh": "Expozice hornictví a sklářství a Slovácká jizba",
+   "id": "b110"
+  },
+  {
+   "nazev": "Hostinec U Pavučinek",
+   "kategorie": "ubytovani",
+   "lat": 48.920603,
+   "lon": 17.10242,
+   "adresa": "Malá strana 121/13",
+   "oteviraci": null,
+   "web": "http://www.upavucinek.cz/",
+   "zdroj_polohy": "Overture Places 3679caf5-4b04-4650-b8df-1c8c63da6868 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "hotel",
+   "jistota": 0.96,
+   "id": "b111"
+  },
+  {
+   "nazev": "Kemp Josef",
+   "kategorie": "ubytovani",
+   "lat": 48.93424,
+   "lon": 17.104975,
+   "adresa": null,
+   "web": "https://kempjosef.cz/",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 431215529",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "tourism=camp_site",
+   "id": "b112"
+  },
+  {
+   "nazev": "Ludmila",
+   "kategorie": "ubytovani",
+   "lat": 48.918547,
+   "lon": 17.08232,
+   "adresa": "Nádražní 1217",
+   "web": "http://www.ludmilapenzion.cz/",
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 149234709",
+   "zdroje": [
+    "OSM",
+    "Overture"
+   ],
+   "osm_typ": "tourism=motel",
+   "id": "b113"
+  },
+  {
+   "nazev": "Penzion Nádraží Dubňany",
+   "kategorie": "ubytovani",
+   "lat": 48.923611,
+   "lon": 17.07448,
+   "adresa": "Jarohněvice 476",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 197049060",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "tourism=hotel",
+   "pribeh": "Bývalé nádraží Dubňany",
+   "id": "b114"
+  },
+  {
+   "nazev": "Vinařský Dům",
+   "kategorie": "ubytovani",
+   "lat": 48.917829,
+   "lon": 17.099671,
+   "adresa": "Hodonínská 306",
+   "web": null,
+   "oteviraci": null,
+   "zdroj_polohy": "OSM way 149233445",
+   "zdroje": [
+    "OSM"
+   ],
+   "osm_typ": "tourism=guest_house",
+   "id": "b115"
+  },
+  {
+   "nazev": "Spevak WineCo",
+   "kategorie": "vino",
+   "lat": 48.914547,
+   "lon": 17.098181,
+   "adresa": "Dubnany",
+   "oteviraci": null,
+   "web": "http://www.vinarstvispevak.cz/en/",
+   "zdroj_polohy": "Overture Places c7931b29-62f9-40ae-9234-3cd8175c5b71 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "winery",
+   "jistota": 0.54,
+   "id": "b116"
+  },
+  {
+   "nazev": "Spolek vinařů Dubňanská hora",
+   "kategorie": "vino",
+   "lat": 48.92054,
+   "lon": 17.08792,
+   "adresa": "Dubňanská hora",
+   "oteviraci": null,
+   "web": "http://www.osdubnanskahora.cz/",
+   "zdroj_polohy": "Overture Places ae7a25f6-8492-4bbb-a9b8-7eb550f2c04a (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "winery",
+   "jistota": 0.77,
+   "id": "b117"
+  },
+  {
+   "nazev": "Vinařství Vacenovský",
+   "kategorie": "vino",
+   "lat": 48.91646,
+   "lon": 17.100226,
+   "adresa": "U Zdravotního střediska 1539",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places db92ca7d-c5ea-403f-a576-ed8ccc094474 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "winery",
+   "jistota": 0.71,
+   "id": "b118"
+  },
+  {
+   "nazev": "Vinnarstvi Spevak",
+   "kategorie": "vino",
+   "lat": 48.928817,
+   "lon": 17.08912,
+   "adresa": "1485, Horní huť 1485",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 2afa02f7-e0ca-42ff-8033-a7b9997d27d8 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "winery",
+   "jistota": 0.72,
+   "id": "b119"
+  },
+  {
+   "nazev": "Bylinková Farma",
+   "kategorie": "firmy",
+   "lat": 48.923498,
+   "lon": 17.074414,
+   "adresa": "Jarohněvice",
+   "oteviraci": null,
+   "web": "http://www.bylinkova-farma.cz/",
+   "zdroj_polohy": "Overture Places 02e1a953-65f2-42d3-addc-9c5518613488 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "farm",
+   "jistota": 0.55,
+   "id": "b120"
+  },
+  {
+   "nazev": "Dubňany Penguin Box Hornická",
+   "kategorie": "firmy",
+   "lat": 48.92012,
+   "lon": 17.099874,
+   "adresa": null,
+   "oteviraci": null,
+   "web": "https://www.postaonline.cz/detail-pobocky/-/pobocky/detail/69594",
+   "zdroj_polohy": "Overture Places c91de7ae-0fd4-4738-b3e2-baada853a1e9 (AllThePlaces, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "storage_facility",
+   "jistota": 0.8,
+   "id": "b121"
+  },
+  {
+   "nazev": "HZ-Trade sro KRBY",
+   "kategorie": "firmy",
+   "lat": 48.92024,
+   "lon": 17.09948,
+   "adresa": "Hodonínská 106",
+   "oteviraci": null,
+   "web": "http://www.krbyhz.cz/",
+   "zdroj_polohy": "Overture Places 204098d1-903f-496a-84d2-096d8226f986 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "manufacturer",
+   "jistota": 0.57,
+   "id": "b122"
+  },
+  {
+   "nazev": "Kozí farma Pavlův dvůr",
+   "kategorie": "firmy",
+   "lat": 48.91679,
+   "lon": 17.09252,
+   "adresa": "Žatčany ",
+   "oteviraci": null,
+   "web": null,
+   "zdroj_polohy": "Overture Places 5ca1622c-857b-4972-9fd9-6ddc9bb9d412 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "farm",
+   "jistota": 0.69,
+   "mimo": true,
+   "id": "b123"
+  },
+  {
+   "nazev": "Okna Macek",
+   "kategorie": "firmy",
+   "lat": 48.921072,
+   "lon": 17.07506,
+   "adresa": "Nádražní 1701",
+   "oteviraci": null,
+   "web": "https://www.oknamacek.cz/",
+   "zdroj_polohy": "Overture Places 6acd065b-7309-4035-82da-a95b56c63b0f (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "manufacturer",
+   "jistota": 0.74,
+   "pribeh": "Okna Macek a.s.",
+   "id": "b124"
+  },
+  {
+   "nazev": "Stavebniny Harca",
+   "kategorie": "firmy",
+   "lat": 48.919442,
+   "lon": 17.067172,
+   "adresa": "Jarohněvice 454",
+   "oteviraci": null,
+   "web": "http://stavebninyharca.cz/",
+   "zdroj_polohy": "Overture Places fdbe82a9-e952-431b-bf17-0a3da99f225c (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "building_or_construction_service",
+   "jistota": 0.72,
+   "id": "b125"
+  },
+  {
+   "nazev": "Úsporné bydlení",
+   "kategorie": "firmy",
+   "lat": 48.919792,
+   "lon": 17.080843,
+   "adresa": "Nádražní 1000",
+   "oteviraci": null,
+   "web": "http://www.uspornebydleni.cz/",
+   "zdroj_polohy": "Overture Places 62f48d72-1266-4ddb-9e97-1ceff1cdfd08 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "building_or_construction_service",
+   "jistota": 0.62,
+   "id": "b126"
+  },
+  {
+   "nazev": "Voitec-Design",
+   "kategorie": "firmy",
+   "lat": 48.916905,
+   "lon": 17.09548,
+   "adresa": "náměstí 15. dubna 1087",
+   "oteviraci": null,
+   "web": "http://www.voitec-design.com/",
+   "zdroj_polohy": "Overture Places 6c3067c5-1493-4ef8-a084-e377b3d74d71 (meta, Overture)",
+   "zdroje": [
+    "Overture"
+   ],
+   "overture_kat": "b2b_office_and_professional_service",
+   "jistota": 0.63,
+   "id": "b127"
+  }
+ ]
+}

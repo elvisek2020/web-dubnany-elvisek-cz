@@ -1,0 +1,21 @@
+{
+ "_info": "Ruční opravy návrhu bodů (dubnany/sestav_body.py) podle uživatele. Klíč = zdroj_polohy bodu (stálý, na rozdíl od čísla b…).",
+ "upravit": {
+  "OSM way 149234875": {
+   "nazev": "Vinařské potřeby",
+   "kategorie": "obchody",
+   "_proc": "v budově bývalého OD Horník jsou teď Vinařské potřeby (uživatel 2. 12. 2026)"
+  },
+  "Overture Places 6f7f1d46-bd3c-45b3-94da-1c4c2fd90a81 (meta, Overture)": {
+   "nazev": "Čerpací stanice Dubňany – MVD s.r.o.",
+   "adresa": "Hodonínská 1819",
+   "foto": "b055 Čerpací stanice Dubňany.jpg",
+   "_proc": "správný název a fotka od uživatele (2. 12. 2026); bod OSM „M+P Word“ na stejném místě vyřazen jako duplicita"
+  }
+ },
+ "vynechat": {
+  "OSM way 329715169": "Vinařské potřeby se přestěhovaly do bývalého OD Horník (uživatel 2. 12. 2026)",
+  "OSM node 4208934498": "stejná čerpací stanice jako b055 (starý název M+P Word), uživatel 2. 12. 2026"
+ },
+ "pridat": []
+}

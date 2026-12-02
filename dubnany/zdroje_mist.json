@@ -564,6 +564,20 @@
    "text": "Sklárna založená roku 1868 vyráběla duté sklo, láhve a sklenice. Ve 30. letech ji obnovil Bedřich Vrtal z Kyjova, po válce byla znárodněna a výroba skončila po roce 2000.",
    "schvaleno": "1. 12. 2026 (kontrola míst)",
    "kategorie_mapy": "hornictvi"
+  },
+  {
+   "id": "V11",
+   "nazev": "Kamenná brána",
+   "kategorie": "volnocasove",
+   "kategorie_mapy": "volny_cas",
+   "lat": 48.92688,
+   "lon": 17.077126,
+   "zdroj_polohy": "OSM natural=stone „Kamenná brána“ (Overture land rock/stone)",
+   "jistota": "střední",
+   "zdroje_textu": [
+    "https://www.kudyznudy.cz/aktivity/kamenna-brana-dubnany"
+   ],
+   "text": "Kamennou bránu na travnatém pahorku s kamennými sloupky a balvany kolem postavili v letech 2015–2016 u cyklostezky Mutěnka. Podle provozovatele je areál uspořádaný podle posvátné geometrie a slouží k odpočinku a meditaci."
   }
  ],
  "vynechano": [

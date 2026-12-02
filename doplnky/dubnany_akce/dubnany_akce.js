@@ -33,13 +33,7 @@
       function karta(a, odkud) {
         api.showCard({ title: a.n, text: a.p || '', rows: [['Kdy', kdy(a)], ['Kde', a.m]], stack: false,
           ...(a.url ? { link: a.url, linkText: 'Více o akci ↗', target: '_blank' } : {}) });
-        mojeKarta = true; typ = 'detail'; zpet = odkud || null;
-        if (zpet) {                                          // detail ze seznamu: tlačítko zpět (zavření karty se taky vrátí na seznam)
-          const ex = document.getElementById('cardExtra'), b = document.createElement('button');
-          b.type = 'button'; b.className = 'px-btn akce-zpet'; b.textContent = '← Zpět na seznam';
-          b.addEventListener('click', () => { const z = zpet; zpet = null; seznam(...z); });
-          ex.replaceChildren(b); ex.hidden = false;
-        }
+        mojeKarta = true; typ = 'detail'; zpet = odkud || null;   // zavření detailu vrátí seznam (bez tlačítka zpět)
       }
       function seznam(jen, nadpis) {
         zpet = null;

@@ -1,0 +1,150 @@
+{
+ "_info": "Vrstva Místa a podniky: generuje dubnany/body_do_mapy.py z návrhu a voleb uživatele, ručně neupravovat.",
+ "licence": "polohy © přispěvatelé OpenStreetMap (ODbL) a Overture Maps",
+ "kategorie": {
+  "jidlo": {
+   "nazev": "Jídlo a pití",
+   "ikona": "🍽",
+   "barva": "#e27a5c"
+  }
+ },
+ "body": [
+  {
+   "id": "b001",
+   "n": "Baník Dubňany",
+   "k": "jidlo",
+   "lat": 48.912361,
+   "lon": 17.098497
+  },
+  {
+   "id": "b002",
+   "n": "Hospoda Na Kradlově",
+   "k": "jidlo",
+   "lat": 48.911444,
+   "lon": 17.103987
+  },
+  {
+   "id": "b003",
+   "n": "Hospoda Pod Lipů",
+   "k": "jidlo",
+   "lat": 48.919742,
+   "lon": 17.101023,
+   "w": "http://sipkydubnany.cz/",
+   "o": "Mo-Th 09:00-24:00, Fr,Sa 09:00-02:00, Su 10:00-24:00"
+  },
+  {
+   "id": "b004",
+   "n": "Hospoda U Pace",
+   "k": "jidlo",
+   "lat": 48.915778,
+   "lon": 17.090504,
+   "a": "Nádražní 461/71"
+  },
+  {
+   "id": "b005",
+   "n": "Kafé Kalupinka",
+   "k": "jidlo",
+   "lat": 48.916576,
+   "lon": 17.099129,
+   "a": "Hodonínská 313/74",
+   "w": "https://kafekalupinka.cz/"
+  },
+  {
+   "id": "b006",
+   "n": "Kebab House Dubňany",
+   "k": "jidlo",
+   "lat": 48.916789,
+   "lon": 17.092437,
+   "a": "Hornická 1020"
+  },
+  {
+   "id": "b007",
+   "n": "Pavučinky",
+   "k": "jidlo",
+   "lat": 48.920352,
+   "lon": 17.100281,
+   "a": "Malá strana"
+  },
+  {
+   "id": "b008",
+   "n": "Pizza Markýz",
+   "k": "jidlo",
+   "lat": 48.915759,
+   "lon": 17.090477,
+   "w": "https://www.jidlomarkyz.cz/",
+   "o": "Mo-Th 14:30-22:00; Fr 14:30-24:00; Sa 10:00-24:00; Su 10:00-22:00"
+  },
+  {
+   "id": "b009",
+   "n": "Restaurace Kradlov",
+   "k": "jidlo",
+   "lat": 48.911266,
+   "lon": 17.104054,
+   "o": "Mo-Th 14:00-22:00, Fr 14:00-24:00, Sa 10:00-24:00, Su 10:00-22:00"
+  },
+  {
+   "id": "b010",
+   "n": "Restaurace Na Koupališti",
+   "k": "jidlo",
+   "lat": 48.915265,
+   "lon": 17.095703,
+   "a": "Ke Koupališti 1491"
+  },
+  {
+   "id": "b011",
+   "n": "Snack Bar",
+   "k": "jidlo",
+   "lat": 48.917041,
+   "lon": 17.095883
+  },
+  {
+   "id": "b012",
+   "n": "U CHytilů",
+   "k": "jidlo",
+   "lat": 48.918469,
+   "lon": 17.083621,
+   "w": "https://www.restauraceuchytilu.cz/"
+  },
+  {
+   "id": "b013",
+   "n": "U Horáků",
+   "k": "jidlo",
+   "lat": 48.923696,
+   "lon": 17.073779,
+   "a": "Jarohněvice 1410"
+  },
+  {
+   "id": "b014",
+   "n": "U Kače",
+   "k": "jidlo",
+   "lat": 48.916493,
+   "lon": 17.09782,
+   "w": "https://dubnak.cz/",
+   "o": "Mo-Th 14:00-21:00; Fr,Sa 13:00-24:00; Su 13:00-20:00",
+   "p": "Minipivovar Dubňák a Restaurace U Kače"
+  },
+  {
+   "id": "b015",
+   "n": "U Kanára",
+   "k": "jidlo",
+   "lat": 48.917808,
+   "lon": 17.085735,
+   "w": "http://www.dubnany.nolimit.cz"
+  },
+  {
+   "id": "b016",
+   "n": "U koupalište",
+   "k": "jidlo",
+   "lat": 48.915237,
+   "lon": 17.095756
+  },
+  {
+   "id": "b017",
+   "n": "Zmrzlina v DUBŇANECH",
+   "k": "jidlo",
+   "lat": 48.917206,
+   "lon": 17.098777,
+   "a": "Hodonínská 1464"
+  }
+ ]
+}
