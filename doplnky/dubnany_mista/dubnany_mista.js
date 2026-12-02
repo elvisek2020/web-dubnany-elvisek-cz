@@ -11,6 +11,26 @@
 
   Izomapa.registerPlugin(ID, {
     onInit(api) {
+      // Kontakt na autora mapy v „O projektu“ a v okně „O mapě“. Adresa se skládá až v prohlížeči, ať ji nenajdou roboti v HTML.
+      const kontakt = (kam) => {
+        if (!kam || kam.parentElement?.querySelector(':scope > .autor-mapy')) return;
+        const p = document.createElement('p'), a = document.createElement('a');
+        const adr = ['elvisek', 'elvisek.cz'].join('@');
+        p.className = 'autor-mapy';
+        a.href = 'mailto:' + adr; a.textContent = adr;
+        p.append('Mapu Dubňan připravil ElvisEK. Připomínky, opravy a tipy na místa: ', a, '.');
+        kam.after(p);
+      };
+      kontakt(document.querySelector('details.about > summary'));
+      // V „O mapě“ jako první řádek patičky („Vytvořeno nástrojem izomapa…“), stejným písmem
+      const pata = document.querySelector('#helpDlg > p.muted');
+      if (pata && !pata.querySelector('.autor-mapy')) {
+        const adr = ['elvisek', 'elvisek.cz'].join('@'), s = document.createElement('span'), a = document.createElement('a');
+        s.className = 'autor-mapy'; a.href = 'mailto:' + adr; a.textContent = adr;
+        s.append('Mapu Dubňan připravil ElvisEK. Připomínky, opravy a tipy na místa: ', a, '.');
+        pata.prepend(s, document.createElement('br'));
+      }
+
       const data = api.getPluginData(ID);
       const body = data?.mista || [];
       if (!body.length) return;
