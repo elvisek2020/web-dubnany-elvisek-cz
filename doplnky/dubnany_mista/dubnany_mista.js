@@ -31,8 +31,48 @@
         pata.prepend(s, document.createElement('br'));
       }
 
+      // Počítač: panel se zasouvá tlačítkem v hlavičce (Skrýt / Menu) místo ouška; zasunutý je lišta s názvem a tlačítkem Menu
+      // (styly v dubnany_mista.css). Jádro dělá zasunutý panel neaktivní (inert), tady ho necháme klikací.
+      const panel = document.getElementById('panel'), menu = document.getElementById('menu'), fold = document.getElementById('fold');
+      const pocitac = () => matchMedia('(min-width: 641px)').matches;
+      const lista = () => {
+        if (!pocitac() || !menu) return;
+        const f = document.body.classList.contains('folded');
+        if (f) panel.inert = false;
+        menu.textContent = f ? 'Menu' : 'Skrýt'; menu.setAttribute('aria-expanded', String(!f));
+        menu.title = f ? 'Vysunout panel' : 'Zasunout panel';
+      };
+      new MutationObserver(lista).observe(document.body, { attributes: true, attributeFilter: ['class'] }); lista();
+      matchMedia('(min-width: 641px)').addEventListener('change', lista);
+      menu?.addEventListener('click', (e) => {
+        if (!pocitac()) return;
+        e.stopImmediatePropagation(); fold?.click();
+      }, true);
+
       const data = api.getPluginData(ID);
       const body = data?.mista || [];
+
+      // Názvy v panelu bez opakovaného „Místa“: skupiny vrstev se jmenují jako dlaždice v pravém pásu (Místa, Akce, Podniky),
+      // seznam dole je „Všechny příběhy“ (dlaždice Podniky si pojmenuje doplněk dubnany_body sám)
+      const sm = document.querySelector('#lgMista > summary');
+      if (sm && sm.firstChild?.nodeType === 3) sm.firstChild.textContent = 'Místa ';
+      const sp = document.querySelector('#placesBox > summary');
+      if (sp) sp.textContent = 'Všechny příběhy';
+
+      // Výběr příběhu ze seznamu nebo z hledání zapne jeho druh místa ve Vrstvách, ať je špendlík vidět
+      const zapniDruh = (nazev) => {
+        const m = body.find((q) => q.n === nazev);
+        if (!m) return;
+        if (m.kat && api.placeCatOn && !api.placeCatOn(m.kat)) {
+          const cb = document.querySelector(`#placeCats input[data-kat="${CSS.escape(m.kat)}"]`);
+          if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change')); }
+        }
+        if (document.body.classList.contains('plugins-hide-pins')) api.setPinsVisible(true);
+      };
+      document.getElementById('places')?.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) zapniDruh(b.textContent); }, true);
+      document.getElementById('results')?.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (b && b.querySelector('small')?.textContent === 'místo') zapniDruh(b.querySelector('span')?.textContent);
+      }, true);
       if (!body.length) return;
 
       const osd = document.getElementById('osd');

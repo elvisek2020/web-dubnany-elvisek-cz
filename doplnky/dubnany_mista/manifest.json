@@ -5,5 +5,5 @@
   "description": "Značky míst z mista.json i při oddálení, kdy izomapa špendlíky s názvy skrývá. Najetí ukáže název, klik přiblíží k místu.",
   "hook": "overlay_hook.py",
   "scripts": ["dubnany_mista.js"],
-  "styles": []
+  "styles": ["dubnany_mista.css"]
 }

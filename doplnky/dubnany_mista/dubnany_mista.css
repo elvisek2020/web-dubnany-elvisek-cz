@@ -1,0 +1,22 @@
+/* Panel se zasouvá tlačítkem v hlavičce vedle nápovědy (?), na počítači místo ouška: rozbalený panel má „Skrýt“,
+   zasunutý je lišta s názvem mapy na dvou řádcích a tlačítkem „Menu“. Nápověda (?) a podtitul jsou jen v rozbaleném panelu. */
+@media (max-width: 640px) {
+  .panel.closed .help-btn { display: none; }
+  .panel.closed h1 span { display: block; }
+}
+@media (min-width: 641px) {
+  .fold { display: none; }
+  .panel .menu-btn { display: inline-block; min-width: 56px; height: 30px; padding: 0 10px; }
+  .folded .panel { transform: none; width: auto; }
+  .folded .panel > :not(.head), .folded .panel .sub, .folded .panel .help-btn { display: none; }
+  .folded .panel h1 { font-size: 1.2rem; }
+  .folded .panel h1 span { display: block; }
+  .folded .panel .head { align-items: center; gap: 16px; }
+}
+/* „Všechny příběhy“ a „O projektu“ vypadají jako skupiny vrstev nad nimi: stejná šipka, mezery a oddělovač */
+#placesBox, .about { margin-top: -4px; }
+#placesBox { border-bottom: 1px solid rgba(255, 255, 255, .08); padding-bottom: 8px; }
+#placesBox > summary, .about > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+#placesBox > summary::-webkit-details-marker, .about > summary::-webkit-details-marker { display: none; }
+#placesBox > summary::before, .about > summary::before { content: "▸"; width: 10px; }
+#placesBox[open] > summary::before, .about[open] > summary::before { content: "▾"; }

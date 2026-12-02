@@ -11,6 +11,26 @@
    "nazev": "Obchody",
    "ikona": "🛒",
    "barva": "#4a9be0"
+  },
+  "sluzby": {
+   "nazev": "Služby",
+   "ikona": "✂",
+   "barva": "#9b7bd4"
+  },
+  "zdravi": {
+   "nazev": "Zdraví",
+   "ikona": "✚",
+   "barva": "#d9534f"
+  },
+  "urady": {
+   "nazev": "Úřady a školy",
+   "ikona": "🏛",
+   "barva": "#6c7a89"
+  },
+  "sport": {
+   "nazev": "Sport a volný čas",
+   "ikona": "⚽",
+   "barva": "#4fae74"
   }
  },
  "body": [
@@ -283,6 +303,368 @@
    "lat": 48.923676,
    "lon": 17.073767,
    "a": "Jarohněvice 1410"
+  },
+  {
+   "id": "b054",
+   "n": "Auto Moto Pneu Klima SERVIS",
+   "k": "sluzby",
+   "lat": 48.920992,
+   "lon": 17.103486,
+   "a": "Komenského 1787"
+  },
+  {
+   "id": "b055",
+   "n": "Čerpací stanice Dubňany – MVD s.r.o.",
+   "k": "sluzby",
+   "lat": 48.923511,
+   "lon": 17.100405,
+   "a": "Hodonínská 1819"
+  },
+  {
+   "id": "b056",
+   "n": "Česká pošta",
+   "k": "sluzby",
+   "lat": 48.916761,
+   "lon": 17.099428,
+   "a": "U Zdravotního střediska 1649",
+   "w": "https://www.ceskaposta.cz"
+  },
+  {
+   "id": "b057",
+   "n": "Bankomat České spořitelny",
+   "k": "sluzby",
+   "lat": 48.917489,
+   "lon": 17.095031,
+   "w": "http://www.csas.cz/"
+  },
+  {
+   "id": "b058",
+   "n": "Bankomat ČSOB",
+   "k": "sluzby",
+   "lat": 48.916747,
+   "lon": 17.099362,
+   "o": "24/7"
+  },
+  {
+   "id": "b061",
+   "n": "Hanák",
+   "k": "sluzby",
+   "lat": 48.920708,
+   "lon": 17.078085,
+   "a": "Nádražní 1695",
+   "w": "http://www.hanak-sitotisk.cz/"
+  },
+  {
+   "id": "b063",
+   "n": "Kadeřnický salon Fany",
+   "k": "sluzby",
+   "lat": 48.918357,
+   "lon": 17.099646,
+   "a": "Hodonínská 1782"
+  },
+  {
+   "id": "b064",
+   "n": "Kadeřnictví Jarka",
+   "k": "sluzby",
+   "lat": 48.91797,
+   "lon": 17.08703,
+   "a": "Hornická 1698"
+  },
+  {
+   "id": "b065",
+   "n": "Kotel pro Váš dům",
+   "k": "sluzby",
+   "lat": 48.917424,
+   "lon": 17.098916,
+   "a": "Hodonínská 1840",
+   "w": "http://www.kotelprovasdum.cz/"
+  },
+  {
+   "id": "b067",
+   "n": "Kulturní a informační centrum Dubňany",
+   "k": "sluzby",
+   "lat": 48.921672,
+   "lon": 17.104177,
+   "a": "Komenského 282/17",
+   "w": "http://www.dubnany.eu/",
+   "p": "ZUŠ, knihovna a Kulturní a informační centrum"
+  },
+  {
+   "id": "b070",
+   "n": "O.k. Studio",
+   "k": "sluzby",
+   "lat": 48.918761,
+   "lon": 17.095641,
+   "a": "Palackého 1707"
+  },
+  {
+   "id": "b071",
+   "n": "Pivovar Dubňák",
+   "k": "sluzby",
+   "lat": 48.916456,
+   "lon": 17.097745,
+   "a": "Nádražní 7/5",
+   "w": "https://dubnak.cz/",
+   "p": "Minipivovar Dubňák a Restaurace U Kače"
+  },
+  {
+   "id": "b072",
+   "n": "Salon krásy Erika",
+   "k": "sluzby",
+   "lat": 48.917,
+   "lon": 17.08398,
+   "a": "Fr. Vlacha 1742"
+  },
+  {
+   "id": "b073",
+   "n": "Pneu Štipčák",
+   "k": "sluzby",
+   "lat": 48.915467,
+   "lon": 17.099198
+  },
+  {
+   "id": "b075",
+   "n": "TS Dukos Dubňany, p.o.",
+   "k": "sluzby",
+   "lat": 48.919096,
+   "lon": 17.088567,
+   "a": "Palackého 1406",
+   "w": "http://www.tsdukos.cz/"
+  },
+  {
+   "id": "b077",
+   "n": "BylinkyOdHanky",
+   "k": "zdravi",
+   "lat": 48.916801,
+   "lon": 17.098115,
+   "a": "Hodonínská 1668",
+   "w": "http://www.bylinkyodhanky.cz/"
+  },
+  {
+   "id": "b078",
+   "n": "Dětská ambulance",
+   "k": "zdravi",
+   "lat": 48.916634,
+   "lon": 17.099914,
+   "a": "U Zdravotního střediska 1644",
+   "o": "Mo,We-Fr 07:00-13:00, Tu 10:00-12:00,13:00-18:00"
+  },
+  {
+   "id": "b079",
+   "n": "Gynekologie MUDr. Jozef Milian",
+   "k": "zdravi",
+   "lat": 48.916238,
+   "lon": 17.100643,
+   "a": "U Zdravotního střediska 1542"
+  },
+  {
+   "id": "b080",
+   "n": "Král DENT s.r.o.",
+   "k": "zdravi",
+   "lat": 48.915811,
+   "lon": 17.099858,
+   "a": "U Zdravotního střediska 1542",
+   "w": "http://kraldent.cz/"
+  },
+  {
+   "id": "b081",
+   "n": "Lékárna Dubňany",
+   "k": "zdravi",
+   "lat": 48.915982,
+   "lon": 17.100132,
+   "w": "https://www.lekarnadubnany.cz/",
+   "o": "Mo,We,Fr 07:00-15:30; Tu,Th 07:00-17:00"
+  },
+  {
+   "id": "b082",
+   "n": "Naše malá farma",
+   "k": "zdravi",
+   "lat": 48.91893,
+   "lon": 17.08948,
+   "a": "Palackého 1709",
+   "w": "http://www.nasemalafarma.cz/"
+  },
+  {
+   "id": "b083",
+   "n": "Zdravotní středisko",
+   "k": "zdravi",
+   "lat": 48.915915,
+   "lon": 17.100186,
+   "a": "U Zdravotního střediska 1542"
+  },
+  {
+   "id": "b084",
+   "n": "Centrum pro rodinu Srdíčko",
+   "k": "urady",
+   "lat": 48.920563,
+   "lon": 17.103649
+  },
+  {
+   "id": "b086",
+   "n": "Dům s pečovatelskou službou Strom života",
+   "k": "urady",
+   "lat": 48.917291,
+   "lon": 17.088462,
+   "a": "Hornická 602"
+  },
+  {
+   "id": "b087",
+   "n": "Gerbera pečovatelský domov Dubňany",
+   "k": "urady",
+   "lat": 48.917421,
+   "lon": 17.08133,
+   "w": "https://www.domov-gerbera.cz/"
+  },
+  {
+   "id": "b088",
+   "n": "Hasiči Dubňany",
+   "k": "urady",
+   "lat": 48.91958,
+   "lon": 17.10215,
+   "a": "Komenského 288"
+  },
+  {
+   "id": "b089",
+   "n": "Mateřská škola",
+   "k": "urady",
+   "lat": 48.91553,
+   "lon": 17.096583
+  },
+  {
+   "id": "b090",
+   "n": "Mateřská škola 1",
+   "k": "urady",
+   "lat": 48.916871,
+   "lon": 17.093499
+  },
+  {
+   "id": "b092",
+   "n": "Městská knihovna",
+   "k": "urady",
+   "lat": 48.921695,
+   "lon": 17.103961,
+   "w": "http://www.knihovnadubnany.webk.cz/",
+   "o": "Mo,Tu,Th,Fr 08:00-11:30, Mo,Tu 13:00-17:00, Th 13:00-18:00, Sep-Jun: Fr 13:00-15:00",
+   "p": "ZUŠ, knihovna a Kulturní a informační centrum"
+  },
+  {
+   "id": "b093",
+   "n": "Městská policie",
+   "k": "urady",
+   "lat": 48.917757,
+   "lon": 17.095616,
+   "a": "náměstí 15. dubna 1149"
+  },
+  {
+   "id": "b094",
+   "n": "Městský úřad Dubňany",
+   "k": "urady",
+   "lat": 48.917837,
+   "lon": 17.095442,
+   "a": "náměstí 15. dubna 1149",
+   "w": "https://www.dubnany.eu/",
+   "p": "Kulturní dům a Městský úřad"
+  },
+  {
+   "id": "b095",
+   "n": "Policie ČR",
+   "k": "urady",
+   "lat": 48.916108,
+   "lon": 17.099792,
+   "a": "U Zdravotního střediska 1541"
+  },
+  {
+   "id": "b096",
+   "n": "Výtvarka ZUŠ Dubňany",
+   "k": "urady",
+   "lat": 48.92185,
+   "lon": 17.10415,
+   "a": "Komenského 282/17"
+  },
+  {
+   "id": "b097",
+   "n": "Základní škola Dubňany",
+   "k": "urady",
+   "lat": 48.910356,
+   "lon": 17.099007,
+   "w": "https://www.zsdubnany.cz/"
+  },
+  {
+   "id": "b098",
+   "n": "Základní umělecká škola Dubňany",
+   "k": "urady",
+   "lat": 48.921848,
+   "lon": 17.104179,
+   "w": "http://www.zusdubnany.cz/"
+  },
+  {
+   "id": "b099",
+   "n": "Dětské hřiště",
+   "k": "sport",
+   "lat": 48.921881,
+   "lon": 17.103937,
+   "a": "Komenského 17"
+  },
+  {
+   "id": "b101",
+   "n": "Městské koupaliště Dubňany",
+   "k": "sport",
+   "lat": 48.915103,
+   "lon": 17.09461,
+   "w": "http://www.koupalistedubnany.cz/",
+   "p": "Koupaliště"
+  },
+  {
+   "id": "b102",
+   "n": "SOKOL GYM",
+   "k": "sport",
+   "lat": 48.92076,
+   "lon": 17.101027,
+   "a": "Lipová"
+  },
+  {
+   "id": "b103",
+   "n": "Sokolovna Dubňany",
+   "k": "sport",
+   "lat": 48.920856,
+   "lon": 17.101352,
+   "w": "https://www.sokol.eu/sokolovna/tj-sokol-dubnany",
+   "p": "Sokolovna"
+  },
+  {
+   "id": "b104",
+   "n": "Sportcentrum Želva",
+   "k": "sport",
+   "lat": 48.910972,
+   "lon": 17.098566,
+   "w": "https://www.dubnany.eu/sportcentrum-zelva",
+   "o": "Su-Th 08:00-22:00; Fr,Sa 08:00-23:00",
+   "p": "Sportcentrum Želva"
+  },
+  {
+   "id": "b105",
+   "n": "T. J. Sokol Dubňany",
+   "k": "sport",
+   "lat": 48.920874,
+   "lon": 17.101213,
+   "a": "Lipová 653",
+   "w": "https://sokol.eu/sokolovna/tj-sokol-dubnany"
+  },
+  {
+   "id": "b106",
+   "n": "Velký bazén",
+   "k": "sport",
+   "lat": 48.915234,
+   "lon": 17.094875
+  },
+  {
+   "id": "b107",
+   "n": "F.A.R.T. Dubňany - florbal",
+   "k": "sport",
+   "lat": 48.910996,
+   "lon": 17.099076,
+   "a": "Hodonínská 1680",
+   "w": "http://www.ligaxflorbal.com/"
   },
   {
    "id": "b111",

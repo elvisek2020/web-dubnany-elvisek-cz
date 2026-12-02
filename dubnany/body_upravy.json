@@ -30,6 +30,27 @@
    "adresa": "Hornická 1181",
    "kategorie": "obchody",
    "_proc": "sloučeno s duplicitou z Overture (název a adresa odtud)"
+  },
+  "OSM node 13004034804": {
+   "nazev": "Bankomat České spořitelny",
+   "_proc": "OSM amenity=atm (uživatel 2. 12. 2026: připrav služby, zdraví, úřady a školy, sport)"
+  },
+  "OSM node 7729082073": {
+   "nazev": "Bankomat ČSOB",
+   "_proc": "OSM amenity=atm (uživatel 2. 12. 2026: připrav služby, zdraví, úřady a školy, sport)"
+  },
+  "OSM node 3828081512": {
+   "adresa": "náměstí 15. dubna 1149",
+   "web": "https://www.dubnany.eu/",
+   "_proc": "adresa z Overture (b091/b093), web města (uživatel 2. 12. 2026: připrav služby, zdraví, úřady a školy, sport)"
+  },
+  "Overture Places 10d29d58-f229-4d65-a3cc-ceb4c80e9fe4 (meta, Overture)": {
+   "nazev": "Kulturní a informační centrum Dubňany",
+   "_proc": "velikost písmen v názvu z Overture"
+  },
+  "Overture Places 8d77dd12-9234-47b5-b71b-ebf5ace60b67 (meta, Overture)": {
+   "nazev": "Kadeřnictví Jarka",
+   "_proc": "překlep v Overture (Kadeřníctví)"
   }
  },
  "vynechat": {

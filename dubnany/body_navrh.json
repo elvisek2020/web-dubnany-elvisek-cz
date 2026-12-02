@@ -760,7 +760,7 @@
    "id": "b056"
   },
   {
-   "nazev": "Česká spořitelna",
+   "nazev": "Bankomat České spořitelny",
    "kategorie": "sluzby",
    "lat": 48.917489,
    "lon": 17.095031,
@@ -776,7 +776,7 @@
    "id": "b057"
   },
   {
-   "nazev": "ČSOB",
+   "nazev": "Bankomat ČSOB",
    "kategorie": "sluzby",
    "lat": 48.916747,
    "lon": 17.099362,
@@ -871,7 +871,7 @@
    "id": "b063"
   },
   {
-   "nazev": "Kadeřníctví Jarka",
+   "nazev": "Kadeřnictví Jarka",
    "kategorie": "sluzby",
    "lat": 48.91797,
    "lon": 17.08703,
@@ -920,7 +920,7 @@
    "osoba": true
   },
   {
-   "nazev": "Kulturní A Informační Centrum Dubňany",
+   "nazev": "Kulturní a informační centrum Dubňany",
    "kategorie": "sluzby",
    "lat": 48.921672,
    "lon": 17.104177,
@@ -1336,8 +1336,8 @@
    "kategorie": "urady",
    "lat": 48.917837,
    "lon": 17.095442,
-   "adresa": null,
-   "web": null,
+   "adresa": "náměstí 15. dubna 1149",
+   "web": "https://www.dubnany.eu/",
    "oteviraci": null,
    "zdroj_polohy": "OSM node 3828081512",
    "zdroje": [

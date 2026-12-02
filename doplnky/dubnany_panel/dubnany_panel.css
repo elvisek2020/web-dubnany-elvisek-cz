@@ -1,0 +1,24 @@
+/* Záložky panelu (Vzhled, Vrstvy, Objevuj, MHD): čtyři pixelová tlačítka s ikonou pod hledáním */
+.zalozky { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.zalozky .zal[hidden] { display: none; }
+.zalozky:has(.zal[hidden]) { grid-template-columns: repeat(3, 1fr); }
+.zalozky .zal { display: grid; justify-items: center; gap: 3px; padding: 7px 2px 5px; font-family: var(--display); font-size: .72rem; letter-spacing: .04em; color: var(--muted); }
+.zalozky .zal .zi svg { width: 18px; height: 18px; display: block; image-rendering: pixelated; }
+.zalozky .zal[aria-selected="true"] { background: var(--tile); color: #fff; }
+.zal-skryt { display: none !important; }
+.panel.closed .zalozky { display: none; }
+.folded .panel .zalozky { display: none; }
+
+/* Objevuj: seznam příběhů vždy rozbalený, nadpis jako popisek */
+#placesBox { border-bottom: 1px solid rgba(255, 255, 255, .08); padding-bottom: 8px; margin-top: 0 !important; }
+#placesBox > summary { cursor: default; padding: 0 0 2px; }
+#placesBox > summary::before { content: none !important; }
+
+/* MHD */
+.mhd-zal { display: grid; gap: 8px; }
+.mhd-zal .label { margin: 4px 0 0; }
+.mhd-txt { margin: 0; font-size: .85rem; line-height: 1.4; }
+.mhd-linky { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
+.mhd-linka { background: var(--lc); color: #fff; font-family: var(--display); font-size: .9rem; padding: 6px 2px; }
+.mhd-linka[aria-pressed="true"] { outline: 2px solid var(--lamp); outline-offset: 1px; }
+.mhd-pozn { margin: 2px 0 0; font-size: .78rem; line-height: 1.45; color: var(--muted); }

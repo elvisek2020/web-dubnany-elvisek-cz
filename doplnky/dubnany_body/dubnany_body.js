@@ -15,7 +15,7 @@
       const K = d.kat, B = d.body, zap = {};
       let posledni = [], mys = null, nad = null;
       const pocty = {}; for (const b of B) pocty[b.k] = (pocty[b.k] || 0) + 1;
-      const skup = api.addLayerGroup({ id: ID, title: 'Místa a podniky' }), boxy = [];
+      const skup = api.addLayerGroup({ id: ID, title: 'Podniky' }), boxy = [];
       for (const [k, v] of Object.entries(K)) {
         if (!pocty[k]) continue;
         const lab = document.createElement('label'), cb = document.createElement('input'), ic = document.createElement('span'), nm = document.createElement('span'), n = document.createElement('span');
@@ -23,10 +23,10 @@
         cb.addEventListener('change', () => { zap[k] = cb.checked; sync(); });
         lab.append(cb, ic, nm, n); skup.box.append(lab); boxy.push(cb);
       }
-      const tile = api.addRailTile({ id: ID, label: 'Podniky', icon: IKONA, order: 25, title: 'Místa a podniky', pressed: false, onClick: () => {
+      const tile = api.addRailTile({ id: ID, label: 'Podniky', icon: IKONA, order: 25, title: 'Podniky a služby', pressed: false, onClick: () => {
         const on = !boxy.some((c) => c.checked);
         for (const c of boxy) { c.checked = on; zap[c.dataset.k] = on; }
-        sync(); api.toast(on ? `Místa a podniky zapnuto (${B.length}). Klepnutím na značku se ukáže adresa, otevírací doba a web.` : 'Místa a podniky vypnuto.');
+        sync(); api.toast(on ? `Podniky zapnuto (${B.length}). Klepnutím na značku se ukáže adresa, otevírací doba a web.` : 'Podniky vypnuto.');
       } });
       function sync() { const n = boxy.filter((c) => c.checked).length; tile.setPressed(n > 0); skup.setCount(n); }
 
