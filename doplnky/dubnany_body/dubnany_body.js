@@ -68,7 +68,7 @@
           if (velke) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(X - 1, Y + r - 1, 2, 12 - r + 2); }
           ctx.beginPath(); ctx.arc(X, Y, r + 1.5, 0, 2 * Math.PI); ctx.fillStyle = '#16191f'; ctx.fill();
           ctx.beginPath(); ctx.arc(X, Y, r, 0, 2 * Math.PI); ctx.fillStyle = K[b.k].c; ctx.fill();
-          if (velke) { ctx.font = '11px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(K[b.k].i, X, Y + 1); ctx.textAlign = 'start'; }
+          if (velke) { ctx.font = '11px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(b.i || K[b.k].i, X, Y + 1); ctx.textAlign = 'start'; }
         }
         const h = mys ? nejblizsi(mys[0], mys[1]) : null;
         if (h !== nad) { nad = h; api.setCursor(h ? 'pointer' : ''); }

@@ -14,7 +14,7 @@
   },
   "sluzby": {
    "nazev": "Služby",
-   "ikona": "✂",
+   "ikona": "🔧",
    "barva": "#9b7bd4"
   },
   "zdravi": {
@@ -250,15 +250,6 @@
    "w": "http://moravskakeramika.cz/"
   },
   {
-   "id": "b040",
-   "n": "NGTFISH.cz",
-   "k": "obchody",
-   "lat": 48.918893,
-   "lon": 17.088316,
-   "a": "Palackého 1552",
-   "w": "http://www.ngtfish.cz/"
-  },
-  {
    "id": "b041",
    "n": "Vinařské potřeby",
    "k": "obchody",
@@ -318,7 +309,8 @@
    "k": "sluzby",
    "lat": 48.923511,
    "lon": 17.100405,
-   "a": "Hodonínská 1819"
+   "a": "Hodonínská 1819",
+   "i": "⛽"
   },
   {
    "id": "b056",
@@ -327,7 +319,8 @@
    "lat": 48.916761,
    "lon": 17.099428,
    "a": "U Zdravotního střediska 1649",
-   "w": "https://www.ceskaposta.cz"
+   "w": "https://www.ceskaposta.cz",
+   "i": "✉"
   },
   {
    "id": "b057",
@@ -335,7 +328,8 @@
    "k": "sluzby",
    "lat": 48.917489,
    "lon": 17.095031,
-   "w": "http://www.csas.cz/"
+   "w": "http://www.csas.cz/",
+   "i": "🏧"
   },
   {
    "id": "b058",
@@ -343,7 +337,8 @@
    "k": "sluzby",
    "lat": 48.916747,
    "lon": 17.099362,
-   "o": "24/7"
+   "o": "24/7",
+   "i": "🏧"
   },
   {
    "id": "b061",
@@ -360,7 +355,8 @@
    "k": "sluzby",
    "lat": 48.918357,
    "lon": 17.099646,
-   "a": "Hodonínská 1782"
+   "a": "Hodonínská 1782",
+   "i": "✂"
   },
   {
    "id": "b064",
@@ -368,16 +364,8 @@
    "k": "sluzby",
    "lat": 48.91797,
    "lon": 17.08703,
-   "a": "Hornická 1698"
-  },
-  {
-   "id": "b065",
-   "n": "Kotel pro Váš dům",
-   "k": "sluzby",
-   "lat": 48.917424,
-   "lon": 17.098916,
-   "a": "Hodonínská 1840",
-   "w": "http://www.kotelprovasdum.cz/"
+   "a": "Hornická 1698",
+   "i": "✂"
   },
   {
    "id": "b067",
@@ -387,7 +375,8 @@
    "lon": 17.104177,
    "a": "Komenského 282/17",
    "w": "http://www.dubnany.eu/",
-   "p": "ZUŠ, knihovna a Kulturní a informační centrum"
+   "p": "ZUŠ, knihovna a Kulturní a informační centrum",
+   "i": "ℹ"
   },
   {
    "id": "b070",
@@ -405,7 +394,8 @@
    "lon": 17.097745,
    "a": "Nádražní 7/5",
    "w": "https://dubnak.cz/",
-   "p": "Minipivovar Dubňák a Restaurace U Kače"
+   "p": "Minipivovar Dubňák a Restaurace U Kače",
+   "i": "🍺"
   },
   {
    "id": "b072",
@@ -413,7 +403,8 @@
    "k": "sluzby",
    "lat": 48.917,
    "lon": 17.08398,
-   "a": "Fr. Vlacha 1742"
+   "a": "Fr. Vlacha 1742",
+   "i": "✂"
   },
   {
    "id": "b073",
@@ -473,16 +464,8 @@
    "lat": 48.915982,
    "lon": 17.100132,
    "w": "https://www.lekarnadubnany.cz/",
-   "o": "Mo,We,Fr 07:00-15:30; Tu,Th 07:00-17:00"
-  },
-  {
-   "id": "b082",
-   "n": "Naše malá farma",
-   "k": "zdravi",
-   "lat": 48.91893,
-   "lon": 17.08948,
-   "a": "Palackého 1709",
-   "w": "http://www.nasemalafarma.cz/"
+   "o": "Mo,We,Fr 07:00-15:30; Tu,Th 07:00-17:00",
+   "i": "💊"
   },
   {
    "id": "b083",
@@ -497,7 +480,8 @@
    "n": "Centrum pro rodinu Srdíčko",
    "k": "urady",
    "lat": 48.920563,
-   "lon": 17.103649
+   "lon": 17.103649,
+   "i": "🏫"
   },
   {
    "id": "b086",
@@ -521,21 +505,24 @@
    "k": "urady",
    "lat": 48.91958,
    "lon": 17.10215,
-   "a": "Komenského 288"
+   "a": "Komenského 288",
+   "i": "🚒"
   },
   {
    "id": "b089",
    "n": "Mateřská škola",
    "k": "urady",
    "lat": 48.91553,
-   "lon": 17.096583
+   "lon": 17.096583,
+   "i": "🏫"
   },
   {
    "id": "b090",
    "n": "Mateřská škola 1",
    "k": "urady",
    "lat": 48.916871,
-   "lon": 17.093499
+   "lon": 17.093499,
+   "i": "🏫"
   },
   {
    "id": "b092",
@@ -545,7 +532,8 @@
    "lon": 17.103961,
    "w": "http://www.knihovnadubnany.webk.cz/",
    "o": "Mo,Tu,Th,Fr 08:00-11:30, Mo,Tu 13:00-17:00, Th 13:00-18:00, Sep-Jun: Fr 13:00-15:00",
-   "p": "ZUŠ, knihovna a Kulturní a informační centrum"
+   "p": "ZUŠ, knihovna a Kulturní a informační centrum",
+   "i": "📚"
   },
   {
    "id": "b093",
@@ -553,7 +541,8 @@
    "k": "urady",
    "lat": 48.917757,
    "lon": 17.095616,
-   "a": "náměstí 15. dubna 1149"
+   "a": "náměstí 15. dubna 1149",
+   "i": "🚓"
   },
   {
    "id": "b094",
@@ -571,7 +560,8 @@
    "k": "urady",
    "lat": 48.916108,
    "lon": 17.099792,
-   "a": "U Zdravotního střediska 1541"
+   "a": "U Zdravotního střediska 1541",
+   "i": "🚓"
   },
   {
    "id": "b096",
@@ -587,7 +577,8 @@
    "k": "urady",
    "lat": 48.910356,
    "lon": 17.099007,
-   "w": "https://www.zsdubnany.cz/"
+   "w": "https://www.zsdubnany.cz/",
+   "i": "🏫"
   },
   {
    "id": "b098",
@@ -595,7 +586,8 @@
    "k": "urady",
    "lat": 48.921848,
    "lon": 17.104179,
-   "w": "http://www.zusdubnany.cz/"
+   "w": "http://www.zusdubnany.cz/",
+   "i": "🏫"
   },
   {
    "id": "b099",
@@ -612,7 +604,8 @@
    "lat": 48.915103,
    "lon": 17.09461,
    "w": "http://www.koupalistedubnany.cz/",
-   "p": "Koupaliště"
+   "p": "Koupaliště",
+   "i": "🏊"
   },
   {
    "id": "b102",
@@ -655,7 +648,8 @@
    "n": "Velký bazén",
    "k": "sport",
    "lat": 48.915234,
-   "lon": 17.094875
+   "lon": 17.094875,
+   "i": "🏊"
   },
   {
    "id": "b107",

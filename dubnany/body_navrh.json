@@ -522,22 +522,6 @@
    "id": "b039"
   },
   {
-   "nazev": "NGTFISH.cz",
-   "kategorie": "obchody",
-   "lat": 48.918893,
-   "lon": 17.088316,
-   "adresa": "Palackého 1552",
-   "oteviraci": null,
-   "web": "http://www.ngtfish.cz/",
-   "zdroj_polohy": "Overture Places e7308b96-e2a6-412e-9a56-466582d517b8 (meta, Overture)",
-   "zdroje": [
-    "Overture"
-   ],
-   "overture_kat": "sporting_goods_store",
-   "jistota": 0.8,
-   "id": "b040"
-  },
-  {
    "nazev": "Vinařské potřeby",
    "kategorie": "obchody",
    "lat": 48.919048,
@@ -887,22 +871,6 @@
    "id": "b064"
   },
   {
-   "nazev": "Kotel pro Váš dům",
-   "kategorie": "sluzby",
-   "lat": 48.917424,
-   "lon": 17.098916,
-   "adresa": "Hodonínská 1840",
-   "oteviraci": null,
-   "web": "http://www.kotelprovasdum.cz/",
-   "zdroj_polohy": "Overture Places c6000652-c5f0-48d7-b83b-be81e70db39b (meta, Overture)",
-   "zdroje": [
-    "Overture"
-   ],
-   "overture_kat": "home_service",
-   "jistota": 0.92,
-   "id": "b065"
-  },
-  {
    "nazev": "Krejčovství Olga Baštová",
    "kategorie": "sluzby",
    "lat": 48.915936,
@@ -1144,22 +1112,6 @@
    ],
    "osm_typ": "amenity=pharmacy",
    "id": "b081"
-  },
-  {
-   "nazev": "Naše malá farma",
-   "kategorie": "zdravi",
-   "lat": 48.91893,
-   "lon": 17.08948,
-   "adresa": "Palackého 1709",
-   "oteviraci": null,
-   "web": "http://www.nasemalafarma.cz/",
-   "zdroj_polohy": "Overture Places d37e40a1-359a-45a9-97c6-00a6bfa5b15a (meta, Overture)",
-   "zdroje": [
-    "Overture"
-   ],
-   "overture_kat": "pharmacy_and_drug_store",
-   "jistota": 0.69,
-   "id": "b082"
   },
   {
    "nazev": "Zdravotní středisko",

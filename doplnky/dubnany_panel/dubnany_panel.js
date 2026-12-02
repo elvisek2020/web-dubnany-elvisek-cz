@@ -122,7 +122,7 @@
         prijOl = document.createElement('ol'); prijOl.className = 'mhd-prij';
         mhdBox.append(prijH, prijOl); vypisPrijezdy();
         const p = document.createElement('p'); p.className = 'mhd-pozn';
-        p.textContent = 'Časy jsou příjezdy do první dubňanské zastávky (z kterékoli strany, i Jarohněvice). Klepnutím na linku se mapa ztmaví, ukáže celou trasu se zastávkami a seznam se omezí na tu linku. Klepnutím na čas se mapa přesune k zastávce. Polohy vozů jsou dopočítané z jízdních řádů IDS JMK, nejde o živé polohy.';
+        p.textContent = 'Časy jsou příjezdy do první dubňanské zastávky (z kterékoli strany, i Jarohněvice). Klepnutím na linku se mapa ztmaví, ukáže celou trasu se zastávkami a seznam se omezí na tu linku. Klepnutím na čas se ukáže jízdní řád spoje a mapa se přesune k zastávce. Polohy vozů jsou dopočítané z jízdních řádů IDS JMK, nejde o živé polohy.';
         mhdBox.append(p);
       }
 
@@ -140,7 +140,7 @@
             for (let q = 0; q < z.length; q += 2) if (M.names[z[q]].startsWith(PRED)) { k = q; break; }
             if (k <= 0) continue;                              // nejede přes Dubňany, nebo v nich začíná
             const cas = zak + t[3] + z[k + 1] - n.s;           // s od teď
-            if (cas >= -30) out.push({ t, k, cas, abs: t[3] + z[k + 1] });
+            if (cas >= -30) out.push({ t, k, cas, abs: t[3] + z[k + 1], zak });
           }
         }
         return out.sort((a, b) => a.cas - b.cas).slice(0, POCET_CASU);
@@ -153,7 +153,7 @@
         const L = prijezdy(jen);
         if (!L.length) { const li = document.createElement('li'); li.className = 'mhd-prazdne'; li.textContent = 'V nejbližších dnech žádný spoj podle jízdního řádu.'; prijOl.append(li); return; }
         const ted = praha().s;
-        for (const { t, k, cas, abs } of L) {
+        for (const { t, k, cas, abs, zak } of L) {
           const zitra = ted + cas >= 86400;
           const li = document.createElement('li'), b = document.createElement('button'), c = document.createElement('b'), l = document.createElement('span'), m = document.createElement('span');
           const [linka, typ] = M.routes[t[0]];
@@ -162,7 +162,8 @@
           const zast = M.names[t[6][k]].slice(PRED.length).trim();
           m.className = 'mhd-kde'; m.textContent = `${zast} · z ${M.names[t[6][0]].split(',')[0]} → ${M.names[t[5]].split(',')[0]}` + (cas < 3600 ? ` · ${cas < 60 ? 'teď' : `za ${Math.round(cas / 60)} min`}` : zitra ? ' · zítra' : '');
           b.append(c, l, m);
-          b.addEventListener('click', () => {                 // k zastávce
+          b.addEventListener('click', () => {                 // karta spoje s jízdním řádem a mapa k dubňanské zastávce
+            kartaSpoje(t, k, zak);
             const s = M.stops.find((q) => q[0] === t[6][k]);
             if (!s) return;
             const [ix, iy] = api.toImg(s[1], s[2], api.gz(s[1], s[2])), cam = api.getCam();
@@ -171,6 +172,49 @@
           li.append(b); prijOl.append(li);
         }
       }
+      // karta spoje (jako po klepnutí na vůz v mapě): odkud, kam, příjezd do Dubňan, trasa spoje a jeho jízdní řád
+      const DRUH = { 0: 'Tramvaj', 2: 'Vlak', 3: 'Autobus' };
+      let spoj = null;                                       // { titul, cary, zast } zobrazená trasa spoje
+      function trasaSpoje(t) {
+        const img = (x, y) => api.toImg(x, y, api.gz(x, y)), cary = [];
+        let c = [];
+        for (const q of M.shapes[t[1]]) { if (vMape(q[0], q[1])) c.push(img(q[0], q[1])); else { if (c.length > 1) cary.push(c); c = []; } }
+        if (c.length > 1) cary.push(c);
+        const zast = [];
+        for (let q = 0; q < t[6].length; q += 2) {
+          const st = M.stops.find((s) => s[0] === t[6][q]);
+          if (st && vMape(st[1], st[2])) zast.push(img(st[1], st[2]));
+        }
+        return { cary, zast };
+      }
+      function kartaSpoje(t, k, zak) {
+        const [linka, typ] = M.routes[t[0]], z = t[6], titul = `${DRUH[typ] || 'Spoj'} ${linka} → ${M.names[t[5]]}`;
+        const odStartu = praha().s - zak - t[3];               // s od výjezdu spoje (záporné = ještě nevyjel)
+        const kdy = (s) => hm(t[3] + s) + (zak + t[3] + s >= 86400 ? ' (zítra)' : '');
+        const stav = odStartu < 0 ? (odStartu > -3600 ? `vyjíždí za ${Math.max(1, Math.round(-odStartu / 60))} min` : `vyjíždí v ${kdy(0)}`)
+          : odStartu <= z[z.length - 1] ? 'právě jede' : 'už dojel';
+        api.showCard({ title: titul, text: '', rows: [['Odkud', M.names[z[0]]], ['Kam', M.names[t[5]]],
+          ['V Dubňanech', `${M.names[z[k]]} v ${kdy(z[k + 1])}`], ['Spoj', stav]] });
+        const b = document.createElement('span'); b.className = `linka linka-${typ}`; b.textContent = linka;
+        $('cardTitle').replaceChildren(`${DRUH[typ] || 'Spoj'} `, b, ` → ${M.names[t[5]]}`);
+        const ex = $('cardExtra'); ex.replaceChildren(); ex.hidden = false;
+        const bar = document.createElement('div'); bar.className = 'trip-btns';
+        const bR = document.createElement('button'); bR.type = 'button'; bR.className = 'px-btn';
+        const popis = () => { bR.textContent = spoj ? 'Skrýt trasu' : 'Zobrazit trasu'; bR.setAttribute('aria-pressed', String(!!spoj)); };
+        bR.addEventListener('click', () => { spoj = spoj ? null : { titul: $('cardTitle').textContent, ...trasaSpoje(t) }; popis(); });
+        spoj = null; popis(); bar.append(bR);
+        const h = document.createElement('div'); h.className = 'trip-h'; h.textContent = 'Jízdní řád spoje';
+        const ol = document.createElement('ol'); ol.className = 'trip-tt';
+        for (let q = 0; q < z.length; q += 2) {
+          const li = document.createElement('li'), tm = document.createElement('span'), nm = document.createElement('span');
+          li.className = q === k ? 'dalsi' : odStartu > z[q + 1] ? 'byla' : '';
+          tm.textContent = hm(t[3] + z[q + 1]); nm.textContent = M.names[z[q]]; li.append(tm, nm); ol.append(li);
+        }
+        const p = document.createElement('p'); p.className = 'trip-note';
+        p.textContent = 'Časy jsou z jízdního řádu IDS JMK (otevřená data GTFS), skutečné zpoždění mapa nezná. Zvýrazněná je první zastávka v Dubňanech.';
+        ex.append(bar, h, ol, p);
+      }
+
       function zvyrazni() { for (const b of mhdBox.querySelectorAll('.mhd-linka')) b.setAttribute('aria-pressed', String(!!vybrana && +b.dataset.r === vybrana.r)); vypisPrijezdy(); }
       function zrusit() { vybrana = null; zvyrazni(); if ($('cardTitle')?.textContent.startsWith('Linka ')) api.closeCard(); }
       function ukaz(r) {
@@ -203,20 +247,21 @@
         api.panTo((x0 + x1) / 2, (y0 + y1) / 2, cam.w / Math.max(sirka, 400));
       }
       // zavření karty linky zruší zvýraznění
-      new MutationObserver(() => { clearTimeout(hlidac); hlidac = setTimeout(() => { if (vybrana && ($('card').hidden || !$('cardTitle').textContent.startsWith('Linka '))) { vybrana = null; zvyrazni(); } }, 100); })
+      new MutationObserver(() => { clearTimeout(hlidac); hlidac = setTimeout(() => { if (vybrana && ($('card').hidden || !$('cardTitle').textContent.startsWith('Linka '))) { vybrana = null; zvyrazni(); } if (spoj && ($('card').hidden || $('cardTitle').textContent !== spoj.titul)) spoj = null; }, 100); })
         .observe($('card'), { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true, characterData: true });
 
       api.onFrame((ctx, view) => {
-        if (!vybrana) return;
+        const vyb = vybrana || spoj;
+        if (!vyb) return;
         ctx.save(); ctx.fillStyle = 'rgba(12,16,28,.45)'; ctx.fillRect(-1e4, -1e4, 3e4, 3e4); ctx.restore();   // ztmavit mapu
         ctx.save(); ctx.lineJoin = ctx.lineCap = 'round';
-        for (const c of vybrana.cary) {
+        for (const c of vyb.cary) {
           ctx.beginPath();
           c.forEach(([x, y], k) => { const [X, Y] = view.toScreen(x, y); if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); });
           ctx.strokeStyle = '#16191f'; ctx.lineWidth = 7; ctx.stroke();
-          ctx.strokeStyle = BARVA[vybrana.typ] || '#4a9be0'; ctx.lineWidth = 4; ctx.stroke();
+          ctx.strokeStyle = BARVA[vyb.typ ?? 3] || '#4a9be0'; ctx.lineWidth = 4; ctx.stroke();
         }
-        for (const [x, y] of vybrana.zast) {
+        for (const [x, y] of vyb.zast) {
           const [X, Y] = view.toScreen(x, y);
           ctx.beginPath(); ctx.arc(X, Y, 4.5, 0, 2 * Math.PI); ctx.fillStyle = '#f3efe2'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#16191f'; ctx.stroke();
         }

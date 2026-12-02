@@ -12,9 +12,23 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STYL = {'jidlo': ('🍽', '#e27a5c'), 'obchody': ('🛒', '#4a9be0'), 'sluzby': ('✂', '#9b7bd4'), 'zdravi': ('✚', '#d9534f'),
+STYL = {'jidlo': ('🍽', '#e27a5c'), 'obchody': ('🛒', '#4a9be0'), 'sluzby': ('🔧', '#9b7bd4'), 'zdravi': ('✚', '#d9534f'),
         'urady': ('🏛', '#6c7a89'), 'sport': ('⚽', '#4fae74'), 'kultura': ('🎭', '#c58b2a'), 'ubytovani': ('🛏', '#3a8f8f'),
         'vino': ('🍷', '#8e2c48'), 'firmy': ('🏭', '#7d6b55'), 'spolky': ('🤝', '#5a8f3a')}
+
+
+# ikona podle druhu provozovny (název nebo typ z OSM), jinak ikona kategorie
+IKONY = [(r'čerpací stanice|amenity=fuel', '⛽'), (r'bankomat|amenity=atm', '🏧'), (r'pošta|post_office', '✉'),
+         (r'kadeřn|salon krásy|barber|hairdresser', '✂'), (r'informační centrum', 'ℹ'), (r'pivovar|brewery', '🍺'),
+         (r'lékárn|pharmacy', '💊'), (r'mateřsk|základní škola|umělecká škola|kindergarten|amenity=school', '🏫'),
+         (r'knihovn|library', '📚'), (r'hasič|fire_station', '🚒'), (r'policie|amenity=police', '🚓'),
+         (r'koupališt|bazén|swimming', '🏊')]
+
+
+def ikona(b):
+    if b.get('kategorie') in ('jidlo', 'obchody'): return None   # restaurace Na Koupališti není koupaliště
+    t = f"{b.get('nazev', '')} {b.get('osm_typ') or ''}".lower()
+    return next((i for vzor, i in IKONY if re.search(vzor, t)), None)
 
 
 def main(druhy):
@@ -29,7 +43,7 @@ def main(druhy):
         if stav != 'mapa': continue
         web = b.get('web') if re.match(r'https?://', b.get('web') or '') and 'smsticket' not in (b.get('web') or '') else None
         q = {'id': b['id'], 'n': x.get('nazev') or b['nazev'], 'k': b['kategorie'], 'lat': b['lat'], 'lon': b['lon']}
-        for k, v in (('a', b.get('adresa')), ('w', web), ('o', b.get('oteviraci')), ('p', b.get('pribeh'))):
+        for k, v in (('a', b.get('adresa')), ('w', web), ('o', b.get('oteviraci')), ('p', b.get('pribeh')), ('i', ikona(b))):
             if v: q[k] = v
         body.append(q)
     for x in r.get('nove', []):

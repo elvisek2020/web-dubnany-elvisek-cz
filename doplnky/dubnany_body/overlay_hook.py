@@ -11,7 +11,7 @@ URL = re.compile(r'https?://', re.I)
 
 
 def body(raw: list[Any], kat: dict, project_xy) -> list[dict[str, Any]]:
-    """[{id, n, k, lat, lon, a?, w?, o?, p?}] -> [{…, xy}]; vynechá neúplné, neznámý druh a odkaz jiný než http(s)"""
+    """[{id, n, k, lat, lon, a?, w?, o?, p?, i?}] -> [{…, xy}]; vynechá neúplné, neznámý druh a odkaz jiný než http(s)"""
     out = []
     for b in raw:
         if not isinstance(b, dict) or not b.get('n') or b.get('k') not in kat or 'lat' not in b or 'lon' not in b:
@@ -21,6 +21,7 @@ def body(raw: list[Any], kat: dict, project_xy) -> list[dict[str, Any]]:
              'lat': round(float(b['lat']), 6), 'lon': round(float(b['lon']), 6)}
         for k in ('a', 'o', 'p'):
             if b.get(k): q[k] = str(b[k])
+        if b.get('i') and len(str(b['i'])) <= 4: q['i'] = str(b['i'])    # vlastní ikona bodu (jinak ikona druhu)
         if b.get('w') and URL.match(str(b['w'])): q['w'] = str(b['w'])
         out.append(q)
     return out

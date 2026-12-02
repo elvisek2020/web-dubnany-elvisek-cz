@@ -36,3 +36,5 @@
 .mhd-linka, .mhd-l { font-family: inherit; font-weight: 700; letter-spacing: .02em; }
 .mhd-linka { font-size: 1rem; }
 .mhd-l { font-size: .82rem; }
+/* číslo linky v kartě spoje (i po klepnutí na vůz v mapě) stejně čitelným písmem */
+.card .linka { font-family: system-ui, sans-serif; font-weight: 700; }
