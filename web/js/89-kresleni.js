@@ -43,8 +43,11 @@
     for (const [b, c, lw] of [[state.hover, 'rgba(242,198,109,.9)', 1.5], [state.sel, '#f2c66d', 2.5]]) {
       if (!b) continue;
       ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.beginPath();
-      b.hull.forEach(([x, y], i) => (i ? ctx.lineTo(ox + x * sx, oy + y * sx) : ctx.moveTo(ox + x * sx, oy + y * sx)));
-      ctx.closePath(); ctx.stroke();
+      for (const d of dilyBudovy(b)) {
+        d.hull.forEach(([x, y], i) => (i ? ctx.lineTo(ox + x * sx, oy + y * sx) : ctx.moveTo(ox + x * sx, oy + y * sx)));
+        ctx.closePath();
+      }
+      ctx.stroke();
     }
     // označník zastávky MHD: sloupek s tabulí (bílá s modrým okrajem a autobusem) v místě stanoviště, zblízka; za domem se nekreslí
     if (MHD.stopPts && sx > 0.3 && $('l-traffic').checked) {

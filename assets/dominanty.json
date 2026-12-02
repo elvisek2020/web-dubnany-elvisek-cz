@@ -340,5 +340,56 @@
     }
    ]
   }
+ },
+ {
+  "name": "Sportcentrum Želva – hala",
+  "lat": 48.910972,
+  "lon": 17.098568,
+  "text": "sportovní hala s valenou (půlválcovou) střechou nad hlavní halou, plochá přístavba na východě (ortofoto ČÚZK, fotka uživatele 2. 12. 2026); výška zdí odhad, vrchol oblouku podle DMP (14,2 m)",
+  "spec": {
+   "r": "flat",
+   "h": 10,
+   "wc": [
+    236,
+    236,
+    232
+   ],
+   "rc": [
+    206,
+    208,
+    210
+   ],
+   "deco": [
+    {
+     "k": "barrel",
+     "rel": [
+      [
+       0.0,
+       0.53,
+       0.73,
+       0.53
+      ]
+     ],
+     "w": 34,
+     "h": 4.2,
+     "c": [
+      222,
+      224,
+      226
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "Hlediště Přírodního areálu",
+  "lat": 48.9112928,
+  "lon": 17.0974448,
+  "text": "hlediště amfiteátru: 18 řad lavic na betonových stupních kopírujících svah (obrys a počet řad z ortofota ČÚZK 2. 12. 2026, fotka uživatele), výšky stupňů odhad",
+  "spec": {
+   "only": 1,
+   "lm": "hlediste",
+   "h": 1
+  }
  }
 ]

@@ -102,6 +102,11 @@
     // karta místa jako u budov: { title, text, rows: [[popis, hodnota]], lat, lon, link, linkText, target, stack }
     showCard(o = {}) { showCard({ rows: [], ...o, lon: o.lon, lat: o.lat }); },
     toast: (t) => railToast(t),
+    // karta místa z mista.json podle názvu (stejná jako po klepnutí na špendlík); vrátí false, když místo není
+    showPlace(name) {
+      const p = OV.places.find((q) => q.name === name); if (!p) return false;
+      showCard({ title: p.name, text: p.text, foto: p.foto, lon: p.lon, lat: p.lat, k: p.k, rows: [] }); return true;
+    },
   };
   if (OV.doplnky && Object.keys(OV.doplnky).length) {
     const loadedStyles = new Set(), loadedScripts = new Map();

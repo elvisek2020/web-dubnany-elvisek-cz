@@ -25,12 +25,11 @@
     }
     const geo = Number.isFinite(lon) && Number.isFinite(lat);   // soused nebo místo bez souřadnic: bez odkazů na Mapy.cz a bez hlášení
     if (geo) {
+      // jeden odkaz: letecký snímek Mapy.cz se špendlíkem na místě
       const a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener';
-      a.href = `https://mapy.cz/zakladni?x=${lon.toFixed(6)}&y=${lat.toFixed(6)}&z=19&source=coor&id=${lon.toFixed(6)}%2C${lat.toFixed(6)}`;
+      a.href = `https://mapy.cz/letecka?x=${lon.toFixed(6)}&y=${lat.toFixed(6)}&z=19&source=coor&id=${lon.toFixed(6)}%2C${lat.toFixed(6)}`;
       a.textContent = 'Ukázat ve skutečnosti (Mapy.cz)';
-      const s = document.createElement('a'); s.target = '_blank'; s.rel = 'noopener';
-      s.href = `https://mapy.cz/letecka?x=${lon.toFixed(6)}&y=${lat.toFixed(6)}&z=19`; s.textContent = 'Letecký snímek';
-      links.append(a, s);
+      links.append(a);
     }
     $('card').style.transform = '';
     $('card').hidden = false;
@@ -97,8 +96,12 @@
     let pl = null, bd = 200;
     for (const p of OV.places) { if (!shown(p.k) || !placeOn(p) || document.body.classList.contains('plugins-hide-pins')) continue; const d = Math.hypot(ix - p.xy[0], iy - p.xy[1]); if (d < bd) { pl = p; bd = d; } }
     if (pl) { showCard({ title: pl.name, text: pl.text, foto: pl.foto, lon: pl.lon, lat: pl.lat, k: pl.k, rows: [] }); return; }
-    showCard({ title: 'Vybrané místo', rows: [], lon, lat });
+    // prázdné místo: karta se souřadnicemi jen se zapnutou vrstvou „Karta vybraného místa“, jinak klik kartu zavře
+    if ($('l-pick').checked) showCard({ title: 'Vybrané místo', rows: [], lon, lat }); else closeCard();
   }
+  // volba se pamatuje v prohlížeči
+  try { if (localStorage.getItem('izo-pick') === '1') $('l-pick').checked = true; } catch {}   // výchozí stav: vypnuto
+  $('l-pick').addEventListener('change', (e) => { try { localStorage.setItem('izo-pick', e.target.checked ? '1' : '0'); } catch {} });
   const closeCard = () => { $('card').hidden = true; state.sel = null; state.selStop = null; if (typeof MHD !== 'undefined') { MHD.card = null; MHD.route = null; } };
   $('cardClose').addEventListener('click', closeCard);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('card').hidden && !document.querySelector('dialog[open]') && !e.target.matches('input, textarea')) closeCard(); });

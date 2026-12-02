@@ -1,6 +1,23 @@
 // Vlastní 3D modely Dubňan (dominanty.json "spec": {"lm": "…"}). Načítá je render.html, obecný kód zůstává čistý.
 
 export const landmarks = {
+  // Hlediště Přírodního areálu: 18 řad lavic na nízkých betonových stupních, které kopírují svah (k severu klesá asi o 2,5 m).
+  // Rohy hlediště z ortofota ČÚZK v metrech od středu (A, B jižní okraj, D, C severní okraj).
+  hlediste(b, { X, frameAt, pushBox }) {
+    const cx = b.p.reduce((s, q) => s + q[0], 0) / b.p.length, cy = b.p.reduce((s, q) => s + q[1], 0) / b.p.length, g = b.g;
+    const A = [-8.69, -15.78], B = [10.77, -14.02], C = [10.19, 16.06], D = [-12.27, 13.74], N = 18, SPAD = 2.5;
+    const beton = [0.66, 0.65, 0.62], lavice = [0.84, 0.77, 0.66], aw = [0, 1, 1, 0];
+    const lerp = (P, Q, t) => [P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t];
+    const hl = Math.hypot(D[0] - A[0], D[1] - A[1]) / N;
+    for (let i = 0; i < N; i++) {
+      const tm = (i + 0.5) / N, L = lerp(A, D, tm), R = lerp(B, C, tm);
+      const ang = Math.atan2(R[1] - L[1], R[0] - L[0]), len = Math.hypot(R[0] - L[0], R[1] - L[1]);
+      const z = g + (0.5 - tm) * SPAD, f = frameAt(cx + L[0], cy + L[1], z, ang);
+      pushBox(X, f, 0, len, -hl / 2, hl / 2, -0.8, 0.4, beton, aw);                       // stupeň
+      pushBox(X, f, 0.4, len - 0.4, hl / 2 - 0.75, hl / 2 - 0.2, 0.4, 0.5, lavice, aw);   // dřevěná lavice
+    }
+    return true;
+  },
   // Tobogán na koupališti: ocelová věž s plošinou, spirálový tobogán a rovná skluzavka (tvar ilustrační,
   // poloha z ortofota ČÚZK a dronových fotek uživatele)
   tobogan(b, { X, frameAt, pushBox }) {

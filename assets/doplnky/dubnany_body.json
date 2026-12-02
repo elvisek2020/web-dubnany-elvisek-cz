@@ -6,6 +6,11 @@
    "nazev": "Jídlo a pití",
    "ikona": "🍽",
    "barva": "#e27a5c"
+  },
+  "obchody": {
+   "nazev": "Obchody",
+   "ikona": "🛒",
+   "barva": "#4a9be0"
   }
  },
  "body": [
@@ -17,19 +22,11 @@
    "lon": 17.098497
   },
   {
-   "id": "b002",
-   "n": "Hospoda Na Kradlově",
-   "k": "jidlo",
-   "lat": 48.911444,
-   "lon": 17.103987
-  },
-  {
    "id": "b003",
    "n": "Hospoda Pod Lipů",
    "k": "jidlo",
    "lat": 48.919742,
    "lon": 17.101023,
-   "w": "http://sipkydubnany.cz/",
    "o": "Mo-Th 09:00-24:00, Fr,Sa 09:00-02:00, Su 10:00-24:00"
   },
   {
@@ -41,46 +38,12 @@
    "a": "Nádražní 461/71"
   },
   {
-   "id": "b005",
-   "n": "Kafé Kalupinka",
-   "k": "jidlo",
-   "lat": 48.916576,
-   "lon": 17.099129,
-   "a": "Hodonínská 313/74",
-   "w": "https://kafekalupinka.cz/"
-  },
-  {
    "id": "b006",
    "n": "Kebab House Dubňany",
    "k": "jidlo",
    "lat": 48.916789,
    "lon": 17.092437,
    "a": "Hornická 1020"
-  },
-  {
-   "id": "b007",
-   "n": "Pavučinky",
-   "k": "jidlo",
-   "lat": 48.920352,
-   "lon": 17.100281,
-   "a": "Malá strana"
-  },
-  {
-   "id": "b008",
-   "n": "Pizza Markýz",
-   "k": "jidlo",
-   "lat": 48.915759,
-   "lon": 17.090477,
-   "w": "https://www.jidlomarkyz.cz/",
-   "o": "Mo-Th 14:30-22:00; Fr 14:30-24:00; Sa 10:00-24:00; Su 10:00-22:00"
-  },
-  {
-   "id": "b009",
-   "n": "Restaurace Kradlov",
-   "k": "jidlo",
-   "lat": 48.911266,
-   "lon": 17.104054,
-   "o": "Mo-Th 14:00-22:00, Fr 14:00-24:00, Sa 10:00-24:00, Su 10:00-22:00"
   },
   {
    "id": "b010",
@@ -96,14 +59,6 @@
    "k": "jidlo",
    "lat": 48.917041,
    "lon": 17.095883
-  },
-  {
-   "id": "b012",
-   "n": "U CHytilů",
-   "k": "jidlo",
-   "lat": 48.918469,
-   "lon": 17.083621,
-   "w": "https://www.restauraceuchytilu.cz/"
   },
   {
    "id": "b013",
@@ -132,19 +87,211 @@
    "w": "http://www.dubnany.nolimit.cz"
   },
   {
-   "id": "b016",
-   "n": "U koupalište",
-   "k": "jidlo",
-   "lat": 48.915237,
-   "lon": 17.095756
-  },
-  {
    "id": "b017",
    "n": "Zmrzlina v DUBŇANECH",
    "k": "jidlo",
    "lat": 48.917206,
    "lon": 17.098777,
    "a": "Hodonínská 1464"
+  },
+  {
+   "id": "b021",
+   "n": "Coop",
+   "k": "obchody",
+   "lat": 48.91724,
+   "lon": 17.092468,
+   "w": "https://www.jednota-hodonin.cz/prodejny/107",
+   "o": "Mo-Fr 06:30-17:30; Sa 06:30-11:00; PH off"
+  },
+  {
+   "id": "b022",
+   "n": "Drogerie a Parfumerie Janasová",
+   "k": "obchody",
+   "lat": 48.916822,
+   "lon": 17.09214,
+   "a": "Hornická 1021"
+  },
+  {
+   "id": "b023",
+   "n": "Drogerie Květinářství",
+   "k": "obchody",
+   "lat": 48.91673,
+   "lon": 17.092235
+  },
+  {
+   "id": "b024",
+   "n": "Elektro Kubeš",
+   "k": "obchody",
+   "lat": 48.91833,
+   "lon": 17.099325,
+   "a": "Hodonínská 99",
+   "w": "http://elektrokubes.cz/",
+   "o": "Mo-Fr 09:00-17:00, Sa 09:00-12:00"
+  },
+  {
+   "id": "b025",
+   "n": "Enapo",
+   "k": "obchody",
+   "lat": 48.918318,
+   "lon": 17.084154,
+   "a": "Na Pískách 1236"
+  },
+  {
+   "id": "b026",
+   "n": "Farmářské a dárkové produkty Dubňany",
+   "k": "obchody",
+   "lat": 48.91905,
+   "lon": 17.09965,
+   "a": "Hodonínská 103",
+   "w": "https://www.vinarskydum.cz/darky-pochutiny-nejen-pro-vinare/"
+  },
+  {
+   "id": "b027",
+   "n": "Harca s.r.o.",
+   "k": "obchody",
+   "lat": 48.923656,
+   "lon": 17.073743,
+   "a": "Jarohněvice 431",
+   "w": "https://www.stavebninyharca.cz/"
+  },
+  {
+   "id": "b028",
+   "n": "Hodinářství Šustek",
+   "k": "obchody",
+   "lat": 48.916696,
+   "lon": 17.099509,
+   "a": "U Zdravotního střediska 1649"
+  },
+  {
+   "id": "b029",
+   "n": "Insport",
+   "k": "obchody",
+   "lat": 48.920127,
+   "lon": 17.099922,
+   "a": "Hodonínská 107"
+  },
+  {
+   "id": "b031",
+   "n": "Kratochvíla - Kuchyně",
+   "k": "obchody",
+   "lat": 48.920874,
+   "lon": 17.080683,
+   "a": "Na Dílech 1259",
+   "w": "https://www.kratochvila.cz/"
+  },
+  {
+   "id": "b032",
+   "n": "Květinářství U VÁHY",
+   "k": "obchody",
+   "lat": 48.916715,
+   "lon": 17.099477,
+   "a": "U Zdravotního střediska"
+  },
+  {
+   "id": "b033",
+   "n": "Květiny u kopretin",
+   "k": "obchody",
+   "lat": 48.922405,
+   "lon": 17.10866,
+   "a": "Komenského",
+   "w": "http://kvetiny-u-kopretin.webnode.cz/"
+  },
+  {
+   "id": "b035",
+   "n": "Maso uzeniny Krásno",
+   "k": "obchody",
+   "lat": 48.917443,
+   "lon": 17.098888
+  },
+  {
+   "id": "b036",
+   "n": "Maxiva",
+   "k": "obchody",
+   "lat": 48.921072,
+   "lon": 17.075063,
+   "a": "Nádražní 1701",
+   "w": "https://eshop.maxiva.cz/"
+  },
+  {
+   "id": "b037",
+   "n": "Potraviny – MINI MARKET",
+   "k": "obchody",
+   "lat": 48.918361,
+   "lon": 17.097483,
+   "a": "Hornická 1181"
+  },
+  {
+   "id": "b039",
+   "n": "Moravská keramika",
+   "k": "obchody",
+   "lat": 48.923312,
+   "lon": 17.110034,
+   "a": "Hřbitovní 8/412",
+   "w": "http://moravskakeramika.cz/"
+  },
+  {
+   "id": "b040",
+   "n": "NGTFISH.cz",
+   "k": "obchody",
+   "lat": 48.918893,
+   "lon": 17.088316,
+   "a": "Palackého 1552",
+   "w": "http://www.ngtfish.cz/"
+  },
+  {
+   "id": "b041",
+   "n": "Vinařské potřeby",
+   "k": "obchody",
+   "lat": 48.919048,
+   "lon": 17.099663
+  },
+  {
+   "id": "b042",
+   "n": "Okna Macek",
+   "k": "obchody",
+   "lat": 48.919996,
+   "lon": 17.100834,
+   "a": "Hodonínská 1624",
+   "w": "http://www.oknamacek.cz"
+  },
+  {
+   "id": "b043",
+   "n": "Pekárna Ratíškovice",
+   "k": "obchody",
+   "lat": 48.916856,
+   "lon": 17.098085
+  },
+  {
+   "id": "b044",
+   "n": "Pekařství Grufík",
+   "k": "obchody",
+   "lat": 48.917392,
+   "lon": 17.098847
+  },
+  {
+   "id": "b048",
+   "n": "Pramen",
+   "k": "obchody",
+   "lat": 48.916565,
+   "lon": 17.099059,
+   "o": "Mo-Fr 06:30-18:00; Sa 06:30-11:30"
+  },
+  {
+   "id": "b049",
+   "n": "Prodejna Jindra",
+   "k": "obchody",
+   "lat": 48.923676,
+   "lon": 17.073767,
+   "a": "Jarohněvice 1410"
+  },
+  {
+   "id": "b111",
+   "n": "U Pavučinek",
+   "k": "jidlo",
+   "lat": 48.920671,
+   "lon": 17.102306,
+   "a": "Malá strana 121",
+   "w": "https://www.upavucinek.cz/"
   }
  ]
 }

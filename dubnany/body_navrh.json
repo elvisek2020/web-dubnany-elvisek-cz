@@ -30,28 +30,12 @@
    "id": "b001"
   },
   {
-   "nazev": "Hospoda Na Kradlově",
-   "kategorie": "jidlo",
-   "lat": 48.911444,
-   "lon": 17.103987,
-   "adresa": null,
-   "oteviraci": null,
-   "web": null,
-   "zdroj_polohy": "Overture Places a53f1757-4f2d-41a2-a54b-ab08211fa158 (meta, Overture)",
-   "zdroje": [
-    "Overture"
-   ],
-   "overture_kat": "bar",
-   "jistota": 0.77,
-   "id": "b002"
-  },
-  {
    "nazev": "Hospoda Pod Lipů",
    "kategorie": "jidlo",
    "lat": 48.919742,
    "lon": 17.101023,
    "adresa": null,
-   "web": "http://sipkydubnany.cz/",
+   "web": null,
    "oteviraci": "Mo-Th 09:00-24:00, Fr,Sa 09:00-02:00, Su 10:00-24:00",
    "zdroj_polohy": "OSM node 2043078416",
    "zdroje": [
@@ -78,22 +62,6 @@
    "id": "b004"
   },
   {
-   "nazev": "Kafé Kalupinka",
-   "kategorie": "jidlo",
-   "lat": 48.916576,
-   "lon": 17.099129,
-   "adresa": "Hodonínská 313/74",
-   "oteviraci": null,
-   "web": "https://kafekalupinka.cz/",
-   "zdroj_polohy": "Overture Places 06699325-e8e3-4dd2-89c7-80f0a24799e7 (meta, Overture)",
-   "zdroje": [
-    "Overture"
-   ],
-   "overture_kat": "coffee_shop",
-   "jistota": 0.95,
-   "id": "b005"
-  },
-  {
    "nazev": "Kebab House Dubňany",
    "kategorie": "jidlo",
    "lat": 48.916789,
@@ -108,52 +76,6 @@
    "overture_kat": "fast_food_restaurant",
    "jistota": 0.72,
    "id": "b006"
-  },
-  {
-   "nazev": "Pavučinky",
-   "kategorie": "jidlo",
-   "lat": 48.920352,
-   "lon": 17.100281,
-   "adresa": "Malá strana",
-   "oteviraci": null,
-   "web": null,
-   "zdroj_polohy": "Overture Places 148370b8-5f77-4616-b67d-0f12d0715bf8 (meta, Overture)",
-   "zdroje": [
-    "Overture"
-   ],
-   "overture_kat": "bar",
-   "jistota": 0.8,
-   "id": "b007"
-  },
-  {
-   "nazev": "Pizza Markýz",
-   "kategorie": "jidlo",
-   "lat": 48.915759,
-   "lon": 17.090477,
-   "adresa": null,
-   "web": "https://www.jidlomarkyz.cz/",
-   "oteviraci": "Mo-Th 14:30-22:00; Fr 14:30-24:00; Sa 10:00-24:00; Su 10:00-22:00",
-   "zdroj_polohy": "OSM node 13970694747",
-   "zdroje": [
-    "OSM"
-   ],
-   "osm_typ": "amenity=restaurant",
-   "id": "b008"
-  },
-  {
-   "nazev": "Restaurace Kradlov",
-   "kategorie": "jidlo",
-   "lat": 48.911266,
-   "lon": 17.104054,
-   "adresa": null,
-   "web": null,
-   "oteviraci": "Mo-Th 14:00-22:00, Fr 14:00-24:00, Sa 10:00-24:00, Su 10:00-22:00",
-   "zdroj_polohy": "OSM node 13970694740",
-   "zdroje": [
-    "OSM"
-   ],
-   "osm_typ": "amenity=restaurant",
-   "id": "b009"
   },
   {
    "nazev": "Restaurace Na Koupališti",
@@ -186,22 +108,6 @@
    ],
    "osm_typ": "amenity=restaurant",
    "id": "b011"
-  },
-  {
-   "nazev": "U CHytilů",
-   "kategorie": "jidlo",
-   "lat": 48.918469,
-   "lon": 17.083621,
-   "adresa": null,
-   "web": "https://www.restauraceuchytilu.cz/",
-   "oteviraci": null,
-   "zdroj_polohy": "OSM node 13970694741",
-   "zdroje": [
-    "OSM",
-    "Overture"
-   ],
-   "osm_typ": "amenity=restaurant",
-   "id": "b012"
   },
   {
    "nazev": "U Horáků",
@@ -251,21 +157,6 @@
    ],
    "osm_typ": "amenity=restaurant",
    "id": "b015"
-  },
-  {
-   "nazev": "U koupalište",
-   "kategorie": "jidlo",
-   "lat": 48.915237,
-   "lon": 17.095756,
-   "adresa": null,
-   "web": null,
-   "oteviraci": null,
-   "zdroj_polohy": "OSM node 3485921311",
-   "zdroje": [
-    "OSM"
-   ],
-   "osm_typ": "amenity=restaurant",
-   "id": "b016"
   },
   {
    "nazev": "Zmrzlina v DUBŇANECH",
@@ -585,7 +476,7 @@
    "id": "b036"
   },
   {
-   "nazev": "MiniMarket",
+   "nazev": "Potraviny – MINI MARKET",
    "kategorie": "obchody",
    "lat": 48.918361,
    "lon": 17.097483,
@@ -739,22 +630,6 @@
    "jistota": 0.8,
    "mimo": true,
    "id": "b046"
-  },
-  {
-   "nazev": "Potraviny - MINI MARKET",
-   "kategorie": "obchody",
-   "lat": 48.918331,
-   "lon": 17.097563,
-   "adresa": "Hornická 1181",
-   "oteviraci": null,
-   "web": null,
-   "zdroj_polohy": "Overture Places d43b3e99-9303-44eb-8eae-662e9bf90ed0 (AllThePlaces, Overture)",
-   "zdroje": [
-    "Overture"
-   ],
-   "overture_kat": "convenience_store",
-   "jistota": 0.8,
-   "id": "b047"
   },
   {
    "nazev": "pramen",
@@ -1727,13 +1602,13 @@
    "id": "b110"
   },
   {
-   "nazev": "Hostinec U Pavučinek",
-   "kategorie": "ubytovani",
-   "lat": 48.920603,
-   "lon": 17.10242,
-   "adresa": "Malá strana 121/13",
+   "nazev": "U Pavučinek",
+   "kategorie": "jidlo",
+   "lat": 48.920671,
+   "lon": 17.102306,
+   "adresa": "Malá strana 121",
    "oteviraci": null,
-   "web": "http://www.upavucinek.cz/",
+   "web": "https://www.upavucinek.cz/",
    "zdroj_polohy": "Overture Places 3679caf5-4b04-4650-b8df-1c8c63da6868 (meta, Overture)",
    "zdroje": [
     "Overture"

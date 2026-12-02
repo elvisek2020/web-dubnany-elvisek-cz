@@ -144,12 +144,17 @@ ONE_BUILDING = set(MESTO.get('jedna_budova', []))      # dominanty se zónami st
 
 
 def merge_parts(bs):
-    """díly jedné budovy -> jeden záznam s obalem půdorysu (největší díl dá název a ostatní údaje)"""
+    """díly jedné budovy -> jeden záznam s obalem půdorysu (největší díl dá název a ostatní údaje).
+    Díly se stejným názvem z různých budov v datech (název z upresneni.json "b") zůstanou zvlášť kvůli tvaru obrysu,
+    ale dostanou společné "g": prohlížeč je zvýrazní a vybere dohromady."""
     out, parts = [], {}
     for b in bs:
         if b['name'] in ONE_BUILDING: parts.setdefault(b['oid'], []).append(b)
         else: out.append(b)
-    for ps in parts.values():
+    for ps in [ps for ps in parts.values()]:
+        if len({b['oid'] for b in bs if b['name'] == ps[0]['name']}) > 1:
+            out += [{**b, 'g': b['name']} for b in ps]
+            continue
         hull = MultiPoint([q for b in ps for q in b['ring']]).convex_hull
         out.append({**max(ps, key=lambda b: shapely.geometry.Polygon(b['ring']).area), 'ring': [list(q) for q in hull.exterior.coords[:-1]],
                     'addr': sorted({a for b in ps for a in b['addr']}), 'base': min(b['base'] for b in ps), 'top': max(b['top'] for b in ps), 'merged': True})
@@ -242,7 +247,7 @@ for chunk in chunks:
         buildings.append({k: v for k, v in {
             'pl': pl,
             'id': f"{K}:{b['id']}", 'oid': b.get('oid'), 'hull': [[round(x), round(y)] for x, y in list(hull.exterior.coords)[:-1]], 'd': d, 'dm': dm, 'fb': fb,
-            'name': name, 'text': text, 'cls': b['cls'], 'floors': b['floors'], 'h': None if church else b['h'], 'roof': b['roof'], 'addr': b['addr'],
+            'g': b.get('g'), 'name': name, 'text': text, 'cls': b['cls'], 'floors': b['floors'], 'h': None if church else b['h'], 'roof': b['roof'], 'addr': b['addr'],
             'lon': b['lon'], 'lat': b['lat'], 'k': K,
         }.items() if v not in (None, [], '')})
 

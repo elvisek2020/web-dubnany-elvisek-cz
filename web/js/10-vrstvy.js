@@ -147,7 +147,10 @@
       viewer.addOverlay({ element: el, location: new OpenSeadragon.Point(n.xy[0] / W, n.xy[1] / W), placement: OpenSeadragon.Placement.CENTER, checkResize: false });
     }
     for (const p of OV.places) {
-      const el = document.createElement('div'); el.className = 'pin'; el.textContent = p.name; p.el = el;
+      const el = document.createElement('div'); el.className = 'pin place'; el.textContent = p.name; p.el = el;
+      // klik přímo na štítek špendlíku otevře kartu místa (jinak by klik propadl na budovu pod štítkem)
+      el.addEventListener('pointerdown', (e) => e.stopPropagation());
+      el.addEventListener('click', (e) => { e.stopPropagation(); showCard({ title: p.name, text: p.text, foto: p.foto, lon: p.lon, lat: p.lat, k: p.k, rows: [] }); });
       viewer.addOverlay({ element: el, location: new OpenSeadragon.Point(p.xy[0] / W, p.xy[1] / W), placement: OpenSeadragon.Placement.CENTER, checkResize: false });
     }
     for (const n of OV.neighbors || []) {

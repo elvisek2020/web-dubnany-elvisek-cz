@@ -39,9 +39,31 @@
         posledni = [];
         if (!boxy.some((c) => c.checked)) { if (nad) { nad = null; api.setCursor(''); } return; }
         const velke = view.sx > 0.18, r = velke ? 9 : 4;
+        // značky blízko sebe (víc podniků v jednom domě) se rozestoupí do kruhu kolem společného místa, ať jde kliknout na každou
+        const vid = [];
         for (const b of B) {
           if (!zap[b.k] || !view.vis(b.xy[0], b.xy[1], 20)) continue;
-          const [x, y] = view.toScreen(b.xy[0], b.xy[1]), X = Math.round(x), Y = Math.round(y) - (velke ? 12 : 0);
+          const [x, y] = view.toScreen(b.xy[0], b.xy[1]);
+          vid.push({ b, x: Math.round(x), y: Math.round(y) - (velke ? 12 : 0) });
+        }
+        const D = 2 * r + 14, shluky = [];
+        for (const v of vid) {
+          const s = shluky.find((q) => Math.hypot(q.x - v.x, q.y - v.y) < D);
+          if (s) { s.cl.push(v); s.x = s.cl.reduce((a, q) => a + q.x, 0) / s.cl.length; s.y = s.cl.reduce((a, q) => a + q.y, 0) / s.cl.length; }
+          else shluky.push({ x: v.x, y: v.y, cl: [v] });
+        }
+        for (const s of shluky) {
+          const n = s.cl.length; if (n < 2) { s.cl[0].X = s.cl[0].x; s.cl[0].Y = s.cl[0].y; continue; }
+          const R = Math.max(D * 0.75, D / (2 * Math.sin(Math.PI / n)));
+          s.cl.sort((a, b) => (a.b.id < b.b.id ? -1 : 1)).forEach((v, i) => {
+            const a = -Math.PI / 2 + 2 * Math.PI * i / n;
+            v.X = Math.round(s.x + R * Math.cos(a)); v.Y = Math.round(s.y + R * Math.sin(a));
+          });
+          ctx.strokeStyle = 'rgba(22,25,31,.7)'; ctx.lineWidth = 1.5;
+          for (const v of s.cl) { ctx.beginPath(); ctx.moveTo(Math.round(s.x), Math.round(s.y)); ctx.lineTo(v.X, v.Y); ctx.stroke(); }
+          ctx.beginPath(); ctx.arc(Math.round(s.x), Math.round(s.y), 2.5, 0, 2 * Math.PI); ctx.fillStyle = '#16191f'; ctx.fill();
+        }
+        for (const { b, X, Y } of vid) {
           posledni.push([X, Y, b]);
           if (velke) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(X - 1, Y + r - 1, 2, 12 - r + 2); }
           ctx.beginPath(); ctx.arc(X, Y, r + 1.5, 0, 2 * Math.PI); ctx.fillStyle = '#16191f'; ctx.fill();

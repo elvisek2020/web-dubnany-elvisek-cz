@@ -1,6 +1,9 @@
   // ---------- budovy: index pro klikání ----------
   const CELL = 256, grid = new Map();
+  const GRP = new Map();      // díly jedné budovy (overlay.py "g"): zvýrazní a vyberou se dohromady
+  const dilyBudovy = (b) => (b.g && GRP.get(b.g)) || [b];
   const addBuildings = (list) => list.forEach((b) => {
+    if (b.g) { if (!GRP.has(b.g)) GRP.set(b.g, []); GRP.get(b.g).push(b); }
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (const [x, y] of b.hull) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
     b.bb = [x0, y0, x1, y1];

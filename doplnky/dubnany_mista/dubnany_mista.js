@@ -1,5 +1,5 @@
 // Místa a příběhy z dálky: izomapa skrývá špendlíky s názvy při oddálení (třída .far, sx < 0,3), aby se nepřekrývaly.
-// Tady se místo nich kreslí malé značky; najetí myší ukáže název, klik přiblíží mapu k místu, kde už jsou špendlíky a karta.
+// Tady se místo nich kreslí malé značky; najetí myší ukáže název, klik otevře kartu místa a posune k němu mapu.
 (() => {
   const ID = 'dubnany_mista';
   const Izomapa = window.Izomapa;
@@ -7,7 +7,7 @@
 
   const DALKA = 0.3;          // stejná hranice jako .far v jádru (89-kresleni.js)
   const PRIBLIZENI_KM = 0.7;  // šířka pohledu po kliknutí na značku
-  const ZASAH = 14;           // poloměr zásahu značky v px obrazovky
+  const ZASAH = 20;           // poloměr zásahu značky v px obrazovky (malá značka, ať se netrefuje na pixel)
 
   Izomapa.registerPlugin(ID, {
     onInit(api) {
@@ -67,6 +67,8 @@
         if (!daleko) return false;
         const m = nejblizsi(evt.screenX, evt.screenY);
         if (!m) return false;
+        // karta místa hned (dřív jen přiblížení, které při pohledu kolem 0,7 km nebylo skoro vidět); mapa se k místu jen posune
+        if (api.showPlace && api.showPlace(m.n)) { api.panTo(m.xy[0], m.xy[1]); return true; }
         const cam = api.getCam();
         api.panTo(m.xy[0], m.xy[1], cam.w * cam.mpp / (PRIBLIZENI_KM * 1000));
         return true;
