@@ -3,6 +3,7 @@
   "name": "Záložky panelu",
   "version": "1.0.0",
   "description": "Panel pod hledáním rozdělený na záložky Vzhled, Vrstvy, Objevuj a MHD. Záložka MHD ukáže, kolik spojů teď jede, a linky; klepnutí na linku zvýrazní její trasu a zastávky v mapě.",
+  "hook": "overlay_hook.py",
   "scripts": ["dubnany_panel.js"],
   "styles": ["dubnany_panel.css"]
 }

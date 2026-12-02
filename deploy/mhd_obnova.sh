@@ -107,6 +107,7 @@ EOF
 
   deploy/prace_odkazy.sh > /dev/null
   PYTHONUTF8=1 "$PY" mhd.py --stahnout || die "mhd.py selhal (viz $LOG)"
+  PYTHONUTF8=1 "$PY" dubnany/mhd_filtr.py || die "dubnany/mhd_filtr.py selhal (viz $LOG)"   # jen linky přes Dubňany
 
   # kontrola: platný JSON s linkami a spoji; jízdní řád má platit aspoň týden dopředu
   local rc=0

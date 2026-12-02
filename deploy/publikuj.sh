@@ -78,6 +78,8 @@ if [ "$REZIM" = "placeholder" ]; then
   find "$SRC" -name .DS_Store -delete
 else
   SRC=site
+  # MHD jen s linkami přes Dubňany (postav.sh pouští mhd.py, který bere všechny linky přes mapu); opakované spuštění nic nemění
+  [ -f site/mhd.json ] && { PYTHONUTF8=1 .venv/bin/python dubnany/mhd_filtr.py || die "dubnany/mhd_filtr.py selhal"; }
   echo "› kontrola buildu (site/)"
   python3 -I - <<'PY' || die "mapa není hotová (viz výše)"
 import json, sys, os

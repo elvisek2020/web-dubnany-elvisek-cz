@@ -1,4 +1,4 @@
-// Záložky panelu pod hledáním: Vzhled (roční období, denní doba, počasí), Vrstvy, Objevuj (příběhy míst, o projektu) a MHD.
+// Záložky panelu pod hledáním: Vzhled (roční období, denní doba, počasí, o projektu), Vrstvy, Objevuj (příběhy míst) a MHD.
 // Obsah panelu zůstává z jádra izomapy, záložky jen přepínají, co je vidět. Volba záložky si pamatuje prohlížeč.
 // MHD: kolik spojů teď podle jízdních řádů jede a seznam linek; klepnutí na linku ztmaví mapu a ukáže trasu linky a její zastávky.
 (() => {
@@ -26,9 +26,9 @@
       // obsah panelu podle záložek (prvky jádra)
       const rodic = (el) => el && el.closest('#panel > *');
       const casti = {
-        vzhled: [rodic($('wipSel')), rodic($('seasons')), panel.querySelector('.daynight'), rodic($('weather'))],
+        vzhled: [rodic($('wipSel')), rodic($('seasons')), panel.querySelector('.daynight'), rodic($('weather')), panel.querySelector('.about')],
         vrstvy: [$('lgroups')],
-        objevuj: [$('placesBox'), panel.querySelector('.about')],
+        objevuj: [$('placesBox')],
         mhd: [],
       };
       const lista = document.createElement('div'); lista.className = 'zalozky'; lista.setAttribute('role', 'tablist');
@@ -59,10 +59,25 @@
       let M = null, vybrana = null, hlidac = null;
       fetch('mhd.json').then((r) => (r.ok ? r.json() : null)).then((m) => {
         if (!m || !m.routes?.length) return;
-        M = m; tlac.mhd.hidden = false; postavMhd(); if (zac === 'mhd') prepni('mhd');
-        setInterval(pocet, 30e3);
+        M = m; pripravLinky(); if (!naMape.size) return;
+        tlac.mhd.hidden = false; postavMhd(); if (zac === 'mhd') prepni('mhd');
+        setInterval(() => { pocet(); vypisPrijezdy(); }, 30e3);
       }).catch(() => {});
 
+      // bod trasy (světové souřadnice m) leží v některém čtverci mapy; linky, které mapou neprojíždí, se v záložce nenabízí
+      const CT = new Set((api.getPluginData(ID)?.ctverce || []).map(([i, j]) => `${i},${j}`));
+      const H2 = 2 * api.getCam().half;
+      const vMape = (x, y) => !CT.size || CT.has(`${Math.round(x / H2)},${Math.round(y / H2)}`);
+      let naMape = null;                                     // indexy linek s trasou v mapě
+      const pripravLinky = () => {
+        const tvar = new Map();
+        naMape = new Set();
+        for (const t of M.trips) {
+          if (naMape.has(t[0])) continue;
+          if (!tvar.has(t[1])) tvar.set(t[1], M.shapes[t[1]].some(([x, y]) => vMape(x, y)));
+          if (tvar.get(t[1])) naMape.add(t[0]);
+        }
+      };
       const praha = () => {
         const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Prague', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'short', hour12: false })
           .formatToParts(new Date()).map((q) => [q.type, q.value]));
@@ -76,7 +91,7 @@
       function jedouci() {                                   // [index spoje] právě na trati (dnešní i ty, co vyjely před půlnocí)
         const n = praha(), out = [];
         for (const [sv, t] of [[sluzby(n.d, n.wd), n.s], [sluzby(posun(n.d, -1), (n.wd + 6) % 7), n.s + 86400]])
-          M.trips.forEach((q, i) => { const dur = q[4][q[4].length - 2]; if (sv.has(q[2]) && q[3] <= t && t <= q[3] + dur) out.push(i); });
+          M.trips.forEach((q, i) => { const dur = q[4][q[4].length - 2]; if (naMape.has(q[0]) && sv.has(q[2]) && q[3] <= t && t <= q[3] + dur) out.push(i); });
         return out;
       }
       let txt = null;
@@ -90,7 +105,7 @@
         txt = document.createElement('p'); txt.className = 'mhd-txt';
         mhdBox.append(txt); pocet();
         const podle = {};
-        M.routes.forEach(([linka, typ], r) => { (podle[typ] = podle[typ] || []).push([linka, r]); });
+        M.routes.forEach(([linka, typ], r) => { if (naMape.has(r)) (podle[typ] = podle[typ] || []).push([linka, r]); });
         const NADPIS = { 0: 'Tramvaje', 2: 'Vlaky', 3: 'Autobusy' };
         for (const typ of Object.keys(podle).sort((a, b) => a - b)) {
           const h = document.createElement('p'); h.className = 'label'; h.textContent = NADPIS[typ] || 'Linky';
@@ -103,27 +118,76 @@
           }
           mhdBox.append(h, g);
         }
+        prijH = document.createElement('p'); prijH.className = 'label';
+        prijOl = document.createElement('ol'); prijOl.className = 'mhd-prij';
+        mhdBox.append(prijH, prijOl); vypisPrijezdy();
         const p = document.createElement('p'); p.className = 'mhd-pozn';
-        p.textContent = 'Klepnutím na linku se mapa ztmaví a ukáže celou trasu se zastávkami. Klepnutím na vůz v mapě uvidíte jeho jízdní řád. Polohy jsou dopočítané z jízdních řádů IDS JMK, nejde o živé polohy vozů.';
+        p.textContent = 'Časy jsou příjezdy do první dubňanské zastávky (z kterékoli strany, i Jarohněvice). Klepnutím na linku se mapa ztmaví, ukáže celou trasu se zastávkami a seznam se omezí na tu linku. Klepnutím na čas se mapa přesune k zastávce. Polohy vozů jsou dopočítané z jízdních řádů IDS JMK, nejde o živé polohy.';
         mhdBox.append(p);
       }
-      function zvyrazni() { for (const b of mhdBox.querySelectorAll('.mhd-linka')) b.setAttribute('aria-pressed', String(!!vybrana && +b.dataset.r === vybrana.r)); }
+
+      // příští příjezdy do Dubňan: čas v první zastávce „Dubňany, …“ na trase spoje (spoje, které v Dubňanech začínají, nejsou příjezdy)
+      const PRED = 'Dubňany,', POCET_CASU = 10;
+      let prijH = null, prijOl = null;
+      const hm = (s) => { const v = Math.floor(s / 60) % 1440; return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`; };
+      function prijezdy(jenLinka) {
+        const n = praha(), out = [];
+        for (const off of [-1, 0, 1]) {
+          const sv = sluzby(posun(n.d, off), (n.wd + off + 7) % 7), zak = off * 86400;
+          for (const t of M.trips) {
+            if (!naMape.has(t[0]) || (jenLinka != null && t[0] !== jenLinka) || !sv.has(t[2])) continue;
+            const z = t[6]; let k = -1;
+            for (let q = 0; q < z.length; q += 2) if (M.names[z[q]].startsWith(PRED)) { k = q; break; }
+            if (k <= 0) continue;                              // nejede přes Dubňany, nebo v nich začíná
+            const cas = zak + t[3] + z[k + 1] - n.s;           // s od teď
+            if (cas >= -30) out.push({ t, k, cas, abs: t[3] + z[k + 1] });
+          }
+        }
+        return out.sort((a, b) => a.cas - b.cas).slice(0, POCET_CASU);
+      }
+      function vypisPrijezdy() {
+        if (!prijOl) return;
+        const jen = vybrana ? vybrana.r : null;
+        prijH.textContent = jen != null ? `Příjezdy do Dubňan – linka ${M.routes[jen][0]}` : 'Příjezdy do Dubňan';
+        prijOl.replaceChildren();
+        const L = prijezdy(jen);
+        if (!L.length) { const li = document.createElement('li'); li.className = 'mhd-prazdne'; li.textContent = 'V nejbližších dnech žádný spoj podle jízdního řádu.'; prijOl.append(li); return; }
+        const ted = praha().s;
+        for (const { t, k, cas, abs } of L) {
+          const zitra = ted + cas >= 86400;
+          const li = document.createElement('li'), b = document.createElement('button'), c = document.createElement('b'), l = document.createElement('span'), m = document.createElement('span');
+          const [linka, typ] = M.routes[t[0]];
+          b.type = 'button'; c.textContent = hm(abs); if (cas < 3600) c.title = cas < 60 ? 'právě teď' : `za ${Math.round(cas / 60)} min`;
+          l.className = 'mhd-l'; l.textContent = linka; l.style.setProperty('--lc', BARVA[typ] || '#4a9be0');
+          const zast = M.names[t[6][k]].slice(PRED.length).trim();
+          m.className = 'mhd-kde'; m.textContent = `${zast} · z ${M.names[t[6][0]].split(',')[0]} → ${M.names[t[5]].split(',')[0]}` + (cas < 3600 ? ` · ${cas < 60 ? 'teď' : `za ${Math.round(cas / 60)} min`}` : zitra ? ' · zítra' : '');
+          b.append(c, l, m);
+          b.addEventListener('click', () => {                 // k zastávce
+            const s = M.stops.find((q) => q[0] === t[6][k]);
+            if (!s) return;
+            const [ix, iy] = api.toImg(s[1], s[2], api.gz(s[1], s[2])), cam = api.getCam();
+            api.panTo(ix, iy, cam.w * cam.mpp / 700);
+          });
+          li.append(b); prijOl.append(li);
+        }
+      }
+      function zvyrazni() { for (const b of mhdBox.querySelectorAll('.mhd-linka')) b.setAttribute('aria-pressed', String(!!vybrana && +b.dataset.r === vybrana.r)); vypisPrijezdy(); }
       function zrusit() { vybrana = null; zvyrazni(); if ($('cardTitle')?.textContent.startsWith('Linka ')) api.closeCard(); }
       function ukaz(r) {
         const [linka, typ] = M.routes[r], spoje = M.trips.filter((t) => t[0] === r);
         const tvary = [...new Set(spoje.map((t) => t[1]))];
         const img = (x, y) => api.toImg(x, y, api.gz(x, y));
         // trasa jen v mapě: úseky mimo výřez mapy (linky jedou do Hodonína, Brna…) se nekreslí a nepočítají do pohledu
-        const cam0 = api.getCam(), vMape = ([x, y]) => x >= 0 && y >= 0 && x <= cam0.w && y <= cam0.h;
         const cary = [];
         for (const s of tvary) {
           let c = [];
-          for (const q of M.shapes[s]) { const p = img(q[0], q[1]); if (vMape(p)) c.push(p); else { if (c.length > 1) cary.push(c); c = []; } }
+          for (const q of M.shapes[s]) { if (vMape(q[0], q[1])) c.push(img(q[0], q[1])); else { if (c.length > 1) cary.push(c); c = []; } }
           if (c.length > 1) cary.push(c);
         }
         const jmena = new Set(spoje.flatMap((t) => t[6].filter((_, k) => k % 2 === 0)));
         const odTrasy = (p) => { let d = 1e9; for (const c of cary) for (let k = 1; k < c.length; k++) { const [ax, ay] = c[k - 1], [bx, by] = c[k], dx = bx - ax, dy = by - ay, u = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / ((dx * dx + dy * dy) || 1))); d = Math.min(d, Math.hypot(ax + dx * u - p[0], ay + dy * u - p[1])); } return d; };
         const zast = []; for (const [n, x, y] of M.stops) if (jmena.has(n)) { const p = img(x, y); if (odTrasy(p) < 30 && !zast.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 4)) zast.push(p); }   // stejnojmenná zastávka jinde (jiný směr, jiná linka) ne
+        if (!cary.length) return;                           // linka mapou neprojíždí (pojistka, v seznamu by neměla být)
         vybrana = { r, typ, cary, zast }; zvyrazni();
         // karta linky: konečné a počet spojů dnes
         const kon = {};                                      // konečné bez ohledu na směr (A – B i B – A jednou)

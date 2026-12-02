@@ -22,3 +22,17 @@
 .mhd-linka { background: var(--lc); color: #fff; font-family: var(--display); font-size: .9rem; padding: 6px 2px; }
 .mhd-linka[aria-pressed="true"] { outline: 2px solid var(--lamp); outline-offset: 1px; }
 .mhd-pozn { margin: 2px 0 0; font-size: .78rem; line-height: 1.45; color: var(--muted); }
+/* Objevuj: seznam příběhů je v záložce poslední, oddělovač pod ním není potřeba */
+#placesBox { border-bottom: 0; }
+/* MHD: příjezdy do Dubňan */
+.mhd-prij { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.mhd-prij button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 3.1em auto 1fr; align-items: center; gap: 8px; padding: 5px 6px; font-size: .85rem; }
+.mhd-prij button:hover, .mhd-prij button:focus-visible { background: var(--panel-2); outline: 1px solid var(--edge); }
+.mhd-prij b { font-variant-numeric: tabular-nums; }
+.mhd-l { min-width: 2.6em; padding: 1px 4px; text-align: center; color: #fff; background: var(--lc); border: 2px solid #16191f; font-family: var(--display); font-size: .8rem; }
+.mhd-kde { color: var(--muted); font-size: .78rem; line-height: 1.3; }
+.mhd-prazdne { color: var(--muted); font-size: .85rem; }
+/* čísla linek běžným tučným písmem: pixelové písmo nadpisů má nečitelné číslice (159 vypadalo jako 189) */
+.mhd-linka, .mhd-l { font-family: inherit; font-weight: 700; letter-spacing: .02em; }
+.mhd-linka { font-size: 1rem; }
+.mhd-l { font-size: .82rem; }
