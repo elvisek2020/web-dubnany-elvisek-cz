@@ -391,5 +391,587 @@
    "lm": "hlediste",
    "h": 1
   }
+ },
+ {
+  "name": "ZUŠ Dubňany",
+  "lat": 48.921848,
+  "lon": 17.104179,
+  "text": "fotka uživatele V05, ortofoto ČÚZK, DMP OK (kontrola budov 27. 12. 2026); okap odhad",
+  "spec": {
+   "r": "hipped",
+   "h": 8.5,
+   "rh": 3.8,
+   "wc": [
+    214,
+    210,
+    202
+   ],
+   "rc": [
+    202,
+    117,
+    65
+   ]
+  }
+ },
+ {
+  "name": "Úsporné bydlení",
+  "lat": 48.92,
+  "lon": 17.0806,
+  "text": "ortofoto ČÚZK, DMP OK (kontrola budov 27. 12. 2026)",
+  "spec": {
+   "r": "flat",
+   "h": 7.1,
+   "rc": [
+    187,
+    80,
+    61
+   ],
+   "wc": [
+    238,
+    232,
+    218
+   ],
+   "win": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       48.920177,
+       17.080542
+      ],
+      [
+       48.920173,
+       17.080733
+      ],
+      [
+       48.919842,
+       17.080706
+      ],
+      [
+       48.919845,
+       17.080498
+      ]
+     ],
+     "h": 12.6,
+     "rc": [
+      196,
+      190,
+      180
+     ],
+     "deco": [
+      {
+       "k": "solar",
+       "h": 0.35,
+       "c": [
+        40,
+        52,
+        76
+       ],
+       "a": -4,
+       "gap": 2.0,
+       "w": 1.3
+      }
+     ]
+    },
+    {
+     "poly": [
+      [
+       48.920329,
+       17.080816
+      ],
+      [
+       48.920321,
+       17.081039
+      ],
+      [
+       48.920149,
+       17.081023
+      ],
+      [
+       48.920158,
+       17.080827
+      ]
+     ],
+     "h": 10.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "Zdravotní středisko",
+  "lat": 48.91601,
+  "lon": 17.10032,
+  "text": "ortofoto ČÚZK, DMP OK (kontrola budov 27. 12. 2026), dronová fotka uživatele; barva zdí odhad",
+  "spec": {
+   "r": "flat",
+   "h": 4.3,
+   "rc": [
+    150,
+    148,
+    140
+   ],
+   "wc": [
+    226,
+    222,
+    212
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       48.916147,
+       17.100227
+      ],
+      [
+       48.916088,
+       17.100502
+      ],
+      [
+       48.915888,
+       17.100381
+      ],
+      [
+       48.915937,
+       17.100214
+      ],
+      [
+       48.915962,
+       17.100142
+      ],
+      [
+       48.916034,
+       17.100169
+      ]
+     ],
+     "h": 7.4
+    }
+   ]
+  }
+ },
+ {
+  "name": "OD Horník – Vinařské potřeby",
+  "lat": 48.91905,
+  "lon": 17.09972,
+  "text": "ortofoto ČÚZK, DMP OK (kontrola budov 27. 12. 2026)",
+  "spec": {
+   "r": "flat",
+   "h": 8.6,
+   "rc": [
+    85,
+    91,
+    80
+   ],
+   "wc": [
+    236,
+    236,
+    230
+   ],
+   "win": 3,
+   "zones": [
+    {
+     "poly": [
+      [
+       48.919139,
+       17.099625
+      ],
+      [
+       48.918961,
+       17.099506
+      ],
+      [
+       48.918993,
+       17.099366
+      ],
+      [
+       48.919201,
+       17.099473
+      ]
+     ],
+     "h": 4.2,
+     "rc": [
+      130,
+      82,
+      80
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "Insport",
+  "lat": 48.92017,
+  "lon": 17.09983,
+  "text": "ortofoto ČÚZK, DMP OK (kontrola budov 27. 12. 2026)",
+  "spec": {
+   "r": "gabled",
+   "h": 8.0,
+   "rh": 1.4,
+   "rc": [
+    150,
+    172,
+    178
+   ],
+   "win": 3,
+   "zones": [
+    {
+     "poly": [
+      [
+       48.920157,
+       17.100135
+      ],
+      [
+       48.92001,
+       17.099991
+      ],
+      [
+       48.920042,
+       17.099925
+      ],
+      [
+       48.919994,
+       17.099869
+      ],
+      [
+       48.919929,
+       17.100018
+      ],
+      [
+       48.920179,
+       17.10025
+      ],
+      [
+       48.920244,
+       17.100096
+      ],
+      [
+       48.920186,
+       17.100052
+      ]
+     ],
+     "h": 4.7,
+     "rc": [
+      112,
+      104,
+      96
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "Maso uzeniny Krásno, Pekařství Grufík",
+  "lat": 48.917425,
+  "lon": 17.09889,
+  "text": "ortofoto ČÚZK, DMP OK (kontrola budov 27. 12. 2026)",
+  "spec": {
+   "r": "gabled",
+   "h": 6.6,
+   "rh": 2.8,
+   "rc": [
+    140,
+    60,
+    48
+   ],
+   "wc": [
+    239,
+    230,
+    207
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       48.917504,
+       17.098906
+      ],
+      [
+       48.91737,
+       17.098795
+      ],
+      [
+       48.917407,
+       17.098659
+      ],
+      [
+       48.917566,
+       17.098699
+      ]
+     ],
+     "h": 6.6,
+     "rc": [
+      218,
+      212,
+      204
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "Sokolovna",
+  "lat": 48.92089,
+  "lon": 17.10127,
+  "text": "ortofoto ČÚZK, DMP OK (kontrola budov 27. 12. 2026); východní blok zjednodušený",
+  "spec": {
+   "r": "gabled",
+   "h": 5.5,
+   "rh": 3.0,
+   "rc": [
+    75,
+    82,
+    84
+   ],
+   "wc": [
+    236,
+    236,
+    230
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       48.920918,
+       17.10142
+      ],
+      [
+       48.920873,
+       17.101568
+      ],
+      [
+       48.920736,
+       17.101487
+      ],
+      [
+       48.920788,
+       17.101315
+      ]
+     ],
+     "h": 11.3
+    },
+    {
+     "poly": [
+      [
+       48.920873,
+       17.101568
+      ],
+      [
+       48.920864,
+       17.101636
+      ],
+      [
+       48.920715,
+       17.10152
+      ],
+      [
+       48.920736,
+       17.101487
+      ]
+     ],
+     "h": 5.5,
+     "rc": [
+      205,
+      120,
+      75
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "Potraviny – MINI MARKET",
+  "lat": 48.91836,
+  "lon": 17.0976,
+  "text": "ortofoto ČÚZK, DMP OK (kontrola budov 27. 12. 2026)",
+  "spec": {
+   "r": "flat",
+   "h": 7.8,
+   "rc": [
+    172,
+    168,
+    162
+   ],
+   "wc": [
+    226,
+    224,
+    216
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       48.91834,
+       17.097516
+      ],
+      [
+       48.918265,
+       17.097476
+      ],
+      [
+       48.918321,
+       17.097231
+      ],
+      [
+       48.91839,
+       17.097312
+      ]
+     ],
+     "h": 4.1
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna u Jarohněvického dvora",
+  "lat": 48.9166169,
+  "lon": 17.0644281,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve0",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna u Jarohněvického dvora",
+  "lat": 48.9169758,
+  "lon": 17.0645219,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve1",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna u Jarohněvického dvora",
+  "lat": 48.9173677,
+  "lon": 17.0646899,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve2",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna u Jarohněvického dvora",
+  "lat": 48.9177842,
+  "lon": 17.0644795,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve3",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna u Jarohněvického dvora",
+  "lat": 48.9181766,
+  "lon": 17.0646653,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve4",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna u Jarohněvického dvora",
+  "lat": 48.9185979,
+  "lon": 17.0647057,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve5",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna u Jarohněvického dvora",
+  "lat": 48.9190445,
+  "lon": 17.0657364,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve6",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna u Jarohněvického dvora",
+  "lat": 48.9194236,
+  "lon": 17.0666704,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve7",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna Dubňany",
+  "lat": 48.9218812,
+  "lon": 17.0875246,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve8",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna Dubňany",
+  "lat": 48.9222601,
+  "lon": 17.0871964,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve9",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna Dubňany",
+  "lat": 48.9226675,
+  "lon": 17.0876107,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve10",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna Dubňany",
+  "lat": 48.9230734,
+  "lon": 17.0876187,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve11",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna Dubňany",
+  "lat": 48.9234651,
+  "lon": 17.0879483,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve12",
+   "h": 1
+  }
+ },
+ {
+  "name": "Fotovoltaická elektrárna Dubňany",
+  "lat": 48.9237719,
+  "lon": 17.0876226,
+  "text": "řady panelů z ortofota ČÚZK a Overture, výšky odhad",
+  "spec": {
+   "only": 1,
+   "lm": "fve13",
+   "h": 1
+  }
  }
 ]

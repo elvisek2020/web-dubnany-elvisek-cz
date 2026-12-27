@@ -122,7 +122,8 @@
  ],
  "_zdroj_skryt": "Hala sklárny Horní Huť u komínu je zbořená: ortofoto holá zem, DMP OK medián 0,2 m (laser 2009–2013 ještě 11–15 m). Opravit i v OSM (way 219940178).",
  "skryt_budovy": [
-  "0ce6f2c7-3cb7-4623-9f1f-398a11dd3426"
+  "0ce6f2c7-3cb7-4623-9f1f-398a11dd3426",
+  "56b0148b-2bc3-481e-94ea-0f0237633ecc"
  ],
  "_zdroj_b_budy": "Búdy pod Dubňanskou horou: sedlová střecha u 41 malých staveb, kde DMP ukazuje hřeben a ortofoto sedlovou střechu (kontrola 30. 11.).",
  "b": {
@@ -353,7 +354,10 @@
     228,
     232,
     214
-   ]
+   ],
+   "r": "hipped",
+   "name": "Mateřská škola 1",
+   "cls": "mateřská škola"
   },
   "c21bd88e-4020-4a48-b880-55a1a684c407": {
    "wc": [
@@ -496,6 +500,49 @@
     181,
     186
    ]
+  },
+  "cf2888f8-e6ef-4797-be48-a6a715f4495a": {
+   "name": "Okna Macek a.s."
+  },
+  "ffd0aba7-3736-46f6-bc88-11c90ea08c80": {
+   "r": "hipped",
+   "wc": [
+    232,
+    216,
+    176
+   ],
+   "name": "Městská knihovna a KIC"
+  },
+  "db78c4c9-825a-49c8-a6b2-c04681b727f6": {
+   "r": "gabled"
+  },
+  "7ca7c7ad-9cbc-4727-a5ec-6ca41bc3e14d": {
+   "r": "flat",
+   "wc": [
+    240,
+    240,
+    238
+   ],
+   "rc": [
+    206,
+    200,
+    192
+   ],
+   "name": "Čerpací stanice Dubňany",
+   "cls": "čerpací stanice"
+  },
+  "4421a0cc-c5c5-456f-a574-11c8ed22d38f": {
+   "h": 5.7,
+   "rc": [
+    232,
+    234,
+    236
+   ],
+   "name": "Čerpací stanice Dubňany",
+   "cls": "čerpací stanice"
+  },
+  "d2d4687d-1277-4da7-abeb-b229e17c6d99": {
+   "r": "hipped"
   }
  },
  "_zdroj_mosty": "Krátké mosty nad Dubňanským potokem u křižovatky Hodonínská / Ke Koupališti / U Mlýna: mostovky se na křižovatce kříží a tvoří zábradlí přes vjezd, proto obyčejná cesta (připomínka uživatele 1. 12. 2026).",
@@ -834,8 +881,96 @@
    ],
    "cls": "shed",
    "name": "chatka (Přírodní areál)"
+  },
+  {
+   "id": "okna-macek-administrativa",
+   "poly": [
+    [
+     48.920846,
+     17.074623
+    ],
+    [
+     48.920723,
+     17.075284
+    ],
+    [
+     48.920618,
+     17.075248
+    ],
+    [
+     48.920744,
+     17.074572
+    ],
+    [
+     48.920846,
+     17.074623
+    ]
+   ],
+   "h": 11.4,
+   "r": "flat",
+   "wc": [
+    232,
+    232,
+    228
+   ],
+   "rc": [
+    214,
+    210,
+    204
+   ],
+   "name": "Okna Macek a.s.",
+   "cls": "office"
+  },
+  {
+   "id": "hala-1maj2",
+   "poly": [
+    [
+     48.91193,
+     17.069593
+    ],
+    [
+     48.911879,
+     17.069046
+    ],
+    [
+     48.911148,
+     17.069203
+    ],
+    [
+     48.911179,
+     17.06954
+    ],
+    [
+     48.911197,
+     17.06975
+    ],
+    [
+     48.91193,
+     17.069593
+    ]
+   ],
+   "h": 7.9,
+   "r": "flat",
+   "wc": [
+    214,
+    208,
+    196
+   ],
+   "rc": [
+    205,
+    207,
+    212
+   ],
+   "cls": "industrial"
   }
  ],
  "_zdroj_areal": "Přírodní areál Dubňany: chatky obkreslené z ortofota ČÚZK (WMS ORTOFOTO, 2. 12. 2026), výšky odhad. Hlediště je vlastní model 'hlediste' (assets/custom_models.js, dominanty.json).",
- "_zdroj_b_za_stadionem_1277": "Za Stadionem 1277: obě poloviny jako sousední 1275 (uživatel 2. 12. 2026). Tmavá polovina (Overture e6047278) měla z laseru jen 3,3 m, maximum laseru 7,9 m, proto 7,8 m jako 1275; barvy převzaté z vykreslení 1275, světlá a tmavá střecha podle ortofota ČÚZK."
+ "_zdroj_b_za_stadionem_1277": "Za Stadionem 1277: obě poloviny jako sousední 1275 (uživatel 2. 12. 2026). Tmavá polovina (Overture e6047278) měla z laseru jen 3,3 m, maximum laseru 7,9 m, proto 7,8 m jako 1275; barvy převzaté z vykreslení 1275, světlá a tmavá střecha podle ortofota ČÚZK.",
+ "dmp": {
+  "7ca7c7ad-9cbc-4727-a5ec-6ca41bc3e14d": [
+   3.3,
+   3.4
+  ]
+ },
+ "_zdroj_kontrola_budov": "27. 12. 2026: tvary a výšky z ortofota ČÚZK, DMP OK, RÚIAN a fotek uživatele; barvy zdí Okna Macek a hala 1. máj II odhad"
 }
