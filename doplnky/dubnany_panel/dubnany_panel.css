@@ -38,3 +38,5 @@
 .mhd-l { font-size: .82rem; }
 /* číslo linky v kartě spoje (i po klepnutí na vůz v mapě) stejně čitelným písmem */
 .card .linka { font-family: system-ui, sans-serif; font-weight: 700; }
+/* mobil: rozbalený panel sahá přes celou šířku, tlačítka vpravo by překryla jeho okraj */
+@media (max-width: 640px) { .panel:not(.closed) ~ #rail { display: none; } }

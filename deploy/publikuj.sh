@@ -80,6 +80,8 @@ else
   SRC=site
   # MHD jen s linkami přes Dubňany (postav.sh pouští mhd.py, který bere všechny linky přes mapu); opakované spuštění nic nemění
   [ -f site/mhd.json ] && { PYTHONUTF8=1 .venv/bin/python dubnany/mhd_filtr.py || die "dubnany/mhd_filtr.py selhal"; }
+  # písma a OpenSeadragon z vlastního webu místo Google Fonts a cdnjs
+  python3 -I dubnany/vendor.py || die "dubnany/vendor.py selhal"
   echo "› kontrola buildu (site/)"
   python3 -I - <<'PY' || die "mapa není hotová (viz výše)"
 import json, sys, os

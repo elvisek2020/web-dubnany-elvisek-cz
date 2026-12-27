@@ -18,11 +18,11 @@ STYL = {'jidlo': ('🍽', '#e27a5c'), 'obchody': ('🛒', '#4a9be0'), 'sluzby': 
 
 
 # ikona podle druhu provozovny (název nebo typ z OSM), jinak ikona kategorie
-IKONY = [(r'čerpací stanice|amenity=fuel', '⛽'), (r'bankomat|amenity=atm', '🏧'), (r'pošta|post_office', '✉'),
+IKONY = [(r'čerpací stanice|amenity=fuel', '⛽'), (r'bankomat|amenity=atm', '🏧'), (r'penguin box|balíkovna', '📦'), (r'pošta|post_office', '✉'),
          (r'kadeřn|salon krásy|barber|hairdresser', '✂'), (r'informační centrum', 'ℹ'), (r'pivovar|brewery', '🍺'),
          (r'lékárn|pharmacy', '💊'), (r'mateřsk|základní škola|umělecká škola|kindergarten|amenity=school', '🏫'),
          (r'knihovn|library', '📚'), (r'hasič|fire_station', '🚒'), (r'policie|amenity=police', '🚓'),
-         (r'koupališt|bazén|swimming', '🏊')]
+         (r'koupališt|bazén|swimming', '🏊'), (r'kemp|camp', '⛺')]
 
 
 def ikona(b):

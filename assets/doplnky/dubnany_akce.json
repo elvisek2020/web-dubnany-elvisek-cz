@@ -1,33 +1,11 @@
 {
   "_info": "Akce v Dubňanech pro doplněk dubnany_akce. Jen ověřené akce s odkazem na zdroj; od/do ISO 8601 s posunem (+01:00 v zimě, +02:00 v létě) nebo jen datum.",
-  "_poloha": "KIC: adresní bod Komenského 282 (RÚIAN přes Overture address). Areál na Kradlově: OSM leisure=pitch „Hřiště Kradlov“ u ul. Lesní (Overture land_use). Přírodní areál: pódium OSM node 13532260126 (amenity=stage), stejně jako místo „Přírodní areál“ v mista.json.",
+  "_poloha": "KIC: adresní bod Komenského 282 (RÚIAN přes Overture address). Areál na Kradlově: OSM leisure=pitch „Hřiště Kradlov“ u ul. Lesní (Overture land_use). Přírodní areál: pódium OSM node 13532260126 (amenity=stage), stejně jako místo „Přírodní areál“ v mista.json. Kulturní dům a Sportcentrum Želva: budovy z OSM/Overture jako v assets/dominanty.json.",
   "akce": [
     {
       "nazev": "Poutníci s nadějí",
       "od": "2026-11-30",
       "do": "2026-12-04",
-      "misto": "Kulturní a informační centrum, Komenského 282",
-      "popis": "Výstava fotografií mobilní hospicové péče, denně 8:00–16:00.",
-      "lat": 48.921844,
-      "lon": 17.104152,
-      "url": "https://dubnany.eu/poutnici-s-nadeji",
-      "zdroj": "https://dubnany.eu/kalendar-udalosti (1. 12. 2026)"
-    },
-    {
-      "nazev": "Poutníci s nadějí",
-      "od": "2026-12-07",
-      "do": "2026-12-11",
-      "misto": "Kulturní a informační centrum, Komenského 282",
-      "popis": "Výstava fotografií mobilní hospicové péče, denně 8:00–16:00.",
-      "lat": 48.921844,
-      "lon": 17.104152,
-      "url": "https://dubnany.eu/poutnici-s-nadeji",
-      "zdroj": "https://dubnany.eu/kalendar-udalosti (1. 12. 2026)"
-    },
-    {
-      "nazev": "Poutníci s nadějí",
-      "od": "2026-12-14",
-      "do": "2026-12-18",
       "misto": "Kulturní a informační centrum, Komenského 282",
       "popis": "Výstava fotografií mobilní hospicové péče, denně 8:00–16:00.",
       "lat": 48.921844,
@@ -55,6 +33,58 @@
       "zdroj": "https://dubnany.eu/kalendar-udalosti (1. 12. 2026)"
     },
     {
+      "nazev": "Poutníci s nadějí",
+      "od": "2026-12-07",
+      "do": "2026-12-11",
+      "misto": "Kulturní a informační centrum, Komenského 282",
+      "popis": "Výstava fotografií mobilní hospicové péče, denně 8:00–16:00.",
+      "lat": 48.921844,
+      "lon": 17.104152,
+      "url": "https://dubnany.eu/poutnici-s-nadeji",
+      "zdroj": "https://dubnany.eu/kalendar-udalosti (1. 12. 2026)"
+    },
+    {
+      "nazev": "Poutníci s nadějí",
+      "od": "2026-12-14",
+      "do": "2026-12-18",
+      "misto": "Kulturní a informační centrum, Komenského 282",
+      "popis": "Výstava fotografií mobilní hospicové péče, denně 8:00–16:00.",
+      "lat": 48.921844,
+      "lon": 17.104152,
+      "url": "https://dubnany.eu/poutnici-s-nadeji",
+      "zdroj": "https://dubnany.eu/kalendar-udalosti (1. 12. 2026)"
+    },
+    {
+      "nazev": "Hasičský discoples 2027",
+      "od": "2027-01-30T20:00:00+01:00",
+      "misto": "Kulturní dům",
+      "popis": "Ples s DJ, tombolou a doprovodným programem.",
+      "lat": 48.9179,
+      "lon": 17.09544,
+      "url": "https://www.ajdnes.cz/hasicsky-discoples-2027/dubnany/149667",
+      "zdroj": "https://www.ajdnes.cz/hasicsky-discoples-2027/dubnany/149667 (27. 12. 2026)"
+    },
+    {
+      "nazev": "O Dubňanské srdce 2027",
+      "od": "2027-02-13T07:30:00+01:00",
+      "misto": "Sportcentrum Želva",
+      "popis": "4. ročník nepostupové soutěže mažoretek.",
+      "lat": 48.910972,
+      "lon": 17.098568,
+      "url": "https://www.ajdnes.cz/4-rocnik-nepostupove-soutze-o-dubnanske-srdce-2027/dubnany/149666",
+      "zdroj": "https://www.ajdnes.cz/4-rocnik-nepostupove-soutze-o-dubnanske-srdce-2027/dubnany/149666 (27. 12. 2026)"
+    },
+    {
+      "nazev": "Sportovní ples – Casino Royale 007",
+      "od": "2027-02-13T20:00:00+01:00",
+      "misto": "Kulturní dům",
+      "popis": "Ples s živou kapelou, uvítacím drinkem a tombolou.",
+      "lat": 48.9179,
+      "lon": 17.09544,
+      "url": "https://www.ajdnes.cz/sportovni-ples---casino-royale-007/dubnany/149665",
+      "zdroj": "https://www.ajdnes.cz/sportovni-ples---casino-royale-007/dubnany/149665 (27. 12. 2026)"
+    },
+    {
       "nazev": "Tublatanka",
       "od": "2027-06-12T19:00:00+02:00",
       "misto": "Přírodní areál",
@@ -73,6 +103,16 @@
       "lon": 17.09751,
       "url": "https://www.smsticket.cz/vstupenky/78157-adam-durica-prirodni-areal-dubnany",
       "zdroj": "https://www.smsticket.cz/mista/5644-prirodni-areal-dubnany (1. 12. 2026)"
+    },
+    {
+      "nazev": "Metla Fest 7",
+      "od": "2027-08-14T15:00:00+02:00",
+      "misto": "Přírodní areál",
+      "popis": "Metalový a punkový festival, 8 kapel.",
+      "lat": 48.91097,
+      "lon": 17.09751,
+      "url": "https://www.smsticket.cz/vstupenky/80310-metla-fest-7-prirodni-areal-dubnany",
+      "zdroj": "https://www.smsticket.cz/vstupenky/80310-metla-fest-7-prirodni-areal-dubnany (27. 12. 2026)"
     }
   ]
 }

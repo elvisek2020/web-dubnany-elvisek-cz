@@ -31,6 +31,26 @@
    "nazev": "Sport a volný čas",
    "ikona": "⚽",
    "barva": "#4fae74"
+  },
+  "kultura": {
+   "nazev": "Kultura",
+   "ikona": "🎭",
+   "barva": "#c58b2a"
+  },
+  "ubytovani": {
+   "nazev": "Ubytování",
+   "ikona": "🛏",
+   "barva": "#3a8f8f"
+  },
+  "vino": {
+   "nazev": "Víno a vinařství",
+   "ikona": "🍷",
+   "barva": "#8e2c48"
+  },
+  "firmy": {
+   "nazev": "Firmy a výroba",
+   "ikona": "🏭",
+   "barva": "#7d6b55"
   }
  },
  "body": [
@@ -530,7 +550,6 @@
    "k": "urady",
    "lat": 48.921695,
    "lon": 17.103961,
-   "w": "http://www.knihovnadubnany.webk.cz/",
    "o": "Mo,Tu,Th,Fr 08:00-11:30, Mo,Tu 13:00-17:00, Th 13:00-18:00, Sep-Jun: Fr 13:00-15:00",
    "p": "ZUŠ, knihovna a Kulturní a informační centrum",
    "i": "📚"
@@ -657,8 +676,24 @@
    "k": "sport",
    "lat": 48.910996,
    "lon": 17.099076,
-   "a": "Hodonínská 1680",
-   "w": "http://www.ligaxflorbal.com/"
+   "a": "Hodonínská 1680"
+  },
+  {
+   "id": "b108",
+   "n": "Camp Josef Agency",
+   "k": "kultura",
+   "lat": 48.934283,
+   "lon": 17.10472,
+   "i": "⛺"
+  },
+  {
+   "id": "b110",
+   "n": "Expozice hornictví a sklářství",
+   "k": "kultura",
+   "lat": 48.921845,
+   "lon": 17.10415,
+   "a": "Komenského 282",
+   "p": "Expozice hornictví a sklářství a Slovácká jizba"
   },
   {
    "id": "b111",
@@ -668,6 +703,112 @@
    "lon": 17.102306,
    "a": "Malá strana 121",
    "w": "https://www.upavucinek.cz/"
+  },
+  {
+   "id": "b114",
+   "n": "Penzion Nádraží Dubňany",
+   "k": "ubytovani",
+   "lat": 48.923611,
+   "lon": 17.07448,
+   "a": "Jarohněvice 476",
+   "p": "Bývalé nádraží Dubňany"
+  },
+  {
+   "id": "b115",
+   "n": "Vinařský Dům",
+   "k": "ubytovani",
+   "lat": 48.917829,
+   "lon": 17.099671,
+   "a": "Hodonínská 306"
+  },
+  {
+   "id": "b117",
+   "n": "Spolek vinařů Dubňanská hora",
+   "k": "vino",
+   "lat": 48.92054,
+   "lon": 17.08792,
+   "a": "Dubňanská hora",
+   "w": "http://www.osdubnanskahora.cz/"
+  },
+  {
+   "id": "b118",
+   "n": "Vinařství Vacenovský",
+   "k": "vino",
+   "lat": 48.91646,
+   "lon": 17.100226,
+   "a": "U Zdravotního střediska 1539"
+  },
+  {
+   "id": "b119",
+   "n": "Vinařství Spěvák",
+   "k": "vino",
+   "lat": 48.928817,
+   "lon": 17.08912,
+   "a": "Horní huť 1485",
+   "w": "https://vinarstvispevak.cz/"
+  },
+  {
+   "id": "b120",
+   "n": "Bylinková Farma",
+   "k": "firmy",
+   "lat": 48.923498,
+   "lon": 17.074414,
+   "a": "Jarohněvice"
+  },
+  {
+   "id": "b121",
+   "n": "Penguin Box Hornická (Česká pošta)",
+   "k": "sluzby",
+   "lat": 48.92012,
+   "lon": 17.099874,
+   "w": "https://www.postaonline.cz/detail-pobocky/-/pobocky/detail/69594",
+   "i": "📦"
+  },
+  {
+   "id": "b122",
+   "n": "HZ-Trade sro KRBY",
+   "k": "firmy",
+   "lat": 48.92024,
+   "lon": 17.09948,
+   "a": "Hodonínská 106",
+   "w": "http://www.krbyhz.cz/"
+  },
+  {
+   "id": "b124",
+   "n": "Okna Macek",
+   "k": "firmy",
+   "lat": 48.921072,
+   "lon": 17.07506,
+   "a": "Nádražní 1701",
+   "w": "https://www.oknamacek.cz/",
+   "p": "Okna Macek a.s."
+  },
+  {
+   "id": "b125",
+   "n": "Stavebniny Harca",
+   "k": "firmy",
+   "lat": 48.919442,
+   "lon": 17.067172,
+   "a": "Jarohněvice 454",
+   "w": "http://stavebninyharca.cz/"
+  },
+  {
+   "id": "b126",
+   "n": "Úsporné bydlení",
+   "k": "firmy",
+   "lat": 48.919792,
+   "lon": 17.080843,
+   "a": "Nádražní 1000",
+   "w": "http://www.uspornebydleni.cz/"
+  },
+  {
+   "id": "b127",
+   "n": "Voitec-Design",
+   "k": "firmy",
+   "lat": 48.916905,
+   "lon": 17.09548,
+   "a": "náměstí 15. dubna 1087",
+   "w": "http://www.voitec-design.com/"
   }
  ]
 }

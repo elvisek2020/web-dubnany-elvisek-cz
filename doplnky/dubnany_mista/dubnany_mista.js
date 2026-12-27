@@ -29,6 +29,12 @@
         s.className = 'autor-mapy'; a.href = 'mailto:' + adr; a.textContent = adr;
         s.append('Mapu Dubňan připravil ElvisEK. Připomínky, opravy a tipy na místa: ', a, '.');
         pata.prepend(s, document.createElement('br'));
+        // soukromí: co mapa ukládá a kam se ptá (písma a knihovny jsou z vlastního webu, dubnany/vendor.py)
+        const so = document.createElement('p');
+        so.className = 'muted soukromi';
+        so.textContent = 'Soukromí: mapa nepoužívá cookies ani měření návštěvnosti. Vaše nastavení (záložka, panel) zůstává jen v prohlížeči. '
+          + 'Počasí si prohlížeč stahuje přímo ze služby Open-Meteo, která při tom vidí vaši IP adresu.';
+        pata.after(so);
       }
 
       // Počítač: panel se zasouvá tlačítkem v hlavičce (Skrýt / Menu) místo ouška; zasunutý je lišta s názvem a tlačítkem Menu

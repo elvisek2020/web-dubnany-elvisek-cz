@@ -1257,7 +1257,7 @@
    "lat": 48.921695,
    "lon": 17.103961,
    "adresa": null,
-   "web": "http://www.knihovnadubnany.webk.cz/",
+   "web": null,
    "oteviraci": "Mo,Tu,Th,Fr 08:00-11:30, Mo,Tu 13:00-17:00, Th 13:00-18:00, Sep-Jun: Fr 13:00-15:00",
    "zdroj_polohy": "OSM way 149227824",
    "zdroje": [
@@ -1495,7 +1495,7 @@
    "lon": 17.099076,
    "adresa": "Hodonínská 1680",
    "oteviraci": null,
-   "web": "http://www.ligaxflorbal.com/",
+   "web": null,
    "zdroj_polohy": "Overture Places c873b24e-4c4f-41e4-8785-5bde1fef190c (meta, Overture)",
    "zdroje": [
     "Overture"
@@ -1520,22 +1520,6 @@
    "jistota": 0.74,
    "id": "b108",
    "osoba": true
-  },
-  {
-   "nazev": "Dubnian",
-   "kategorie": "kultura",
-   "lat": 48.916939,
-   "lon": 17.090042,
-   "adresa": null,
-   "oteviraci": null,
-   "web": "http://www.dubnany.eu/",
-   "zdroj_polohy": "Overture Places 139c59d5-a3d5-41d9-8d13-2b229f3fe672 (meta, Overture)",
-   "zdroje": [
-    "Overture"
-   ],
-   "overture_kat": "arts_and_entertainment",
-   "jistota": 0.82,
-   "id": "b109"
   },
   {
    "nazev": "Expozice hornictví a sklářství",
@@ -1633,22 +1617,6 @@
    "id": "b115"
   },
   {
-   "nazev": "Spevak WineCo",
-   "kategorie": "vino",
-   "lat": 48.914547,
-   "lon": 17.098181,
-   "adresa": "Dubnany",
-   "oteviraci": null,
-   "web": "http://www.vinarstvispevak.cz/en/",
-   "zdroj_polohy": "Overture Places c7931b29-62f9-40ae-9234-3cd8175c5b71 (meta, Overture)",
-   "zdroje": [
-    "Overture"
-   ],
-   "overture_kat": "winery",
-   "jistota": 0.54,
-   "id": "b116"
-  },
-  {
    "nazev": "Spolek vinařů Dubňanská hora",
    "kategorie": "vino",
    "lat": 48.92054,
@@ -1681,13 +1649,13 @@
    "id": "b118"
   },
   {
-   "nazev": "Vinnarstvi Spevak",
+   "nazev": "Vinařství Spěvák",
    "kategorie": "vino",
    "lat": 48.928817,
    "lon": 17.08912,
-   "adresa": "1485, Horní huť 1485",
+   "adresa": "Horní huť 1485",
    "oteviraci": null,
-   "web": null,
+   "web": "https://vinarstvispevak.cz/",
    "zdroj_polohy": "Overture Places 2afa02f7-e0ca-42ff-8033-a7b9997d27d8 (meta, Overture)",
    "zdroje": [
     "Overture"
@@ -1703,7 +1671,7 @@
    "lon": 17.074414,
    "adresa": "Jarohněvice",
    "oteviraci": null,
-   "web": "http://www.bylinkova-farma.cz/",
+   "web": null,
    "zdroj_polohy": "Overture Places 02e1a953-65f2-42d3-addc-9c5518613488 (meta, Overture)",
    "zdroje": [
     "Overture"
@@ -1713,8 +1681,8 @@
    "id": "b120"
   },
   {
-   "nazev": "Dubňany Penguin Box Hornická",
-   "kategorie": "firmy",
+   "nazev": "Penguin Box Hornická (Česká pošta)",
+   "kategorie": "sluzby",
    "lat": 48.92012,
    "lon": 17.099874,
    "adresa": null,

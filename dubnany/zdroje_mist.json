@@ -73,7 +73,7 @@
     "https://www.wikidata.org/wiki/Q37182554",
     "https://pamatkovykatalog.cz/ (kat. č. 1000153049_0011)"
    ],
-   "text": "Sochu dala zhotovit Marie Antonie z Lichtenštejna. Původně stála u Jarohněvického rybníka a hleděla k němu, při stavbě železnice ji otočili k cestě; lidově se jí říkalo Liborek. Od roku 1987 je na zdi kostela Všech svatých v Miloticích, na hrázi zůstal jen podstavec.",
+   "text": "Sochu dala zhotovit Marie Antonie z Lichtenštejna. Původně stála u Jarohněvického rybníka a hleděla k němu, při stavbě železnice ji otočili k cestě; lidově se jí říkalo Liborek. V roce 1965 ji někdo svrhl do rybníka, roku 1969 ji převezli do Milotic a restaurovali; dnes stojí na ohradní zdi tamního kostela. Na hrázi zůstal jen podstavec.",
    "schvaleno": "1. 12. 2026 (kontrola míst)",
    "kategorie_mapy": "pomniky"
   },
@@ -175,7 +175,7 @@
     "https://www.obcepro.cz/pro/26211633329815.pdf",
     "https://hodoninsky.denik.cz/zpravy/dubnany-slavi-padesate-vyroci-povyseni-na-mesto/"
    ],
-   "text": "Kulturní dům vznikl v roce 1959 spolu se sídlištěm Lignit. Městský úřad se do něj přestěhoval v roce 1994 a od roku 2020 tu funguje kino-kavárna; v prosinci se před budovou zpívá na schodech.",
+   "text": "Kulturní dům byl postaven v roce 1959, rok před dokončením sídliště Lignit. Městský úřad se do něj přestěhoval v roce 1994 a od roku 2020 tu funguje kino-kavárna; v prosinci se před budovou zpívá na schodech.",
    "kategorie_mapy": "volny_cas"
   },
   {
@@ -234,7 +234,7 @@
    "zdroje_textu": [
     "https://lignitove-drahy.estranky.cz/clanky/dul-1.-maj-ii-dubnany/dul-1.-maj-ii-dubnany.html"
    ],
-   "text": "Poslední dubňanský důl: kvůli tekoucím pískům se jáma hloubila zmrazováním hornin. Těžil od roku 1981 do 31. května 1994, kdy skončila 170 let dlouhá éra lignitu v Dubňanech; pod zemí zůstaly miliony tun zásob.",
+   "text": "Poslední dubňanský důl: stavbu komplikovaly tekoucí písky a při hloubení jámy se zmrazovaly okolní horniny. V provozu byl od května 1981 do 31. května 1994, kdy skončila 170 let dlouhá éra lignitu v Dubňanech. Pod zemí tu a v sousedním Dole Osvobození zůstalo asi 6 milionů tun zásob.",
    "kategorie_mapy": "hornictvi"
   },
   {
@@ -279,7 +279,7 @@
     "https://www.wikidata.org/wiki/Q44849268",
     "https://hodoninsky.denik.cz/zpravy-region/po-zanikle-vsi-se-jmenuje-i-rybnik20100330/"
    ],
-   "text": "Lidově Jaroňovice. V roce 1408 tu stála tvrz, dvůr, mlýn a kostel; středověká ves později zpustla a dnešní osada si nejspíš ponechala jen její jméno.",
+   "text": "Lidově Jaroňovice. Ve středověké vsi stála roku 1408 tvrz, dvůr, mlýn a kostel. Ves později zpustla, ležela zřejmě dál proti proudu Kyjovky a dnešní osada po ní nese jméno.",
    "kategorie_mapy": "zanikla"
   },
   {
@@ -294,7 +294,7 @@
     "https://www.hrady.cz/tvrz-jarohnevice",
     "https://cs.wikipedia.org/wiki/Jarohněvice_(Dubňany)"
    ],
-   "text": "Tvrz je doložena roku 1408, po husitských válkách sloužila loupežníkům a v roce 1464 se uvádí jako hrad. Koncem 15. století zanikla.",
+   "text": "Tvrz je doložena roku 1408, po husitských válkách sloužila loupežníkům a v roce 1464 se uvádí jako hrad. Koncem 15. století zanikla a její přesné místo není jisté.",
    "schvaleno": "1. 12. 2026 (kontrola míst)",
    "kategorie_mapy": "zanikla"
   },
@@ -309,7 +309,7 @@
    "zdroje_textu": [
     "https://hodoninsky.denik.cz/zpravy-region/po-zanikle-vsi-se-jmenuje-i-rybnik20100330/"
    ],
-   "text": "Vrchnostenský dvůr stojí na dnešním místě nejméně od roku 1576 a podle historika Václava Ilčíka patřil k největším na Moravě.",
+   "text": "Vrchnostenský dvůr stojí na dnešním místě nejméně od roku 1576 a svého času býval jedním z největších na Moravě.",
    "schvaleno": "1. 12. 2026 (kontrola míst)",
    "kategorie_mapy": "zanikla"
   },
@@ -324,9 +324,10 @@
    "zdroje_textu": [
     "https://cs.wikipedia.org/wiki/Jarohněvický_rybník",
     "https://www.wikidata.org/wiki/Q96161080",
-    "https://www.openstreetmap.org/#map=15/48.9260/17.0640"
+    "https://www.openstreetmap.org/#map=15/48.9260/17.0640",
+    "https://www.obcepro.cz/pro/26211633329815.pdf"
    ],
-   "text": "Největší rybník v okrese Hodonín, přezdívaný Dubňanské moře. Podle obrysu v OpenStreetMap má vodní plocha asi 88 ha. V 18. století byl ještě větší, ve 2. polovině 19. století ho vypustili a v 50. letech 20. století obnovili. Slouží k chovu ryb, ochraně před povodněmi a je významným ptačím územím.",
+   "text": "Největší rybník v okrese Hodonín, přezdívaný Dubňanské moře. Podle obrysu v OpenStreetMap má vodní plocha asi 88 ha. V 18. století byl ještě větší, ve 2. polovině 19. století ho vypustili a v 50. letech 20. století obnovili. Slouží k chovu ryb a ochraně před povodněmi a v okolí od roku 2020 vzniká ptačí park Kosteliska.",
    "schvaleno": "1. 12. 2026 (kontrola míst)",
    "kategorie_mapy": "priroda"
   },
@@ -355,7 +356,7 @@
    "zdroje_textu": [
     "https://www.soupispamatek.com/okres_hodonin/foto/dubnany/dubnany.htm"
    ],
-   "text": "V září 1927 tu archeologové odkryli základy vyhořelého kostela ze 13. století a kosterní pozůstatky z okolního hřbitova.",
+   "text": "V září 1927 tu byly odkryty základy vyhořelého kostela ze 13. století a v okolí zbytky lidských koster.",
    "schvaleno": "1. 12. 2026 (kontrola míst)",
    "kategorie_mapy": "sakralni"
   },
@@ -386,7 +387,7 @@
     "https://www.openstreetmap.org/node/672184979",
     "https://www.wikidata.org/wiki/Q12041557"
    ],
-   "text": "Návrší Náklo (265 m) mezi Dubňany a Ratíškovicemi, lokalita hlaváčku jarního. Nejvyšší bod katastru Dubňan (262 m) leží asi 600 m západně od vrcholu.",
+   "text": "Návrší Náklo (265 m) mezi Dubňany a Ratíškovicemi, lokalita hlaváčku jarního.",
    "schvaleno": "1. 12. 2026 (kontrola míst)",
    "kategorie_mapy": "priroda"
   },
@@ -529,9 +530,10 @@
    "zdroj_polohy": "OSM way 149230521 (building=warehouse, 3 507 m²) v OSM way 219946121 (landuse=industrial, name=Okna Macek) / RÚIAN adresní místo 27401693 (Nádražní 1701)",
    "jistota": "vysoka",
    "zdroje_textu": [
-    "https://www.finmag.cz/obchodni-rejstrik/26906724-okna-macek-a-s"
+    "https://www.finmag.cz/obchodni-rejstrik/26906724-okna-macek-a-s",
+    "https://www.daibau.cz/zhotovitel/okna_macek_a_s"
    ],
-   "text": "Výrobce oken a dveří působící od roku 1996 je největším zaměstnavatelem ve městě.",
+   "text": "Výrobce oken a dveří, který působí od roku 1996.",
    "kategorie_mapy": "firmy"
   },
   {
@@ -559,9 +561,10 @@
    "jistota": "stredni",
    "zdroje_textu": [
     "https://www.geocaching.com/geocache/GC58B4X_sklarna-dubnany",
-    "https://rejstrik.penize.cz/63496739-sklarna-dubnany-s-r-o-v-likvidaci"
+    "https://rejstrik.penize.cz/63496739-sklarna-dubnany-s-r-o-v-likvidaci",
+    "https://www.soupispamatek.com/okres_hodonin/foto/dubnany/dubnany.htm"
    ],
-   "text": "Sklárna založená roku 1868 vyráběla duté sklo, láhve a sklenice. Ve 30. letech ji obnovil Bedřich Vrtal z Kyjova, po válce byla znárodněna a výroba skončila po roce 2000.",
+   "text": "Sklárna z 19. století (zdroje uvádějí rok 1868 nebo léta 1873–1875) vyráběla duté sklo, láhve a sklenice. Ve 30. letech ji obnovil Bedřich Vrtal z Kyjova, po válce byla znárodněna a zanikla v době po sametové revoluci.",
    "schvaleno": "1. 12. 2026 (kontrola míst)",
    "kategorie_mapy": "hornictvi"
   },

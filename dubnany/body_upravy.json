@@ -51,6 +51,29 @@
   "Overture Places 8d77dd12-9234-47b5-b71b-ebf5ace60b67 (meta, Overture)": {
    "nazev": "Kadeřnictví Jarka",
    "_proc": "překlep v Overture (Kadeřníctví)"
+  },
+  "Overture Places 2afa02f7-e0ca-42ff-8033-a7b9997d27d8 (meta, Overture)": {
+   "nazev": "Vinařství Spěvák",
+   "adresa": "Horní huť 1485",
+   "web": "https://vinarstvispevak.cz/",
+   "_proc": "název a adresa podle webu vinařství (kontrola 27. 12. 2026)"
+  },
+  "Overture Places 02e1a953-65f2-42d3-addc-9c5518613488 (meta, Overture)": {
+   "web": null,
+   "_proc": "doména bylinkova-farma.cz neexistuje (kontrola 27. 12. 2026)"
+  },
+  "OSM way 149227824": {
+   "web": null,
+   "_proc": "knihovnadubnany.webk.cz: web nenalezen (kontrola 27. 12. 2026)"
+  },
+  "Overture Places c873b24e-4c4f-41e4-8785-5bde1fef190c (meta, Overture)": {
+   "web": null,
+   "_proc": "doména ligaxflorbal.com neexistuje (kontrola 27. 12. 2026)"
+  },
+  "Overture Places c91de7ae-0fd4-4738-b3e2-baada853a1e9 (AllThePlaces, Overture)": {
+   "nazev": "Penguin Box Hornická (Česká pošta)",
+   "kategorie": "sluzby",
+   "_proc": "výdejní box pošty, ne firma (kontrola 27. 12. 2026)"
   }
  },
  "vynechat": {
@@ -66,7 +89,9 @@
   "Overture Places d43b3e99-9303-44eb-8eae-662e9bf90ed0 (AllThePlaces, Overture)": "duplicita MiniMarket (OSM) na stejné adrese Hornická 1181",
   "Overture Places e7308b96-e2a6-412e-9a56-466582d517b8 (meta, Overture)": "NGTFISH.cz odebrat (uživatel 2. 12. 2026)",
   "Overture Places c6000652-c5f0-48d7-b83b-be81e70db39b (meta, Overture)": "Kotel pro Váš dům odebrat (uživatel 2. 12. 2026)",
-  "Overture Places d37e40a1-359a-45a9-97c6-00a6bfa5b15a (meta, Overture)": "Naše malá farma odebrat (uživatel 2. 12. 2026)"
+  "Overture Places d37e40a1-359a-45a9-97c6-00a6bfa5b15a (meta, Overture)": "Naše malá farma odebrat (uživatel 2. 12. 2026)",
+  "Overture Places c7931b29-62f9-40ae-9234-3cd8175c5b71 (meta, Overture)": "totéž Vinařství Spěvák jako b119; podle webu vinařství platí adresa Horní huť 1485 (kontrola 27. 12. 2026)",
+  "Overture Places 139c59d5-a3d5-41d9-8d13-2b229f3fe672 (meta, Overture)": "„Dubnian“ = nejasný bod z Overture s webem města, žádná provozovna (kontrola 27. 12. 2026)"
  },
  "pridat": []
 }
