@@ -59,6 +59,9 @@ jobs:
           curl -fsS localhost:8000/mhd.json | grep -q release
           echo '{"feed":"zive"}' > t/zive/mhd.json
           curl -fsS localhost:8000/mhd.json | grep -q zive
+          [ "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/akce.json)" = 404 ]
+          echo '{"akce":[],"zdroj":"zive"}' > t/zive/akce.json
+          curl -fsS localhost:8000/akce.json | grep -q zive
           test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/api/flights)" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/.hotovo)" = 404
           docker rm -f dubnany-test

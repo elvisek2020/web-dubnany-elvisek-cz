@@ -83,6 +83,16 @@ Pracovní složky proto leží mimo synchronizaci:
 - Po vypršení feedu mapa nezhasne, vozidla jezdí podle dne v týdnu ze starého řádu. Obnovu je
   přesto potřeba hlídat.
 
+### Akce z kalendáře města a KIC
+
+- `deploy/akce_obnova.sh` (build stroj, denně v 6:40) stáhne kalendář z dubnany.eu (`dubnany/akce_mesto.py`), nahraje
+  `zive/akce.json` a ověří, že ho web vrací. nginx dává `/akce.json` ze `zive/`, jinak z aktivního releasu.
+- Provozovatel webu města s tím souhlasil (31. 12. 2026). Bez souhlasu nepouštět, `robots.txt` webu roboty zakazuje.
+- Ručně doplněné akce (`assets/doplnky/dubnany_akce.json`) zůstávají a mají přednost před stejnou akcí z kalendáře.
+- Neznámé místo konání je v seznamu bez značky v mapě a skript ho vypíše jako „bez polohy“: doplnit do `MISTA`.
+- Nanečisto `deploy/akce_obnova.sh -n`, plán `--instaluj` ze stejného klonu jako MHD, zrušení `--odinstaluj`.
+- Při chybě Mac ukáže upozornění a na webu zůstanou poslední akce.
+
 ## 6. Aktualizace z upstreamu izomapy
 
 1. `git fetch upstream` a přečíst poznámky k vydání.

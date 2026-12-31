@@ -67,6 +67,12 @@ server {
         try_files /zive/mhd.json /releases/current/mhd.json =404;
     }
 
+    # Akce z kalendáře města a KIC: denně obnovená kopie v zive/, jinak akce.json z aktivního releasu.
+    location = /akce.json {
+        root /srv;
+        try_files /zive/akce.json /releases/current/akce.json =404;
+    }
+
     # Serverové funkce izomapy (letadla, sypače, hlášení) jsou psané pro Cloudflare a tady neběží.
     # Na 404 prohlížeč přestane volat a vrstva se tiše vypne.
     location ^~ /api/ {

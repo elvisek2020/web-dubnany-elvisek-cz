@@ -25,7 +25,8 @@
 
   Izomapa.registerPlugin(ID, {
     onInit(api) {
-      const vse = (api.getPluginData(ID)?.akce) || [];
+      let vse = (api.getPluginData(ID)?.akce) || [];
+      const rucni = vse;
       let zapnuto = false, posledni = [], mys = null, nad = null, mojeKarta = false, zpet = null, typ = null;   // typ: 'seznam' nebo 'detail' (moje otevřená karta)   // zpet: seznam, ze kterého se otevřel detail
       const aktualni = () => { const t = new Date(); return vse.filter((a) => konec(a) >= t); };
       const probiha = (a, t = new Date()) => zacatek(a) <= t && konec(a) >= t;
@@ -38,14 +39,14 @@
       function seznam(jen, nadpis) {
         zpet = null;
         const list = jen || aktualni();
-        if (!list.length) { api.showCard({ title: 'Co se chystá', text: 'Teď v mapě žádné akce nejsou. Seznam doplňujeme ručně podle programu města a spolků.', rows: [] }); mojeKarta = true; typ = 'seznam'; return; }
-        api.showCard({ title: nadpis || 'Co se chystá', text: jen ? list[0].m : 'Klepnutím na akci se mapa přesune na místo konání.', rows: [] });
+        if (!list.length) { api.showCard({ title: 'Co se chystá', text: 'Teď v mapě žádné akce nejsou. Seznam se doplňuje z kalendáře města a KIC.', rows: [] }); mojeKarta = true; typ = 'seznam'; return; }
+        api.showCard({ title: nadpis || 'Co se chystá', text: jen ? list[0].m : 'Klepnutím na akci se mapa přesune na místo konání. Zdroj: kalendář města Dubňany a KIC, smsticket a pořadatelé.', rows: [] });
         const ex = document.getElementById('cardExtra'); ex.hidden = false; ex.replaceChildren();
         const ol = document.createElement('ol'); ol.className = 'akce-seznam';
         for (const a of list) {
           const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('span'), n = document.createElement('b'), m = document.createElement('span');
           b.type = 'button'; t.className = 'kdy'; t.textContent = (probiha(a) ? 'Právě probíhá · ' : '') + kdy(a); n.textContent = a.n; m.className = 'kde'; m.textContent = a.m;
-          b.append(t, n, m); b.addEventListener('click', () => { const c = api.getCam(); api.panTo(a.xy[0], a.xy[1], c.w * c.mpp / (PRIBLIZENI_KM * 1000)); karta(a, [jen, nadpis]); });
+          b.append(t, n, m); b.addEventListener('click', () => { if (a.xy) { const c = api.getCam(); api.panTo(a.xy[0], a.xy[1], c.w * c.mpp / (PRIBLIZENI_KM * 1000)); } karta(a, [jen, nadpis]); });
           li.append(b); ol.append(li);
         }
         ex.append(ol); mojeKarta = true; typ = 'seznam';
@@ -85,6 +86,25 @@
       const pocet = () => tile.setBadge(aktualni().length || '');
       pocet(); setInterval(pocet, 60 * 1000);
 
+      // akce z kalendáře města a KIC (dubnany/akce_mesto.py, denně): akce.json vedle mapy; bez něj zůstávají jen ručně doplněné
+      const text = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+      const nacti = () => fetch('akce.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+        if (!Array.isArray(d?.akce)) return;
+        const zive = [];
+        for (const a of d.akce) {
+          if (!a || !text(a.n, 1) || isNaN(zacatek({ od: text(a.od, 40) })) || (a.do && isNaN(new Date(a.do)))) continue;
+          if (rucni.some((r) => r.od.slice(0, 10) === a.od.slice(0, 10) && r.n === a.n)) continue;
+          const q = { n: text(a.n, 160), od: text(a.od, 40), m: text(a.m, 160), p: text(a.p, 300), cz: a.cz };
+          if (a.do) q.do = text(a.do, 40);
+          if (/^https?:\/\//.test(a.url || '')) q.url = a.url;
+          if (Number.isFinite(a.lat) && Number.isFinite(a.lon)) q.xy = api.latLonToImg(a.lat, a.lon).slice(0, 2);
+          zive.push(q);
+        }
+        vse = [...rucni, ...zive].sort((x, y) => zacatek(x) - zacatek(y)); pocet();
+        if (zapnuto) { skup.setCount(aktualni().length); if (mojeKarta && typ === 'seznam' && !zpet) seznam(); }
+      }).catch(() => {});
+      nacti(); setInterval(nacti, 6 * 3600 * 1000);
+
       const osd = document.getElementById('osd');
       osd.addEventListener('pointermove', (e) => { const r = osd.getBoundingClientRect(); mys = [e.clientX - r.left, e.clientY - r.top]; });
       osd.addEventListener('pointerleave', () => { mys = null; });
@@ -95,7 +115,7 @@
         if (!zapnuto) { if (nad) { nad = null; api.setCursor(''); } return; }
         const t = new Date(), puls = 0.5 + 0.5 * Math.sin(performance.now() / 260);
         const mista = new Map();                           // víc akcí na jednom místě: jedna značka s nejbližší akcí
-        for (const a of aktualni()) { const k = a.xy.join(); if (!mista.has(k)) mista.set(k, []); mista.get(k).push(a); }
+        for (const a of aktualni()) { if (!a.xy) continue; const k = a.xy.map(Math.round).join(); if (!mista.has(k)) mista.set(k, []); mista.get(k).push(a); }
         for (const skup of mista.values()) {
           const a = skup[0];
           if (!view.vis(a.xy[0], a.xy[1], 30)) continue;
